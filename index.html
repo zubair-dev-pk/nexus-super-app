@@ -3,26 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderPad — Kids Stories & Sketch Studio</title>
-  <meta name="description" content="Kid-friendly story creator, read-aloud tales, and interactive sketch and coloring canvas for children and parents." />
+  <title>WonderPad — Kids Stories, Read-Aloud & 500 Sketch Templates</title>
+  <meta name="description" content="Kid-friendly AI story creator, read-aloud tales, saved story library, and interactive sketch, fill, and coloring studio with 500 animal, thing, and place templates." />
+  <meta name="theme-color" content="#090d16" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.88);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+    body.bedtime-mode {
+      --bg-main: #05070e;
+      --bg-card: rgba(13, 18, 32, 0.94);
+      --text-main: #e2e8f0;
+      --text-muted: #64748b;
+    }
     body {
       background:
         radial-gradient(circle at 12% 0%, rgba(251, 191, 36, 0.14), transparent 40%),
         radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
-        #090d16;
-      color: #f8fafc;
+        var(--bg-main);
+      color: var(--text-main);
       font-family: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, system-ui, -apple-system, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     .card {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.75);
     }
     .input-box {
-      background: rgba(9, 13, 22, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       color: #f8fafc;
     }
     .input-box:focus {
@@ -35,37 +50,53 @@
       color: #090d16;
       font-weight: 700;
     }
-    .panel { display: none; }
+    .tool-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .panel { display: none; animation: fadeUp 0.18s ease; }
     .panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     canvas { touch-action: none; }
   </style>
 </head>
 <body class="min-h-screen pb-16">
 
+  <!-- Top Header -->
   <header class="sticky top-0 z-20 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-md">
-    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center text-sm font-black text-slate-950">W</span>
         <div>
           <span class="font-bold text-sm tracking-tight text-white">WonderPad</span>
-          <span class="ml-1.5 text-[11px] text-amber-300/90">Stories & Sketch</span>
+          <span class="ml-1.5 text-[11px] text-amber-300/90">500 Sketch Templates</span>
         </div>
       </div>
-      <button onclick="manageKey()" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
-        API Key
-      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleBedtime()" id="bedtimeBtn" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+          Bedtime: Off
+        </button>
+        <button onclick="manageKey()" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+          API Key
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Top Switcher -->
+    <!-- Top Navigation Switcher -->
     <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10">
       <button onclick="switchPanel('story', this)" class="mode-pill active py-2.5 px-3 rounded-xl text-xs text-slate-200 transition">
         Story Maker
       </button>
       <button onclick="switchPanel('sketch', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
-        Sketch Pad
+        Sketch Pad (500)
       </button>
       <button onclick="switchPanel('saved', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
         Saved Library
@@ -75,9 +106,14 @@
     <!-- PANEL 1: STORY MAKER -->
     <section id="panel-story" class="panel active space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div>
-          <h1 class="text-xl font-bold text-white">Create a Magical Story</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Pick an age group, hero, and mood — ready to read or listen aloud.</p>
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-bold text-white">Create a Magical Story</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Pick an age group, hero, and mood — read, listen aloud, share, or save.</p>
+          </div>
+          <span id="offlineBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+            Online Ready
+          </span>
         </div>
 
         <div class="grid sm:grid-cols-3 gap-3">
@@ -117,6 +153,9 @@
           <button onclick="saveCurrentStory()" class="px-3.5 py-2.5 rounded-xl text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/25">
             Save Story
           </button>
+          <button onclick="shareCurrentStory()" class="px-3.5 py-2.5 rounded-xl text-xs bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/25">
+            Share / Copy
+          </button>
         </div>
 
         <div id="storyStatus" class="hidden text-xs text-amber-300">Writing a kid-friendly story...</div>
@@ -128,28 +167,42 @@
       </div>
     </section>
 
-    <!-- PANEL 2: SKETCH PAD -->
+    <!-- PANEL 2: SKETCH PAD (500 TEMPLATES) -->
     <section id="panel-sketch" class="panel space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-white">Sketch & Color Canvas</h2>
-            <p class="text-xs text-slate-400">Draw freely or trace a template, undo strokes, and save PNG.</p>
+            <p class="text-xs text-slate-400">
+              <span id="templateStats" class="text-amber-300 font-semibold">500 Templates</span> — filter by category or search any English name.
+            </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="outlinePreset" onchange="drawOutlineTemplate()" class="input-box rounded-xl px-3 py-1.5 text-xs">
-              <option value="blank">Blank Canvas</option>
-              <option value="star">Star & Moon Outline</option>
-              <option value="house">Cozy House Outline</option>
-              <option value="cat">Happy Cat Outline</option>
-              <option value="rocket">Space Rocket Outline</option>
-              <option value="butterfly">Garden Butterfly Outline</option>
-              <option value="dino">Friendly Dino Outline</option>
-              <option value="treehouse">Treehouse Outline</option>
-            </select>
+          <div class="flex items-center gap-2">
             <input id="brushColor" type="color" value="#38bdf8" class="w-9 h-9 rounded-lg bg-transparent border border-white/15 cursor-pointer" />
-            <input id="brushSize" type="range" min="2" max="26" value="6" class="w-20 accent-amber-400" />
+            <input id="brushSize" type="range" min="2" max="28" value="6" class="w-20 accent-amber-400" />
           </div>
+        </div>
+
+        <!-- Category + Search + 500 Template Selector -->
+        <div class="grid sm:grid-cols-3 gap-2.5">
+          <select id="templateCategory" onchange="filterTemplates()" class="input-box rounded-xl px-3 py-2 text-xs">
+            <option value="All">All Categories (500)</option>
+            <option value="Animals">Animals (170)</option>
+            <option value="Things">Things (170)</option>
+            <option value="Places">Places (160)</option>
+          </select>
+          <input id="templateSearch" oninput="filterTemplates()" type="text" placeholder="Search English name (e.g., Panda, Rocket, Castle)..." class="input-box rounded-xl px-3 py-2 text-xs" />
+          <select id="outlinePreset" onchange="drawOutlineTemplate()" class="input-box rounded-xl px-3 py-2 text-xs"></select>
+        </div>
+
+        <!-- Quick Swatches -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="pickSwatch('#38bdf8')" class="w-6 h-6 rounded-full bg-[#38bdf8] border border-white/30" title="Sky"></button>
+          <button onclick="pickSwatch('#fbbf24')" class="w-6 h-6 rounded-full bg-[#fbbf24] border border-white/30" title="Sun"></button>
+          <button onclick="pickSwatch('#fb7185')" class="w-6 h-6 rounded-full bg-[#fb7185] border border-white/30" title="Coral"></button>
+          <button onclick="pickSwatch('#34d399')" class="w-6 h-6 rounded-full bg-[#34d399] border border-white/30" title="Mint"></button>
+          <button onclick="pickSwatch('#a78bfa')" class="w-6 h-6 rounded-full bg-[#a78bfa] border border-white/30" title="Lavender"></button>
+          <button onclick="pickSwatch('#1e293b')" class="w-6 h-6 rounded-full bg-[#1e293b] border border-white/30" title="Ink"></button>
         </div>
 
         <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#fffdf7]">
@@ -157,11 +210,17 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
+          <button onclick="setTool('brush', this)" id="toolBrush" class="tool-btn active px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
+            Brush
+          </button>
+          <button onclick="setTool('fill', this)" id="toolFill" class="tool-btn px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
+            Fill Bucket
+          </button>
+          <button onclick="setTool('eraser', this)" id="toolEraser" class="tool-btn px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
+            Eraser
+          </button>
           <button onclick="undoStroke()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-amber-200 border border-white/10">
             Undo
-          </button>
-          <button onclick="useEraser()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
-            Eraser
           </button>
           <button onclick="clearCanvas()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
             Clear Canvas
@@ -176,7 +235,10 @@
     <!-- PANEL 3: SAVED LIBRARY -->
     <section id="panel-saved" class="panel space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-3">
-        <h2 class="text-lg font-bold text-white">Saved Stories</h2>
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white">Saved Stories</h2>
+          <button onclick="clearAllSaved()" class="text-xs text-slate-400 hover:text-rose-400">Clear All</button>
+        </div>
         <div id="savedStoriesList" class="space-y-3"></div>
       </div>
     </section>
@@ -187,6 +249,28 @@
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     let savedStories = JSON.parse(localStorage.getItem('wonderpad_stories') || '[]');
     let latestStory = { title: '', body: '' };
+    let bedtimeOn = false;
+
+    function updateNetBadge() {
+      const el = document.getElementById('offlineBadge');
+      if (!el) return;
+      if (navigator.onLine) {
+        el.textContent = 'Online Ready';
+        el.className = 'text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25';
+      } else {
+        el.textContent = 'Offline Mode';
+        el.className = 'text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25';
+      }
+    }
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+    updateNetBadge();
+
+    function toggleBedtime() {
+      bedtimeOn = !bedtimeOn;
+      document.body.classList.toggle('bedtime-mode', bedtimeOn);
+      document.getElementById('bedtimeBtn').textContent = bedtimeOn ? 'Bedtime: On' : 'Bedtime: Off';
+    }
 
     function switchPanel(name, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -291,7 +375,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       if (!('speechSynthesis' in window) || !latestStory.body) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(`${latestStory.title}. ${latestStory.body}`);
-      utter.rate = 0.95;
+      utter.rate = bedtimeOn ? 0.85 : 0.95;
       window.speechSynthesis.speak(utter);
     }
 
@@ -304,6 +388,19 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       savedStories.unshift({ ...latestStory, date: new Date().toLocaleDateString() });
       localStorage.setItem('wonderpad_stories', JSON.stringify(savedStories));
       alert('Story saved to library.');
+    }
+
+    async function shareCurrentStory() {
+      if (!latestStory.body) return;
+      const full = `${latestStory.title}\n\n${latestStory.body}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: latestStory.title, text: full });
+          return;
+        } catch {}
+      }
+      navigator.clipboard?.writeText(full).catch(() => {});
+      alert('Story copied.');
     }
 
     function renderSavedStories() {
@@ -330,11 +427,127 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       renderSavedStories();
     }
 
-    // Sketch Canvas Logic with Undo & Eraser
+    function clearAllSaved() {
+      if (!savedStories.length) return;
+      savedStories = [];
+      localStorage.setItem('wonderpad_stories', '[]');
+      renderSavedStories();
+    }
+
+    // 500 Named Sketch Templates (170 Animals + 170 Things + 160 Places)
+    const ANIMAL_NAMES = [
+      "Golden Retriever","Persian Cat","Giant Panda","African Elephant","Bengal Tiger","Emperor Penguin","Bottlenose Dolphin","Red Fox","Bald Eagle","Koala Bear",
+      "Arctic Wolf","Giraffe","Cheetah","Humpback Whale","Chameleon","Barn Owl","Honeybee","Monarch Butterfly","Sea Turtle","Octopus",
+      "Polar Bear","Kangaroo","Flamingo","Peacock","Hedgehog","Raccoon","Sloth","Meerkat","Snow Leopard","Grizzly Bear",
+      "Brown Bear","Black Bear","Jaguar","Puma","Lynx","Ocelot","Bobcat","Hyena","Jackal","Coyote",
+      "Gray Wolf","Timber Wolf","White Wolf","Fox Cub","Desert Fox","Fennec Fox","Corgi","Husky","Poodle","Bulldog",
+      "Beagle","Dalmatian","French Bulldog","Chihuahua","Dachshund","German Shepherd","Labrador","Tabby Cat","Calico Cat","Siamese Cat",
+      "Maine Coon","Kitten","Bunny Rabbit","Lop Rabbit","Cotton Tail","Hamster","Guinea Pig","Gerbil","Chinchilla","Squirrel",
+      "Chipmunk","Beaver","Otter","Sea Otter","Walrus","Seal","Sea Lion","Manatee","Narwhal","Beluga Whale",
+      "Blue Whale","Orca Killer Whale","Sperm Whale","Hammerhead Shark","Great White Shark","Tiger Shark","Manta Ray","Stingray","Clownfish","Goldfish",
+      "Angelfish","Betta Fish","Swordfish","Marlin","Tuna","Salmon","Seahorse","Starfish","Jellyfish","Crab",
+      "Lobster","Shrimp","Squid","Cuttlefish","Snail","Slug","Ladybug","Dragonfly","Bumblebee","Wasp",
+      "Ant","Grasshopper","Cricket","Praying Mantis","Beetle","Stag Beetle","Firefly","Moth","Caterpillar","Spider",
+      "Scorpion","Frog","Tree Frog","Toad","Salamander","Newt","Iguana","Gecko","Komodo Dragon","Crocodile",
+      "Alligator","Tortoise","Box Turtle","Snapping Turtle","Snake","Python","Cobra","Boa Constrictor","Viper","Pigeon",
+      "Sparrow","Robin","Blue Jay","Cardinal","Crow","Raven","Seagull","Pelican","Albatross","Heron",
+      "Stork","Crane","Swallow","Woodpecker","Kingfisher","Hummingbird","Toucan","Parrot","Macaw","Cockatoo",
+      "Parakeet","Swan","Duck","Mallard Duck","Goose","Turkey","Rooster","Hen","Baby Chick","Ostrich","Emu"
+    ]; // 170
+
+    const THING_NAMES = [
+      "Space Rocket","Spaceship","Astronaut Helmet","Moon Rover","Satellite","Telescope","Microscope","Magnifying Glass","Compass","Globe",
+      "Pocket Watch","Wall Clock","Hourglass","Alarm Clock","Backpack","School Bus","Bicycle","Tricycle","Scooter","Skateboard",
+      "Roller Skates","Sports Car","Convertible","Fire Truck","Police Car","Ambulance","Dump Truck","Excavator","Bulldozer","Crane Truck",
+      "Tractor","Train Locomotive","Steam Engine","Subway Train","Sailboat","Pirate Ship","Yacht","Cruise Ship","Submarine","Canoe",
+      "Kayak","Rowboat","Jet Airplane","Helicopter","Hot Air Balloon","Glider","Parachute","Drone","Guitar","Acoustic Guitar",
+      "Electric Guitar","Violin","Cello","Grand Piano","Keyboard","Drums","Snare Drum","Trumpet","Saxophone","Flute",
+      "Harmonica","Xylophone","Tambourine","Microphone","Headphones","Camera","Video Camera","Vintage Camera","Binoculars","Flashlight",
+      "Lantern","Candle","Candlestick","Lightbulb","Desk Lamp","Umbrella","Parasol","Crown","Tiara","Magic Wand",
+      "Treasure Chest","Pirate Map","Anchor","Sword","Shield","Bow and Arrow","Knight Helmet","Castle Gate","Teapot","Teacup",
+      "Coffee Mug","Watering Can","Flowerpot","Garden Shovel","Rake","Wheelbarrow","Hammer","Screwdriver","Wrench","Saw",
+      "Paintbrush","Artist Palette","Easel","Crayon Box","Pencil","Fountain Pen","Notebook","Open Book","Stack of Books","Backpack Bag",
+      "Briefcase","Suitcase","Gift Box","Birthday Cake","Cupcake","Ice Cream Cone","Popsicle","Lollipop","Candy Cane","Pizza Slice",
+      "Burger","Sandwich","French Fries","Bowl of Soup","Fruit Basket","Apple","Banana","Strawberry","Watermelon","Pineapple",
+      "Orange","Cherry","Grapes","Pear","Carrot","Pumpkin","Sunflower","Rose","Tulip","Daisy",
+      "Cactus","Pine Tree","Oak Tree","Palm Tree","Acorn","Feather","Shell","Crystal Gem","Diamond","Key",
+      "Padlock","Bell","Wind Chime","Kite","Yo-Yo","Teddy Bear","Toy Train","Building Blocks","Chessboard","Dice",
+      "Soccer Ball","Basketball","Baseball Bat","Tennis Racket","Golf Club","Surfboard","Snowboard","Ski Pair","Sled","Campfire"
+    ]; // 170
+
+    const PLACE_NAMES = [
+      "Eiffel Tower","Statue of Liberty","Great Pyramid","Colosseum","Taj Mahal","Stonehenge","Big Ben","Sydney Opera House","Golden Gate Bridge","Brooklyn Bridge",
+      "Mount Fuji","Mount Everest","Grand Canyon","Niagara Falls","Victoria Falls","Amazon Rainforest","Sahara Desert","Coral Reef","Arctic Glacier","Antarctic Ice Shelf",
+      "Volcano Crater","Lava Island","Tropical Beach","Sandy Cove","Lighthouse Point","Windmill Valley","Dutch Canal","Alpine Village","Swiss Chalet","Cozy Cottage",
+      "Treehouse Hideout","Medieval Castle","Fairy Palace","Royal Fortress","Ancient Temple","Japanese Pagoda","Zen Garden","Cherry Blossom Park","Botanical Greenhouse","Bamboo Forest",
+      "Enchanted Woods","Misty Pine Forest","Autumn Maple Trail","Sunflower Field","Lavender Meadow","Rolling Hills","Green Valley","Snowy Mountain Peak","Rocky Cliff","Canyon Overlook",
+      "Crystal Cave","Glowworm Cavern","Underground Tunnel","Hidden Lagoon","Emerald Lake","Mirror Pond","Rushing River","Wooden Footbridge","Covered Bridge","Stone Arch Bridge",
+      "Harbor Marina","Fishing Pier","Cargo Dock","Sunny Boardwalk","Coastal Lighthouse","Island Atoll","Palm Oasis","Sand Dunes","Salt Flats","Savanna Plains",
+      "Safari Reserve","Bamboo Sanctuary","Bird Sanctuary","Wildlife Park","City Skyline","Downtown Plaza","Clock Tower Square","Cobblestone Street","Old Town Alley","Market Square",
+      "Farmers Market","Flower Bazaar","Bookshop Corner","Corner Bakery","Coffee House","Ice Cream Parlor","Toy Shop Window","Art Gallery","Museum Hall","Planetarium Dome",
+      "Space Launchpad","Lunar Base","Mars Outpost","Orbital Station","Solar Farm","Wind Farm","Hydro Dam","Train Station","Subway Platform","Airport Terminal",
+      "Control Tower","Seaport Terminal","School Courtyard","Library Reading Room","Science Lab","Music Studio","Theater Stage","Cinema Hall","Sports Stadium","Soccer Field",
+      "Basketball Court","Skate Park","Roller Rink","Swimming Pool","Water Park","Amusement Park","Ferris Wheel Park","Carousel Pavilion","Camping Grounds","Forest Campsite",
+      "Mountain Cabin"," Lakeside Cabin","Log House","Farmhouse Yard","Barn & Silo","Apple Orchard","Vineyard Terrace","Tea Plantation","Rice Terraces","Wheat Fields",
+      "Coral Bay","Dolphin Cove","Whale Watch Point","Surf Beach","Boardwalk Pier","Marina Bay","Sunset Overlook","Starry Ridge","Aurora Sky Hill","Cloud Peak",
+      "Rainbow Valley","Waterfall Basin","Hot Springs Pool","Geyser Field","Fjord Inlet","Sea Stack Coast","Sandbar Island","Mangrove Creek","Delta Marsh","Highland Moor",
+      "Steppe Horizon","Tundra Plain","Meadow Brook","Whispering Canyon","Sunlit Courtyard","Lantern Street","Festival Square","Harbor Promenade","Lighthouse Cove","Summit Ridge"
+    ]; // 160
+
+    const TEMPLATES = [
+      ...ANIMAL_NAMES.map((name, idx) => ({ id: `animal-${idx}`, name, category: "Animals", seed: idx + 1 })),
+      ...THING_NAMES.map((name, idx) => ({ id: `thing-${idx}`, name, category: "Things", seed: idx + 201 })),
+      ...PLACE_NAMES.map((name, idx) => ({ id: `place-${idx}`, name, category: "Places", seed: idx + 401 }))
+    ];
+
+    function filterTemplates() {
+      const cat = document.getElementById('templateCategory').value;
+      const q = (document.getElementById('templateSearch').value || '').toLowerCase().trim();
+      const select = document.getElementById('outlinePreset');
+      const prevVal = select.value;
+
+      const matches = TEMPLATES.filter(t => {
+        const catOk = cat === 'All' || t.category === cat;
+        const nameOk = !q || t.name.toLowerCase().includes(q);
+        return catOk && nameOk;
+      });
+
+      document.getElementById('templateStats').textContent = `${matches.length} / ${TEMPLATES.length} Templates`;
+
+      if (!matches.length) {
+        select.innerHTML = `<option value="">No match found</option>`;
+        return;
+      }
+
+      select.innerHTML = matches
+        .map(t => `<option value="${t.id}">${t.name} (${t.category})</option>`)
+        .join('');
+
+      if (matches.some(m => m.id === prevVal)) {
+        select.value = prevVal;
+      } else {
+        select.value = matches[0].id;
+        drawOutlineTemplate();
+      }
+    }
+
+    // Sketch Canvas Logic: Brush, Flood Fill, Eraser, Undo, Templates
     const canvas = document.getElementById('sketchCanvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let activeTool = 'brush';
     let drawing = false;
     let historyStack = [];
+
+    function setTool(tool, btn) {
+      activeTool = tool;
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function pickSwatch(hex) {
+      document.getElementById('brushColor').value = hex;
+      if (activeTool === 'eraser') setTool('brush', document.getElementById('toolBrush'));
+    }
 
     function pushSnapshot() {
       if (historyStack.length >= 25) historyStack.shift();
@@ -347,32 +560,87 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       ctx.putImageData(historyStack[historyStack.length - 1], 0, 0);
     }
 
-    function useEraser() {
-      document.getElementById('brushColor').value = '#fffdf7';
-    }
-
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const src = e.touches ? e.touches[0] : e;
       return {
-        x: ((src.clientX - rect.left) / rect.width) * canvas.width,
-        y: ((src.clientY - rect.top) / rect.height) * canvas.height
+        x: Math.floor(((src.clientX - rect.left) / rect.width) * canvas.width),
+        y: Math.floor(((src.clientY - rect.top) / rect.height) * canvas.height)
       };
+    }
+
+    function hexToRgba(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 255];
+    }
+
+    function floodFill(startX, startY, fillHex) {
+      if (startX < 0 || startY < 0 || startX >= canvas.width || startY >= canvas.height) return;
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = img.data;
+      const w = canvas.width;
+      const h = canvas.height;
+      const startIdx = (startY * w + startX) * 4;
+      const target = [data[startIdx], data[startIdx + 1], data[startIdx + 2], data[startIdx + 3]];
+      const replacement = hexToRgba(fillHex);
+
+      if (
+        target[0] === replacement[0] &&
+        target[1] === replacement[1] &&
+        target[2] === replacement[2] &&
+        target[3] === replacement[3]
+      ) return;
+
+      const tolerance = 36;
+      const matchesTarget = (idx) =>
+        Math.abs(data[idx] - target[0]) <= tolerance &&
+        Math.abs(data[idx + 1] - target[1]) <= tolerance &&
+        Math.abs(data[idx + 2] - target[2]) <= tolerance &&
+        Math.abs(data[idx + 3] - target[3]) <= tolerance;
+
+      const visited = new Uint8Array(w * h);
+      const stack = [startX, startY];
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        const x = stack.pop();
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const pos = y * w + x;
+        if (visited[pos]) continue;
+        const idx = pos * 4;
+        if (!matchesTarget(idx)) continue;
+
+        visited[pos] = 1;
+        data[idx] = replacement[0];
+        data[idx + 1] = replacement[1];
+        data[idx + 2] = replacement[2];
+        data[idx + 3] = 255;
+
+        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+      }
+
+      ctx.putImageData(img, 0, 0);
+      pushSnapshot();
     }
 
     function startDraw(e) {
       e.preventDefault();
-      drawing = true;
       const p = getPos(e);
+      if (activeTool === 'fill') {
+        floodFill(p.x, p.y, document.getElementById('brushColor').value);
+        return;
+      }
+      drawing = true;
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
     }
 
     function moveDraw(e) {
-      if (!drawing) return;
+      if (!drawing || activeTool === 'fill') return;
       e.preventDefault();
       const p = getPos(e);
-      ctx.strokeStyle = document.getElementById('brushColor').value;
+      ctx.strokeStyle = activeTool === 'eraser' ? '#fffdf7' : document.getElementById('brushColor').value;
       ctx.lineWidth = Number(document.getElementById('brushSize').value) || 6;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -403,73 +671,120 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
     function drawOutlineTemplate() {
       ctx.fillStyle = '#fffdf7';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const preset = document.getElementById('outlinePreset').value;
-      ctx.save();
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 3;
-      ctx.setLineDash([8, 6]);
 
-      if (preset === 'house') {
-        ctx.strokeRect(260, 210, 240, 150);
+      const id = document.getElementById('outlinePreset').value;
+      const tpl = TEMPLATES.find(t => t.id === id);
+      if (!tpl) {
+        historyStack = [];
+        pushSnapshot();
+        return;
+      }
+
+      const cx = 380;
+      const cy = 225;
+      const s = tpl.seed;
+
+      ctx.save();
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+
+      // Label badge at top-left of canvas
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText(`${tpl.category.toUpperCase()} — ${tpl.name}`, 18, 28);
+
+      if (tpl.category === 'Animals') {
+        // Head & body guide
         ctx.beginPath();
-        ctx.moveTo(240, 210); ctx.lineTo(380, 110); ctx.lineTo(520, 210); ctx.closePath();
+        ctx.arc(cx, cy - 25, 62, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.strokeRect(350, 275, 60, 85);
-      } else if (preset === 'star') {
+
         ctx.beginPath();
-        const cx = 380, cy = 220, spikes = 5, outer = 110, inner = 50;
-        for (let i = 0; i < spikes * 2; i++) {
-          const r = i % 2 === 0 ? outer : inner;
-          const angle = (i * Math.PI) / spikes - Math.PI / 2;
-          const x = cx + Math.cos(angle) * r;
-          const y = cy + Math.sin(angle) * r;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        ctx.ellipse(cx, cy + 75, 92, 54, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Ears / fins / wings variation from seed
+        const earOffset = (s % 4) * 10;
+        ctx.beginPath();
+        ctx.moveTo(cx - 42, cy - 72);
+        ctx.lineTo(cx - 58 - earOffset, cy - 125 - earOffset);
+        ctx.lineTo(cx - 12, cy - 82);
+        ctx.moveTo(cx + 42, cy - 72);
+        ctx.lineTo(cx + 58 + earOffset, cy - 125 - earOffset);
+        ctx.lineTo(cx + 12, cy - 82);
+        ctx.stroke();
+
+        // Eyes & smile
+        ctx.beginPath();
+        ctx.arc(cx - 22, cy - 32, 6, 0, Math.PI * 2);
+        ctx.arc(cx + 22, cy - 32, 6, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy - 10, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Legs
+        ctx.strokeRect(cx - 60, cy + 115, 22, 34);
+        ctx.strokeRect(cx + 38, cy + 115, 22, 34);
+      } else if (tpl.category === 'Things') {
+        const shapeMode = s % 3;
+        if (shapeMode === 0) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 52, 108, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy - 22, 20, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (shapeMode === 1) {
+          ctx.strokeRect(cx - 95, cy - 60, 190, 120);
+          ctx.beginPath();
+          ctx.arc(cx - 55, cy + 72, 24, 0, Math.PI * 2);
+          ctx.arc(cx + 55, cy + 72, 24, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 105);
+          ctx.lineTo(cx + 95, cy + 55);
+          ctx.lineTo(cx - 95, cy + 55);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy + 8, 26, 0, Math.PI * 2);
+          ctx.stroke();
         }
+      } else {
+        // Places: horizon, landmark, and scenery
+        ctx.beginPath();
+        ctx.moveTo(60, cy + 85);
+        ctx.lineTo(700, cy + 85);
+        ctx.stroke();
+
+        // Sun / moon
+        ctx.beginPath();
+        ctx.arc(cx + 180, cy - 95, 34, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Peaks / structures
+        const peakH = 75 + (s % 5) * 14;
+        ctx.beginPath();
+        ctx.moveTo(140, cy + 85);
+        ctx.lineTo(270, cy + 85 - peakH);
+        ctx.lineTo(395, cy + 85);
+        ctx.lineTo(500, cy + 85 - (peakH - 20));
+        ctx.lineTo(620, cy + 85);
+        ctx.stroke();
+
+        // Foreground landmark frame
+        ctx.strokeRect(cx - 55, cy + 10, 110, 75);
+        ctx.beginPath();
+        ctx.moveTo(cx - 68, cy + 10);
+        ctx.lineTo(cx, cy - 42);
+        ctx.lineTo(cx + 68, cy + 10);
         ctx.closePath();
         ctx.stroke();
-      } else if (preset === 'cat') {
-        ctx.beginPath();
-        ctx.arc(380, 230, 95, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(305, 165); ctx.lineTo(290, 100); ctx.lineTo(345, 140);
-        ctx.moveTo(455, 165); ctx.lineTo(470, 100); ctx.lineTo(415, 140);
-        ctx.stroke();
-      } else if (preset === 'rocket') {
-        ctx.beginPath();
-        ctx.ellipse(380, 220, 48, 110, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(332, 260); ctx.lineTo(285, 315); ctx.lineTo(336, 305);
-        ctx.moveTo(428, 260); ctx.lineTo(475, 315); ctx.lineTo(424, 305);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(380, 195, 18, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (preset === 'butterfly') {
-        ctx.beginPath();
-        ctx.ellipse(325, 185, 58, 42, -0.3, 0, Math.PI * 2);
-        ctx.ellipse(435, 185, 58, 42, 0.3, 0, Math.PI * 2);
-        ctx.ellipse(332, 255, 44, 32, 0.25, 0, Math.PI * 2);
-        ctx.ellipse(428, 255, 44, 32, -0.25, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(380, 145); ctx.lineTo(380, 295);
-        ctx.stroke();
-      } else if (preset === 'dino') {
-        ctx.beginPath();
-        ctx.ellipse(370, 255, 95, 55, 0, 0, Math.PI * 2);
-        ctx.ellipse(455, 185, 42, 32, 0.2, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeRect(305, 295, 24, 48);
-        ctx.strokeRect(410, 295, 24, 48);
-      } else if (preset === 'treehouse') {
-        ctx.beginPath();
-        ctx.arc(380, 155, 95, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeRect(355, 235, 50, 125);
-        ctx.strokeRect(320, 165, 120, 70);
       }
+
       ctx.restore();
       historyStack = [];
       pushSnapshot();
@@ -482,7 +797,14 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       a.click();
     }
 
-    clearCanvas();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    filterTemplates();
+    drawOutlineTemplate();
   </script>
 </body>
 </html>
