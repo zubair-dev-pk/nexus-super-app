@@ -3,538 +3,557 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS AI OS — All-in-One AI Workspace, Brand Lab & Smart Finance</title>
-  <meta name="description" content="NEXUS AI OS is a fast, multitasking AI operating system powered by Google Gemini. Create brand identities, logos, marketing copy, instant receipts, finance tracking, and daily tasks in one place." />
-  <meta name="keywords" content="AI workspace, Gemini AI app, logo maker AI, brand identity generator, smart finance tracker, instant receipt maker, productivity OS" />
-  <meta property="og:title" content="NEXUS AI OS — All-in-One AI Studio" />
-  <meta property="og:description" content="Research, build brands & logos, track finances, generate PDF slips, and manage tasks with live Gemini AI." />
-  <meta property="og:type" content="website" />
+  <title>NEXUS — Intelligent Workspace</title>
+  <meta name="description" content="NEXUS is a clean, high-craft AI workspace for instant research, brand identity, finance tracking, receipts, and daily tasks." />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#05070c" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: #070b14; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,0.12); }
-    .nav-active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #ffffff; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    :root {
+      --bg: #05070c;
+      --surface: #0c101b;
+      --surface-2: #121827;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #8b95a9;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background:
+        radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 0%, rgba(34, 211, 238, 0.11), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.01em;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(16, 22, 37, 0.86) 0%, rgba(10, 14, 24, 0.92) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    }
+    .field {
+      background: rgba(5, 8, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .field:focus {
+      outline: none;
+      border-color: rgba(99, 102, 241, 0.7);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #06b6d4 140%);
+      box-shadow: 0 10px 25px -8px rgba(79, 70, 229, 0.65);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.985); }
+    .tab-btn.is-active {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.is-active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
-      #receiptBox { background: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
+      body { background: #fff !important; color: #000 !important; }
+      #receiptCard { background: #fff !important; color: #000 !important; border: 1px solid #d1d5db !important; box-shadow: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen pb-24">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 glass border-x-0 border-t-0 px-4 py-3 no-print">
-    <div class="max-w-3xl mx-auto flex justify-between items-center">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/[0.06] bg-[#05070c]/80 backdrop-blur-xl no-print">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-black text-sm text-slate-950 shadow-lg shadow-cyan-500/20">N</div>
-        <div>
-          <h1 class="text-base font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">NEXUS AI OS</h1>
-          <p class="text-[10px] text-slate-400 -mt-0.5">All-in-One Gemini AI Studio</p>
-        </div>
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-xs font-black text-white">N</span>
+        <span class="font-semibold text-sm tracking-tight text-white">NEXUS</span>
+        <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.05] text-slate-400 border border-white/[0.06]">OS 3.0</span>
       </div>
+
       <div class="flex items-center gap-2">
-        <button onclick="setApiKeyManual()" class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">
+        <button onclick="setApiKeyManual()" class="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.07] transition">
           API Key
         </button>
-        <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          ● v2.6 EN
-        </span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto p-4 space-y-5">
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- TAB 1: AI COMMAND STUDIO -->
-    <section id="tab-ai" class="tab-panel active space-y-4">
-      <div class="glass rounded-2xl p-5 shadow-xl">
-        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+    <!-- Mode Switcher (Top Pill Bar) -->
+    <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.07] overflow-x-auto no-print">
+      <button onclick="openView('ask', this)" class="tab-btn is-active flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-300 border border-transparent transition">
+        Ask AI
+      </button>
+      <button onclick="openView('brand', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
+        Brand Studio
+      </button>
+      <button onclick="openView('ledger', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
+        Ledger & Slips
+      </button>
+      <button onclick="openView('tasks', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
+        Tasks & Sync
+      </button>
+    </div>
+
+    <!-- VIEW 1: ASK AI -->
+    <section id="view-ask" class="view is-active space-y-4">
+      <div class="panel rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-lg font-bold text-white">AI Command Center</h2>
-            <p class="text-xs text-slate-400">Research, write, solve problems, or strategize instantly in English with Gemini AI.</p>
+            <h1 class="text-xl font-semibold text-white">What are we building today?</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Direct Gemini intelligence for strategy, writing, learning, and execution.</p>
           </div>
-          <select id="aiMode" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400">
-            <option value="assistant">⚡ Universal AI</option>
-            <option value="business">💼 Business & Strategy</option>
-            <option value="tutor">🎓 Study & Exam Tutor</option>
-            <option value="brand">🎨 Brand & Logo AI</option>
+          <select id="aiLens" class="field rounded-xl px-3 py-2 text-xs text-slate-200">
+            <option value="general">General Co-Pilot</option>
+            <option value="founder">Startup & Growth</option>
+            <option value="study">Concept & Study</option>
+            <option value="copy">Crisp Copywriting</option>
           </select>
         </div>
 
-        <textarea id="aiPrompt" rows="3" placeholder="Ask anything... (e.g., 'Create a launch plan for a new brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+        <textarea
+          id="aiInput"
+          rows="4"
+          placeholder="Ask a sharp question, paste rough notes, or ask for a plan..."
+          class="field w-full rounded-2xl p-4 text-sm leading-relaxed placeholder:text-slate-500"
+        ></textarea>
 
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button onclick="askGemini()" id="aiBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-cyan-500/15">
-            Run Gemini AI
-          </button>
-          <button onclick="clearAI()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
-            Clear
-          </button>
-          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
-            Copy
-          </button>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="presetPrompt('founder', 'Give me a crisp 5-step go-to-market plan for a modern digital product.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+              GTM Plan
+            </button>
+            <button onclick="presetPrompt('copy', 'Write 3 short, high-clarity landing page hero headlines and subheadlines for a sleek AI workspace.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+              Hero Copy
+            </button>
+            <button onclick="presetPrompt('study', 'Break down how HTTPS and TLS keep web traffic secure in clear, everyday terms.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+              Explain Simply
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="resetAI()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition">
+              Clear
+            </button>
+            <button onclick="runAI()" id="runBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold text-white">
+              Generate
+            </button>
+          </div>
         </div>
 
-        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Generating response with Gemini AI...</div>
-        <div id="aiOutputBox" class="hidden mt-4 bg-slate-950/90 border border-slate-800 rounded-xl p-4">
-          <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">AI Response</p>
-          <div id="aiOutput" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
-        </div>
-      </div>
+        <div id="aiLoader" class="hidden mt-4 text-xs text-indigo-300">Thinking...</div>
 
-      <!-- Quick Action Chips -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button onclick="quickAI('business', 'Write a high-converting ad caption and 3 marketing ideas for a new brand in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
-          <p class="text-xs font-bold text-cyan-300">Ad Copy</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Instant marketing</p>
-        </button>
-        <button onclick="quickAI('brand', 'Suggest 5 modern global brand names, a tagline, and a color palette for an AI productivity company in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
-          <p class="text-xs font-bold text-purple-300">Brand Kit</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Names & colors</p>
-        </button>
-        <button onclick="quickAI('tutor', 'Create a 5-point quick revision summary with one real-life example for Newtons Laws of Motion in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
-          <p class="text-xs font-bold text-amber-300">Study Notes</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Fast revision</p>
-        </button>
-        <button onclick="quickAI('assistant', 'Write a short, polite, professional client follow-up email for a pending invoice in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
-          <p class="text-xs font-bold text-emerald-300">Pro Email</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Ready to send</p>
-        </button>
+        <div id="aiResultWrap" class="hidden mt-5 pt-5 border-t border-white/[0.07]">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">Output</span>
+            <button onclick="copyText('aiResult')" class="text-xs text-cyan-300 hover:underline">Copy</button>
+          </div>
+          <div id="aiResult" class="text-sm text-slate-200 whitespace-pre-wrap leading-7"></div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 2: BRAND & LOGO LAB -->
-    <section id="tab-brand" class="tab-panel space-y-4">
-      <div class="glass rounded-2xl p-5 shadow-xl">
-        <h2 class="text-lg font-bold text-white">Brand & SVG Logo Lab</h2>
-        <p class="text-xs text-slate-400 mb-4">Enter your company name, tagline, and color style for an instant SVG logo preview and AI brand kit.</p>
+    <!-- VIEW 2: BRAND STUDIO -->
+    <section id="view-brand" class="view space-y-4">
+      <div class="panel rounded-3xl p-6">
+        <h2 class="text-lg font-semibold text-white">Brand Identity & Mark</h2>
+        <p class="text-xs text-slate-400 mt-0.5 mb-5">Shape a clean geometric mark, export SVG, or generate brand direction.</p>
 
-        <div class="grid sm:grid-cols-2 gap-3 mb-3">
-          <input id="bName" type="text" placeholder="Company Name (e.g., Nexus)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-          <input id="bTag" type="text" placeholder="Tagline (e.g., Built for the Future)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div class="grid grid-cols-2 gap-3 mb-4">
-          <select id="bTheme" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
-            <option value="#06b6d4,#2563eb">Cyber Cyan / Blue</option>
-            <option value="#10b981,#0f766e">Emerald / Trust</option>
-            <option value="#f59e0b,#dc2626">Gold / Energy</option>
-            <option value="#a855f7,#ec4899">Neon Purple / Pink</option>
+        <div class="grid sm:grid-cols-3 gap-3 mb-5">
+          <input id="brandTitle" type="text" placeholder="Brand name (e.g. Veloce)" class="field rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="brandLine" type="text" placeholder="Positioning line" class="field rounded-xl px-3.5 py-2.5 text-sm" />
+          <select id="brandPalette" class="field rounded-xl px-3.5 py-2.5 text-sm">
+            <option value="#6366f1,#22d3ee">Indigo → Cyan</option>
+            <option value="#ec4899,#8b5cf6">Rose → Violet</option>
+            <option value="#10b981,#06b6d4">Emerald → Teal</option>
+            <option value="#f97316,#facc15">Amber → Gold</option>
           </select>
-          <button onclick="generateLogo()" class="bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-semibold py-2.5 rounded-xl text-sm">
-            Generate Logo
-          </button>
         </div>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center gap-3">
-          <div id="logoPreview" class="flex items-center gap-3">
-            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="renderMark()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold text-white">Update Mark</button>
+          <button onclick="exportMark()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.08]">Export SVG</button>
+          <button onclick="brandDirection()" class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/25">AI Brand Direction</button>
+        </div>
+
+        <div id="markCanvas" class="rounded-2xl bg-[#060911] border border-white/[0.07] p-10 flex items-center justify-center">
+          <div id="markInner" class="flex items-center gap-4">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/>
+                <linearGradient id="mg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/>
                 </linearGradient>
               </defs>
-              <rect width="64" height="64" rx="16" fill="url(#lg)"/>
-              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui" font-size="30" font-weight="900">N</text>
+              <rect width="64" height="64" rx="18" fill="url(#mg)"/>
+              <circle cx="32" cy="32" r="11" stroke="#ffffff" stroke-width="4.5"/>
             </svg>
             <div>
-              <p id="logoText" class="text-2xl font-black tracking-tight text-white">NEXUS</p>
-              <p id="logoSub" class="text-xs text-slate-400">Built for the Future</p>
+              <div class="text-2xl font-bold tracking-tight text-white">NEXUS</div>
+              <div class="text-xs text-slate-400">Precision digital workspace</div>
             </div>
-          </div>
-          <div class="flex gap-2 mt-2">
-            <button onclick="downloadLogoSVG()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium">Download SVG</button>
-            <button onclick="askBrandAI()" class="bg-purple-600/30 hover:bg-purple-600/40 text-purple-200 border border-purple-500/40 px-3 py-1.5 rounded-lg text-xs font-medium">AI Brand Kit</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: FINANCE & INSTANT SLIPS -->
-    <section id="tab-finance" class="tab-panel space-y-4">
-      <div class="glass rounded-2xl p-5 shadow-lg no-print">
-        <p class="text-xs text-slate-400 uppercase tracking-wider">Net Balance</p>
-        <h2 id="balance" class="text-3xl font-extrabold text-white mt-1">Rs. 0</h2>
-        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-700/50">
-          <div>
-            <p class="text-xs text-slate-400">Total Income</p>
-            <p id="income" class="text-sm font-semibold text-emerald-400">+ Rs. 0</p>
-          </div>
-          <div>
-            <p class="text-xs text-slate-400">Total Expense</p>
-            <p id="expense" class="text-sm font-semibold text-rose-400">- Rs. 0</p>
-          </div>
+    <!-- VIEW 3: LEDGER & SLIPS -->
+    <section id="view-ledger" class="view space-y-4">
+      <div class="grid grid-cols-3 gap-3 no-print">
+        <div class="panel rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400">Net Balance</div>
+          <div id="netVal" class="text-lg font-bold text-white mt-1">Rs. 0</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400">Income</div>
+          <div id="incVal" class="text-lg font-semibold text-emerald-400 mt-1">Rs. 0</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400">Expenses</div>
+          <div id="expVal" class="text-lg font-semibold text-rose-400 mt-1">Rs. 0</div>
         </div>
       </div>
 
-      <div class="glass rounded-2xl p-4 no-print">
-        <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
-        <div class="space-y-3">
-          <input id="title" type="text" placeholder="Item name (e.g., Tuition Fee, Fuel, Order)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+      <div class="grid md:grid-cols-2 gap-4">
+        <!-- Entry -->
+        <div class="panel rounded-3xl p-5 space-y-3 no-print">
+          <h3 class="text-sm font-semibold text-white">New Ledger Entry</h3>
+          <input id="entryLabel" type="text" placeholder="Description" class="field w-full rounded-xl px-3.5 py-2.5 text-sm" />
           <div class="grid grid-cols-2 gap-2">
-            <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-            <select id="type" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
-              <option value="income">Income (+)</option>
-              <option value="expense">Expense (-)</option>
+            <input id="entryAmt" type="number" placeholder="Amount" class="field rounded-xl px-3.5 py-2.5 text-sm" />
+            <select id="entryKind" class="field rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
             </select>
           </div>
-          <button onclick="addEntry()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-2.5 rounded-xl text-sm">Save Record</button>
+          <button onclick="addLedger()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold text-white">Add Entry</button>
+        </div>
+
+        <!-- Receipt -->
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <div class="no-print space-y-2.5">
+            <h3 class="text-sm font-semibold text-white">Quick Receipt</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="slipOrg" type="text" placeholder="Sender / Org" class="field rounded-xl px-3 py-2 text-xs" />
+              <input id="slipTo" type="text" placeholder="Client / Recipient" class="field rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="slipNote" type="text" placeholder="For" class="field rounded-xl px-3 py-2 text-xs" />
+              <input id="slipSum" type="number" placeholder="Amount" class="field rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="flex gap-2">
+              <button onclick="makeSlip(false)" class="flex-1 py-2 rounded-xl text-xs bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.08]">Preview</button>
+              <button onclick="makeSlip(true)" class="flex-1 py-2 rounded-xl text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/25">Preview + Log</button>
+            </div>
+          </div>
+
+          <div id="receiptCard" class="rounded-2xl bg-[#060911] border border-white/[0.07] p-4 text-xs space-y-1.5">
+            <div class="flex justify-between font-semibold text-white pb-1.5 border-b border-white/[0.07]">
+              <span id="outOrg">NEXUS</span>
+              <span id="outDate" class="text-slate-400 font-normal"></span>
+            </div>
+            <div class="text-slate-400">To: <span id="outTo" class="text-slate-200">—</span></div>
+            <div class="text-slate-400">Item: <span id="outNote" class="text-slate-200">—</span></div>
+            <div class="pt-1.5 border-t border-white/[0.07] flex justify-between items-center">
+              <span class="text-slate-400">Total</span>
+              <span id="outSum" class="text-sm font-bold text-emerald-400">Rs. 0</span>
+            </div>
+            <button onclick="window.print()" class="no-print mt-2 w-full py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.07]">Print / PDF</button>
+          </div>
         </div>
       </div>
 
-      <div class="glass rounded-2xl p-4">
-        <div class="no-print">
-          <h3 class="text-sm font-semibold mb-3 text-cyan-300">Instant Receipt / Fee Slip Maker</h3>
-          <div class="space-y-3 mb-4">
-            <input id="bizName" type="text" placeholder="Business / Academy Name" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-            <input id="clientName" type="text" placeholder="Client / Student Name" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-            <div class="grid grid-cols-2 gap-2">
-              <input id="slipDesc" type="text" placeholder="Service / Item" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-              <input id="slipAmt" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="generateSlip(false)" class="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 rounded-xl text-xs border border-slate-600">Generate Slip</button>
-              <button onclick="generateSlip(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-xl text-xs">Slip + Add Income</button>
-            </div>
-          </div>
+      <div class="panel rounded-3xl p-5 no-print">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-semibold text-white">History</h3>
+          <input id="filterBox" oninput="drawLedger()" type="text" placeholder="Filter..." class="field rounded-lg px-3 py-1.5 text-xs w-40" />
         </div>
-        <div id="receiptBox" class="rounded-xl p-4 bg-slate-950 border border-slate-800">
-          <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
-            <span id="rBiz" class="font-bold text-sm text-cyan-400">NEXUS OS RECEIPT</span>
-            <span id="rDate" class="text-[11px] text-slate-400"></span>
-          </div>
-          <p class="text-xs text-slate-400">Received From: <span id="rClient" class="text-white font-medium">—</span></p>
-          <p class="text-xs text-slate-400 mt-1">For: <span id="rDesc" class="text-white font-medium">—</span></p>
-          <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
-            <span class="text-xs text-slate-400">Total Paid</span>
-            <span id="rAmt" class="text-base font-extrabold text-emerald-400">Rs. 0</span>
-          </div>
-          <button onclick="window.print()" class="no-print mt-3 w-full bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 py-1.5 rounded-lg text-xs font-medium">Print / Save as PDF</button>
-        </div>
-      </div>
-
-      <div class="no-print">
-        <div class="flex justify-between items-center gap-2 mb-3">
-          <h3 class="text-sm font-semibold text-slate-300">Recent Activity</h3>
-          <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-36 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div id="list" class="space-y-2"></div>
+        <div id="ledgerRows" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- TAB 4: TASKS & BACKUP -->
-    <section id="tab-tasks" class="tab-panel space-y-4 no-print">
-      <div class="glass rounded-2xl p-4">
-        <h3 class="text-sm font-semibold mb-3 text-amber-300">Daily Priority Tasks</h3>
-        <div class="flex gap-2 mb-3">
-          <input id="taskInput" type="text" placeholder="Add a priority task for today..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
-          <button onclick="addTask()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
+    <!-- VIEW 4: TASKS & SYNC -->
+    <section id="view-tasks" class="view space-y-4 no-print">
+      <div class="panel rounded-3xl p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-white">Today's Queue</h2>
+        <div class="flex gap-2">
+          <input id="queueInput" type="text" placeholder="Add a focused task..." class="field flex-1 rounded-xl px-3.5 py-2.5 text-sm" />
+          <button onclick="addQueueItem()" class="btn-primary px-5 rounded-xl text-xs font-semibold text-white">Add</button>
         </div>
-        <div id="taskList" class="space-y-2"></div>
+        <div id="queueRows" class="space-y-2 pt-1"></div>
       </div>
 
-      <div class="glass rounded-2xl p-4">
-        <div class="flex justify-between items-center gap-2 mb-2">
-          <span class="text-sm font-semibold text-cyan-300">Backup / Restore Data</span>
+      <div class="panel rounded-3xl p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white">State Backup (JSON)</h3>
           <div class="flex gap-1.5">
-            <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs">Generate</button>
-            <button onclick="copyEl('backupText')" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Copy</button>
-            <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Restore</button>
+            <button onclick="dumpState()" class="px-3 py-1.5 rounded-lg text-xs bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.07]">Export</button>
+            <button onclick="copyText('stateBox')" class="px-3 py-1.5 rounded-lg text-xs bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/25">Copy</button>
+            <button onclick="loadState()" class="px-3 py-1.5 rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/25">Import</button>
           </div>
         </div>
-        <textarea id="backupText" rows="5" placeholder="Click Generate to export JSON backup, or paste saved JSON here and click Restore..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300"></textarea>
+        <textarea id="stateBox" rows="4" placeholder="Export JSON or paste a saved JSON snapshot to import..." class="field w-full rounded-xl p-3 text-xs font-mono"></textarea>
       </div>
     </section>
 
   </main>
 
-  <!-- Bottom Multitasking Navigation -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 glass border-x-0 border-b-0 px-3 py-2 no-print">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5">
-      <button onclick="switchTab('ai', this)" class="nav-btn nav-active rounded-xl py-2 text-[11px] font-bold transition">✨ AI Studio</button>
-      <button onclick="switchTab('brand', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">🎨 Brand Lab</button>
-      <button onclick="switchTab('finance', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">💰 Finance</button>
-      <button onclick="switchTab('tasks', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">✅ Tasks</button>
-    </div>
-  </nav>
-
   <script>
-    let records = [];
-    let tasks = [];
-    try { records = JSON.parse(localStorage.getItem('nexus_data')) || []; } catch { records = []; }
-    try { tasks = JSON.parse(localStorage.getItem('nexus_tasks')) || []; } catch { tasks = []; }
-    document.getElementById('rDate').innerText = new Date().toLocaleDateString();
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    let ledger = JSON.parse(localStorage.getItem('nexus_data') || '[]');
+    let queue = JSON.parse(localStorage.getItem('nexus_tasks') || '[]');
+    document.getElementById('outDate').textContent = new Date().toLocaleDateString();
 
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('nav-active');
-        b.classList.add('text-slate-400');
-      });
-      btn.classList.add('nav-active');
-      btn.classList.remove('text-slate-400');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openView(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('is-active'));
+      document.getElementById('view-' + name).classList.add('is-active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
     }
 
     function setApiKeyManual() {
-      const current = localStorage.getItem('nexus_gemini_key') || '';
-      const next = window.prompt('Paste your Google Gemini API Key (saved locally in this browser):', current);
-      if (next !== null) {
-        if (next.trim()) {
-          localStorage.setItem('nexus_gemini_key', next.trim());
-          alert('API Key saved!');
-        } else {
-          localStorage.removeItem('nexus_gemini_key');
-          alert('API Key removed.');
-        }
+      const cur = localStorage.getItem('nexus_gemini_key') || '';
+      const val = window.prompt('Google Gemini API Key:', cur);
+      if (val === null) return;
+      if (val.trim()) {
+        localStorage.setItem('nexus_gemini_key', val.trim());
+        alert('Saved.');
+      } else {
+        localStorage.removeItem('nexus_gemini_key');
+        alert('Cleared.');
       }
     }
 
-    function clearAI() {
-      document.getElementById('aiPrompt').value = '';
-      document.getElementById('aiOutput').innerText = '';
-      document.getElementById('aiOutputBox').classList.add('hidden');
+    function resetAI() {
+      document.getElementById('aiInput').value = '';
+      document.getElementById('aiResult').textContent = '';
+      document.getElementById('aiResultWrap').classList.add('hidden');
     }
 
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    async function runAI() {
+      const prompt = document.getElementById('aiInput').value.trim();
+      const lens = document.getElementById('aiLens').value;
+      if (!prompt) return;
 
-    async function runGeminiCall(promptText, mode = 'assistant') {
-      let apiKey = (localStorage.getItem('nexus_gemini_key') || '').trim();
-      if (!apiKey) {
-        const entered = window.prompt('Paste your Google Gemini API Key (saved locally in this browser):');
+      let key = (localStorage.getItem('nexus_gemini_key') || '').trim();
+      if (!key) {
+        const entered = window.prompt('Paste your Google Gemini API Key:');
         if (!entered || !entered.trim()) return;
-        apiKey = entered.trim();
-        localStorage.setItem('nexus_gemini_key', apiKey);
+        key = entered.trim();
+        localStorage.setItem('nexus_gemini_key', key);
       }
 
-      const status = document.getElementById('aiStatus');
-      const box = document.getElementById('aiOutputBox');
-      const out = document.getElementById('aiOutput');
-      const btn = document.getElementById('aiBtn');
+      const loader = document.getElementById('aiLoader');
+      const wrap = document.getElementById('aiResultWrap');
+      const out = document.getElementById('aiResult');
+      const btn = document.getElementById('runBtn');
 
-      status.classList.remove('hidden');
-      box.classList.add('hidden');
+      loader.classList.remove('hidden');
+      wrap.classList.add('hidden');
       btn.disabled = true;
 
-      const langRule = 'Always respond in clear, natural English unless the user explicitly asks for another language.';
-      const systemPrompts = {
-        assistant: `You are NEXUS AI OS, an elite all-in-one global AI assistant. Give clear, sharp, practical, well-structured answers. ${langRule}`,
-        brand: `You are a world-class Brand Identity & Logo Strategist. Help companies create logo concepts, brand names, color palettes, taglines, and marketing strategies. ${langRule}`,
-        tutor: `You are an expert Study & Exam Tutor. Explain concepts simply with clear points and real-life examples. ${langRule}`,
-        business: `You are a Senior Business Strategist & Copywriter. Deliver concise, actionable plans and copy. ${langRule}`
+      const lensMap = {
+        general: 'Be concise, sharp, and practical in clear English.',
+        founder: 'Act as a sharp product & startup strategist in clear English.',
+        study: 'Explain clearly with structure and concrete examples in English.',
+        copy: 'Write clean, modern, high-craft copy in English.'
       };
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const body = JSON.stringify({
-        contents: [{ parts: [{ text: `${systemPrompts[mode] || systemPrompts.assistant}\n\nUser Request:\n${promptText}` }] }]
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const payload = JSON.stringify({
+        contents: [{ parts: [{ text: `${lensMap[lens] || lensMap.general}\n\n${prompt}` }] }]
       });
 
       try {
-        let res = null;
-        let rawText = '';
-        for (let attempt = 0; attempt < 3; attempt++) {
-          if (attempt > 0) status.innerText = `Model busy, retrying (${attempt + 1}/3)...`;
-          else status.innerText = 'Generating response with Gemini AI...';
-
-          res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body
-          });
-          rawText = await res.text();
+        let res, raw = '';
+        for (let i = 0; i < 3; i++) {
+          loader.textContent = i === 0 ? 'Thinking...' : `High load, retrying (${i + 1}/3)...`;
+          res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
+          raw = await res.text();
           if (res.status !== 503 && res.status !== 429) break;
-          await sleep(1500 * (attempt + 1));
+          await sleep(1500 * (i + 1));
         }
-
-        let data = null;
-        try { data = JSON.parse(rawText); } catch { data = null; }
-
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch {}
         if (!res.ok) {
-          const msg = data?.error?.message || rawText || ('HTTP ' + res.status);
-          out.innerText = `Error (${res.status}): ${msg}`;
+          out.textContent = parsed?.error?.message || `HTTP ${res.status}: ${raw}`;
         } else {
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          out.innerText = reply ? reply.trim() : ('Empty response: ' + rawText);
+          out.textContent = (parsed?.candidates?.[0]?.content?.parts?.[0]?.text || raw).trim();
         }
-        box.classList.remove('hidden');
-      } catch (e) {
-        out.innerText = 'Network error: ' + (e && e.message ? e.message : String(e));
-        box.classList.remove('hidden');
+        wrap.classList.remove('hidden');
+      } catch (err) {
+        out.textContent = err.message || String(err);
+        wrap.classList.remove('hidden');
       } finally {
-        status.classList.add('hidden');
+        loader.classList.add('hidden');
         btn.disabled = false;
       }
     }
 
-    function askGemini() {
-      const prompt = document.getElementById('aiPrompt').value.trim();
-      const mode = document.getElementById('aiMode').value;
-      if (!prompt) return alert('Please enter a prompt or question first.');
-      runGeminiCall(prompt, mode);
+    function presetPrompt(lens, text) {
+      document.getElementById('aiLens').value = lens;
+      document.getElementById('aiInput').value = text;
+      runAI();
     }
 
-    function quickAI(mode, text) {
-      document.getElementById('aiMode').value = mode;
-      document.getElementById('aiPrompt').value = text;
-      runGeminiCall(text, mode);
-    }
-
-    function generateLogo() {
-      const name = document.getElementById('bName').value.trim() || 'NEXUS';
-      const tag = document.getElementById('bTag').value.trim() || 'Built for the Future';
-      const [c1, c2] = document.getElementById('bTheme').value.split(',');
-      const letter = name[0].toUpperCase();
-
-      document.getElementById('logoPreview').innerHTML = `
-        <svg id="mySvgLogo" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-          <rect width="64" height="64" rx="16" fill="url(#lg)"/>
-          <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui" font-size="30" font-weight="900">${letter}</text>
+    function renderMark() {
+      const title = (document.getElementById('brandTitle').value.trim() || 'NEXUS').toUpperCase();
+      const line = document.getElementById('brandLine').value.trim() || 'Precision digital workspace';
+      const [c1, c2] = document.getElementById('brandPalette').value.split(',');
+      document.getElementById('markInner').innerHTML = `
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="url(#mg)"/>
+          <circle cx="32" cy="32" r="11" stroke="#ffffff" stroke-width="4.5"/>
         </svg>
         <div>
-          <p class="text-2xl font-black tracking-tight text-white">${name.toUpperCase()}</p>
-          <p class="text-xs text-slate-400">${tag}</p>
+          <div class="text-2xl font-bold tracking-tight text-white">${title}</div>
+          <div class="text-xs text-slate-400">${line}</div>
         </div>`;
     }
 
-    function downloadLogoSVG() {
-      const svg = document.querySelector('#logoPreview svg');
+    function exportMark() {
+      const svg = document.querySelector('#markInner svg');
       if (!svg) return;
       const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'nexus-logo.svg';
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mark.svg';
       a.click();
-      URL.revokeObjectURL(url);
     }
 
-    function askBrandAI() {
-      const name = document.getElementById('bName').value.trim() || 'My Brand';
-      const tag = document.getElementById('bTag').value.trim() || 'Modern global brand';
-      document.querySelector('.nav-btn').click();
-      quickAI('brand', `Create a complete brand kit in English for "${name}" (${tag}): brand story, 3 taglines, hex color palette, font pairing, and launch post idea.`);
+    function brandDirection() {
+      const title = document.getElementById('brandTitle').value.trim() || 'NEXUS';
+      const line = document.getElementById('brandLine').value.trim() || 'Modern workspace';
+      openView('ask', document.querySelector('.tab-btn'));
+      presetPrompt('founder', `Give concise brand positioning, 3 taglines, typography pairing, and launch angle for "${title}" (${line}).`);
     }
 
-    function copyEl(id) {
+    function copyText(id) {
       const el = document.getElementById(id);
-      const text = el.value !== undefined ? el.value : el.innerText;
-      if (!text) return;
-      navigator.clipboard?.writeText(text).catch(() => {});
-      alert('Copied to clipboard!');
+      const val = el.value !== undefined ? el.value : el.textContent;
+      if (val) navigator.clipboard?.writeText(val).catch(() => {});
     }
 
-    function render() {
-      const list = document.getElementById('list');
-      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-      list.innerHTML = '';
+    function drawLedger() {
+      const q = (document.getElementById('filterBox')?.value || '').toLowerCase().trim();
+      const rows = document.getElementById('ledgerRows');
+      rows.innerHTML = '';
       let inc = 0, exp = 0;
 
-      records.forEach((item, index) => {
+      ledger.forEach((item, i) => {
         const amt = Number(item.amount) || 0;
-        if (item.type === 'income') inc += amt;
-        else exp += amt;
-        if (query && !String(item.title || '').toLowerCase().includes(query)) return;
-
-        list.innerHTML += `
-          <div class="glass rounded-xl p-3 flex justify-between items-center">
+        if (item.type === 'income') inc += amt; else exp += amt;
+        if (q && !String(item.title).toLowerCase().includes(q)) return;
+        rows.innerHTML += `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs">
             <div>
-              <p class="text-sm font-medium">${item.title}</p>
-              <p class="text-[11px] text-slate-400">${item.date || ''}</p>
+              <div class="font-medium text-slate-200">${item.title}</div>
+              <div class="text-[11px] text-slate-500">${item.date || ''}</div>
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-sm font-bold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${item.type === 'income' ? '+' : '-'} Rs. ${amt}</span>
-              <button onclick="removeEntry(${index})" class="text-xs text-slate-500 hover:text-rose-400">✕</button>
+              <span class="font-semibold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+                ${item.type === 'income' ? '+' : '-'} Rs. ${amt}
+              </span>
+              <button onclick="delLedger(${i})" class="text-slate-500 hover:text-rose-400">×</button>
             </div>
           </div>`;
       });
 
-      document.getElementById('income').innerText = `+ Rs. ${inc}`;
-      document.getElementById('expense').innerText = `- Rs. ${exp}`;
-      document.getElementById('balance').innerText = `Rs. ${inc - exp}`;
-      localStorage.setItem('nexus_data', JSON.stringify(records));
+      document.getElementById('incVal').textContent = `Rs. ${inc}`;
+      document.getElementById('expVal').textContent = `Rs. ${exp}`;
+      document.getElementById('netVal').textContent = `Rs. ${inc - exp}`;
+      localStorage.setItem('nexus_data', JSON.stringify(ledger));
     }
 
-    function renderTasks() {
-      const taskList = document.getElementById('taskList');
-      taskList.innerHTML = '';
-      tasks.forEach((t, i) => {
-        taskList.innerHTML += `
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
-            <button onclick="toggleTask(${i})" class="flex items-center gap-2.5 text-left flex-1">
-              <span class="text-sm">${t.done ? '✅' : '⬜'}</span>
-              <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
+    function addLedger() {
+      const title = document.getElementById('entryLabel').value.trim();
+      const amount = parseFloat(document.getElementById('entryAmt').value);
+      const type = document.getElementById('entryKind').value;
+      if (!title || isNaN(amount) || amount <= 0) return;
+      ledger.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
+      document.getElementById('entryLabel').value = '';
+      document.getElementById('entryAmt').value = '';
+      drawLedger();
+    }
+
+    function delLedger(i) { ledger.splice(i, 1); drawLedger(); }
+
+    function makeSlip(logIncome) {
+      const org = document.getElementById('slipOrg').value.trim() || 'NEXUS';
+      const to = document.getElementById('slipTo').value.trim() || 'Recipient';
+      const note = document.getElementById('slipNote').value.trim() || 'Item';
+      const sum = parseFloat(document.getElementById('slipSum').value);
+      if (isNaN(sum) || sum <= 0) return;
+      document.getElementById('outOrg').textContent = org;
+      document.getElementById('outTo').textContent = to;
+      document.getElementById('outNote').textContent = note;
+      document.getElementById('outSum').textContent = `Rs. ${sum}`;
+      document.getElementById('outDate').textContent = new Date().toLocaleDateString();
+      if (logIncome) {
+        ledger.unshift({ title: `${to} — ${note}`, amount: sum, type: 'income', date: new Date().toLocaleDateString() });
+        drawLedger();
+      }
+    }
+
+    function drawQueue() {
+      const rows = document.getElementById('queueRows');
+      rows.innerHTML = '';
+      queue.forEach((t, i) => {
+        rows.innerHTML += `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs">
+            <button onclick="flipQueue(${i})" class="flex items-center gap-2.5 text-left flex-1">
+              <span>${t.done ? '●' : '○'}</span>
+              <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
             </button>
-            <button onclick="deleteTask(${i})" class="text-xs text-slate-500 hover:text-rose-400 px-2">✕</button>
+            <button onclick="delQueue(${i})" class="text-slate-500 hover:text-rose-400">×</button>
           </div>`;
       });
-      localStorage.setItem('nexus_tasks', JSON.stringify(tasks));
+      localStorage.setItem('nexus_tasks', JSON.stringify(queue));
     }
 
-    function addEntry() {
-      const title = document.getElementById('title').value.trim();
-      const amount = parseFloat(document.getElementById('amount').value);
-      const type = document.getElementById('type').value;
-      if (!title || isNaN(amount) || amount <= 0) return alert('Please enter a valid item name and amount.');
-      records.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
-      document.getElementById('title').value = '';
-      document.getElementById('amount').value = '';
-      render();
+    function addQueueItem() {
+      const el = document.getElementById('queueInput');
+      if (!el.value.trim()) return;
+      queue.unshift({ text: el.value.trim(), done: false });
+      el.value = '';
+      drawQueue();
     }
 
-    function addTask() {
-      const input = document.getElementById('taskInput');
-      if (!input.value.trim()) return;
-      tasks.unshift({ text: input.value.trim(), done: false });
-      input.value = '';
-      renderTasks();
+    function flipQueue(i) { queue[i].done = !queue[i].done; drawQueue(); }
+    function delQueue(i) { queue.splice(i, 1); drawQueue(); }
+
+    function dumpState() {
+      document.getElementById('stateBox').value = JSON.stringify({ ledger, queue }, null, 2);
     }
 
-    function toggleTask(i) { tasks[i].done = !tasks[i].done; renderTasks(); }
-    function deleteTask(i) { tasks.splice(i, 1); renderTasks(); }
-    function removeEntry(i) { records.splice(i, 1); render(); }
-
-    function generateSlip(alsoAddIncome) {
-      const biz = document.getElementById('bizName').value.trim() || 'NEXUS OS RECEIPT';
-      const client = document.getElementById('clientName').value.trim() || 'Valued Client';
-      const desc = document.getElementById('slipDesc').value.trim() || 'Service / Fee';
-      const amt = parseFloat(document.getElementById('slipAmt').value);
-      if (isNaN(amt) || amt <= 0) return alert('Please enter a valid receipt amount.');
-      document.getElementById('rBiz').innerText = biz;
-      document.getElementById('rClient').innerText = client;
-      document.getElementById('rDesc').innerText = desc;
-      document.getElementById('rAmt').innerText = `Rs. ${amt}`;
-      document.getElementById('rDate').innerText = new Date().toLocaleDateString();
-      if (alsoAddIncome) {
-        records.unshift({ title: `Slip: ${client} (${desc})`, amount: amt, type: 'income', date: new Date().toLocaleDateString() });
-        render();
-      }
-    }
-
-    function exportBackup() {
-      document.getElementById('backupText').value = JSON.stringify({ records, tasks }, null, 2);
-    }
-
-    function restoreBackup() {
+    function loadState() {
       try {
-        const parsed = JSON.parse(document.getElementById('backupText').value);
-        if (Array.isArray(parsed.records)) records = parsed.records;
-        if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
-        render();
-        renderTasks();
-        alert('Backup restored!');
-      } catch {
-        alert('Please paste valid JSON backup data.');
-      }
+        const d = JSON.parse(document.getElementById('stateBox').value);
+        if (Array.isArray(d.ledger)) ledger = d.ledger;
+        if (Array.isArray(d.queue)) queue = d.queue;
+        drawLedger(); drawQueue();
+      } catch {}
     }
 
-    render();
-    renderTasks();
+    drawLedger();
+    drawQueue();
   </script>
 </body>
 </html>
