@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS OS — Smart Finance, Tasks & Instant Slips</title>
+  <title>NEXUS AI OS — All-in-One AI Workspace, Brand Lab & Smart Finance</title>
+  <meta name="description" content="NEXUS AI OS is a fast, multitasking AI operating system powered by Google Gemini. Create brand identities, logos, marketing copy, instant receipts, finance tracking, and daily tasks in one place." />
+  <meta name="keywords" content="AI workspace, Gemini AI app, logo maker AI, brand identity generator, smart finance tracker, instant receipt maker, productivity OS" />
+  <meta property="og:title" content="NEXUS AI OS — All-in-One AI Studio" />
+  <meta property="og:description" content="Research, build brands & logos, track finances, generate PDF slips, and manage tasks with live Gemini AI." />
+  <meta property="og:type" content="website" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#070b14" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: #090d16; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .glass { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+    body { background: #070b14; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,0.12); }
+    .nav-active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #ffffff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
@@ -17,135 +25,337 @@
     }
   </style>
 </head>
-<body class="min-h-screen p-4 pb-24 max-w-xl mx-auto">
+<body class="min-h-screen pb-24">
 
-  <!-- Header -->
-  <header class="flex justify-between items-center mb-6 no-print">
-    <div>
-      <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NEXUS OS</h1>
-      <p class="text-xs text-slate-400">Finance, Daily Tasks & Instant Slips</p>
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass border-x-0 border-t-0 px-4 py-3 no-print">
+    <div class="max-w-3xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-black text-sm text-slate-950 shadow-lg shadow-cyan-500/20">N</div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">NEXUS AI OS</h1>
+          <p class="text-[10px] text-slate-400 -mt-0.5">All-in-One Gemini AI Studio</p>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+        ● v2.0 Live AI
+      </span>
     </div>
-    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.5 Complete</span>
   </header>
 
-  <!-- Balance Summary -->
-  <div class="glass rounded-2xl p-5 mb-6 shadow-lg no-print">
-    <p class="text-xs text-slate-400 uppercase tracking-wider">Net Balance</p>
-    <h2 id="balance" class="text-3xl font-extrabold text-white mt-1">Rs. 0</h2>
-    <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-700/50">
-      <div>
-        <p class="text-xs text-slate-400">Total Income</p>
-        <p id="income" class="text-sm font-semibold text-emerald-400">+ Rs. 0</p>
-      </div>
-      <div>
-        <p class="text-xs text-slate-400">Total Expense</p>
-        <p id="expense" class="text-sm font-semibold text-rose-400">- Rs. 0</p>
-      </div>
-    </div>
-  </div>
+  <main class="max-w-3xl mx-auto p-4 space-y-5">
 
-  <!-- Add Transaction -->
-  <div class="glass rounded-2xl p-4 mb-6 no-print">
-    <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
-    <div class="space-y-3">
-      <input id="title" type="text" placeholder="Item name (e.g. Tuition Fee, Fuel, Order)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-      <div class="grid grid-cols-2 gap-2">
-        <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-        <select id="type" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
-          <option value="income">Income (+)</option>
-          <option value="expense">Expense (-)</option>
-        </select>
-      </div>
-      <button onclick="addEntry()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition">
-        Save Record
-      </button>
-    </div>
-  </div>
-
-  <!-- Daily Priority Tasks -->
-  <div class="glass rounded-2xl p-4 mb-6 no-print">
-    <h3 class="text-sm font-semibold mb-3 text-amber-300">Daily Priority Tasks</h3>
-    <div class="flex gap-2 mb-3">
-      <input id="taskInput" type="text" placeholder="Aaj ka zaroori kaam likhein..." class="flex-1 bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
-      <button onclick="addTask()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">
-        Add
-      </button>
-    </div>
-    <div id="taskList" class="space-y-2"></div>
-  </div>
-
-  <!-- Instant Receipt / Fee Slip Maker -->
-  <div class="glass rounded-2xl p-4 mb-6">
-    <div class="no-print">
-      <h3 class="text-sm font-semibold mb-3 text-cyan-300">Instant Receipt / Fee Slip Maker</h3>
-      <div class="space-y-3 mb-4">
-        <input id="bizName" type="text" placeholder="Your Name / Academy / Shop Name" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-        <input id="clientName" type="text" placeholder="Client / Student Name" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-        <div class="grid grid-cols-2 gap-2">
-          <input id="slipDesc" type="text" placeholder="Service / Item" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
-          <input id="slipAmt" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+    <!-- TAB 1: AI COMMAND STUDIO -->
+    <section id="tab-ai" class="tab-panel active space-y-4">
+      <div class="glass rounded-2xl p-5 shadow-xl">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">AI Command Center</h2>
+            <p class="text-xs text-slate-400">Research, write, solve problems, or strategize instantly with Gemini AI.</p>
+          </div>
+          <select id="aiMode" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400">
+            <option value="assistant">⚡ Universal AI</option>
+            <option value="business">💼 Business & Strategy</option>
+            <option value="tutor">🎓 Study & Exam Tutor</option>
+            <option value="brand">🎨 Brand & Logo AI</option>
+          </select>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="generateSlip(false)" class="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 rounded-xl text-xs border border-slate-600">
-            Generate Slip
+
+        <textarea id="aiPrompt" rows="3" placeholder="Kuch bhi poochein... (e.g. 'Create a launch plan for my clothing brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="askGemini()" id="aiBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-cyan-500/15">
+            Run Gemini AI
           </button>
-          <button onclick="generateSlip(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-xl text-xs">
-            Slip + Add Income
+          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-xl text-xs font-medium">
+            Copy
           </button>
         </div>
-      </div>
-    </div>
 
-    <div id="receiptBox" class="rounded-xl p-4 bg-slate-950/80 border border-slate-700/70">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
-        <span id="rBiz" class="font-bold text-sm text-cyan-400">NEXUS OS RECEIPT</span>
-        <span id="rDate" class="text-[11px] text-slate-400"></span>
+        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI soch raha hai...</div>
+        <div id="aiOutputBox" class="hidden mt-4 bg-slate-950/90 border border-slate-800 rounded-xl p-4">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">AI Response</p>
+          <div id="aiOutput" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+        </div>
       </div>
-      <p class="text-xs text-slate-400">Received From: <span id="rClient" class="text-white font-medium">—</span></p>
-      <p class="text-xs text-slate-400 mt-1">For: <span id="rDesc" class="text-white font-medium">—</span></p>
-      <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
-        <span class="text-xs text-slate-400">Total Paid</span>
-        <span id="rAmt" class="text-base font-extrabold text-emerald-400">Rs. 0</span>
-      </div>
-      <button onclick="window.print()" class="no-print mt-3 w-full bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 py-1.5 rounded-lg text-xs font-medium">
-        Print / Save as PDF
-      </button>
-    </div>
-  </div>
 
-  <!-- Recent Activity, Search & Backup/Restore -->
-  <div class="no-print">
-    <div class="flex justify-between items-center gap-2 mb-3">
-      <h3 class="text-sm font-semibold text-slate-300">Recent Activity</h3>
-      <div class="flex gap-1.5">
-        <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded-lg px-2 py-1 text-xs">
-          Backup
+      <!-- Quick Action Chips -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="quickAI('business', 'Write a high-converting Instagram ad caption and 3 marketing ideas for a new tech startup.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+          <p class="text-xs font-bold text-cyan-300">Ad Copy</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Instant marketing</p>
         </button>
-        <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-28 bg-slate-900/80 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
+        <button onclick="quickAI('brand', 'Suggest 5 modern global brand names, a tagline, and a color palette for an AI productivity company.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+          <p class="text-xs font-bold text-purple-300">Brand Kit</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Names & colors</p>
+        </button>
+        <button onclick="quickAI('tutor', 'Create a 5-point quick revision summary with one real-life example for Newtons Laws of Motion.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+          <p class="text-xs font-bold text-amber-300">Study Notes</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Fast revision</p>
+        </button>
+        <button onclick="quickAI('assistant', 'Write a short, polite, professional client follow-up email for a pending invoice.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+          <p class="text-xs font-bold text-emerald-300">Pro Email</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Ready to send</p>
+        </button>
       </div>
-    </div>
+    </section>
 
-    <div id="backupBox" class="hidden glass rounded-xl p-3 mb-3">
-      <div class="flex justify-between items-center gap-2 mb-2">
-        <span class="text-xs font-semibold text-cyan-300">Backup / Restore Data</span>
-        <div class="flex gap-1.5">
-          <button onclick="copyBackup()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Copy</button>
-          <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Restore</button>
+    <!-- TAB 2: BRAND & LOGO LAB -->
+    <section id="tab-brand" class="tab-panel space-y-4">
+      <div class="glass rounded-2xl p-5 shadow-xl">
+        <h2 class="text-lg font-bold text-white">Brand & SVG Logo Lab</h2>
+        <p class="text-xs text-slate-400 mb-4">Apni company ka naam, industry, aur color style likhein — instant SVG logo preview aur AI brand strategy paayein.</p>
+
+        <div class="grid sm:grid-cols-2 gap-3 mb-3">
+          <input id="bName" type="text" placeholder="Company Name (e.g. Nexus)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+          <input id="bTag" type="text" placeholder="Tagline (e.g. Built for the Future)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <select id="bTheme" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+            <option value="#06b6d4,#2563eb">Cyber Cyan / Blue</option>
+            <option value="#10b981,#0f766e">Emerald / Trust</option>
+            <option value="#f59e0b,#dc2626">Gold / Energy</option>
+            <option value="#a855f7,#ec4899">Neon Purple / Pink</option>
+          </select>
+          <button onclick="generateLogo()" class="bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-semibold py-2.5 rounded-xl text-sm">
+            Generate Logo
+          </button>
+        </div>
+
+        <!-- Live Logo Preview -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center gap-3">
+          <div id="logoPreview" class="flex items-center gap-3">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui" font-size="30" font-weight="900">N</text>
+            </svg>
+            <div>
+              <p id="logoText" class="text-2xl font-black tracking-tight text-white">NEXUS</p>
+              <p id="logoSub" class="text-xs text-slate-400">Built for the Future</p>
+            </div>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <button onclick="downloadLogoSVG()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium">Download SVG</button>
+            <button onclick="askBrandAI()" class="bg-purple-600/30 hover:bg-purple-600/40 text-purple-200 border border-purple-500/40 px-3 py-1.5 rounded-lg text-xs font-medium">AI Brand Kit</button>
+          </div>
         </div>
       </div>
-      <textarea id="backupText" rows="4" placeholder="Backup yahan aayega, ya purana JSON yahan paste karke Restore dabayein..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-slate-300"></textarea>
-    </div>
+    </section>
 
-    <div id="list" class="space-y-2"></div>
-  </div>
+    <!-- TAB 3: FINANCE & INSTANT SLIPS -->
+    <section id="tab-finance" class="tab-panel space-y-4">
+      <div class="glass rounded-2xl p-5 shadow-lg no-print">
+        <p class="text-xs text-slate-400 uppercase tracking-wider">Net Balance</p>
+        <h2 id="balance" class="text-3xl font-extrabold text-white mt-1">Rs. 0</h2>
+        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-700/50">
+          <div>
+            <p class="text-xs text-slate-400">Total Income</p>
+            <p id="income" class="text-sm font-semibold text-emerald-400">+ Rs. 0</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Total Expense</p>
+            <p id="expense" class="text-sm font-semibold text-rose-400">- Rs. 0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 no-print">
+        <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
+        <div class="space-y-3">
+          <input id="title" type="text" placeholder="Item name (e.g. Tuition Fee, Fuel, Order)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+            <select id="type" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+              <option value="income">Income (+)</option>
+              <option value="expense">Expense (-)</option>
+            </select>
+          </div>
+          <button onclick="addEntry()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-2.5 rounded-xl text-sm">Save Record</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4">
+        <div class="no-print">
+          <h3 class="text-sm font-semibold mb-3 text-cyan-300">Instant Receipt / Fee Slip Maker</h3>
+          <div class="space-y-3 mb-4">
+            <input id="bizName" type="text" placeholder="Business / Academy Name" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+            <input id="clientName" type="text" placeholder="Client / Student Name" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="slipDesc" type="text" placeholder="Service / Item" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+              <input id="slipAmt" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="generateSlip(false)" class="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 rounded-xl text-xs border border-slate-600">Generate Slip</button>
+              <button onclick="generateSlip(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-xl text-xs">Slip + Add Income</button>
+            </div>
+          </div>
+        </div>
+        <div id="receiptBox" class="rounded-xl p-4 bg-slate-950 border border-slate-800">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+            <span id="rBiz" class="font-bold text-sm text-cyan-400">NEXUS OS RECEIPT</span>
+            <span id="rDate" class="text-[11px] text-slate-400"></span>
+          </div>
+          <p class="text-xs text-slate-400">Received From: <span id="rClient" class="text-white font-medium">—</span></p>
+          <p class="text-xs text-slate-400 mt-1">For: <span id="rDesc" class="text-white font-medium">—</span></p>
+          <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
+            <span class="text-xs text-slate-400">Total Paid</span>
+            <span id="rAmt" class="text-base font-extrabold text-emerald-400">Rs. 0</span>
+          </div>
+          <button onclick="window.print()" class="no-print mt-3 w-full bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 py-1.5 rounded-lg text-xs font-medium">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <div class="no-print">
+        <div class="flex justify-between items-center gap-2 mb-3">
+          <h3 class="text-sm font-semibold text-slate-300">Recent Activity</h3>
+          <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-36 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div id="list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS & BACKUP -->
+    <section id="tab-tasks" class="tab-panel space-y-4 no-print">
+      <div class="glass rounded-2xl p-4">
+        <h3 class="text-sm font-semibold mb-3 text-amber-300">Daily Priority Tasks</h3>
+        <div class="flex gap-2 mb-3">
+          <input id="taskInput" type="text" placeholder="Aaj ka zaroori kaam likhein..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          <button onclick="addTask()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
+        </div>
+        <div id="taskList" class="space-y-2"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4">
+        <div class="flex justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-semibold text-cyan-300">Backup / Restore Data</span>
+          <div class="flex gap-1.5">
+            <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs">Generate</button>
+            <button onclick="copyEl('backupText')" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Copy</button>
+            <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Restore</button>
+          </div>
+        </div>
+        <textarea id="backupText" rows="5" placeholder="Generate daba kar backup lein, ya purana JSON yahan paste karke Restore dabayein..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Multitasking Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 glass border-x-0 border-b-0 px-3 py-2 no-print">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5">
+      <button onclick="switchTab('ai', this)" class="nav-btn nav-active rounded-xl py-2 text-[11px] font-bold transition">✨ AI Studio</button>
+      <button onclick="switchTab('brand', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">🎨 Brand Lab</button>
+      <button onclick="switchTab('finance', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">💰 Finance</button>
+      <button onclick="switchTab('tasks', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">✅ Tasks</button>
+    </div>
+  </nav>
 
   <script>
     let records = [];
     let tasks = [];
     try { records = JSON.parse(localStorage.getItem('nexus_data')) || []; } catch { records = []; }
     try { tasks = JSON.parse(localStorage.getItem('nexus_tasks')) || []; } catch { tasks = []; }
-
     document.getElementById('rDate').innerText = new Date().toLocaleDateString();
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('nav-active');
+        b.classList.add('text-slate-400');
+      });
+      btn.classList.add('nav-active');
+      btn.classList.remove('text-slate-400');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function askGemini() {
+      const prompt = document.getElementById('aiPrompt').value.trim();
+      const mode = document.getElementById('aiMode').value;
+      if (!prompt) return alert('Pehle apna sawal ya task likhein!');
+
+      const status = document.getElementById('aiStatus');
+      const box = document.getElementById('aiOutputBox');
+      const out = document.getElementById('aiOutput');
+      const btn = document.getElementById('aiBtn');
+
+      status.classList.remove('hidden');
+      box.classList.add('hidden');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, mode })
+        });
+        const data = await res.json();
+        out.innerText = data.reply || ('Error: ' + (data.error || 'Unknown error'));
+        box.classList.remove('hidden');
+      } catch (e) {
+        out.innerText = 'Network error: ' + e.message;
+        box.classList.remove('hidden');
+      } finally {
+        status.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    function quickAI(mode, text) {
+      document.getElementById('aiMode').value = mode;
+      document.getElementById('aiPrompt').value = text;
+      askGemini();
+    }
+
+    function generateLogo() {
+      const name = document.getElementById('bName').value.trim() || 'NEXUS';
+      const tag = document.getElementById('bTag').value.trim() || 'Built for the Future';
+      const [c1, c2] = document.getElementById('bTheme').value.split(',');
+      const letter = name[0].toUpperCase();
+
+      document.getElementById('logoPreview').innerHTML = `
+        <svg id="mySvgLogo" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+          <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui" font-size="30" font-weight="900">${letter}</text>
+        </svg>
+        <div>
+          <p class="text-2xl font-black tracking-tight text-white">${name.toUpperCase()}</p>
+          <p class="text-xs text-slate-400">${tag}</p>
+        </div>`;
+    }
+
+    function downloadLogoSVG() {
+      const svg = document.querySelector('#logoPreview svg');
+      if (!svg) return;
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nexus-logo.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function askBrandAI() {
+      const name = document.getElementById('bName').value.trim() || 'My Brand';
+      const tag = document.getElementById('bTag').value.trim() || 'Modern global brand';
+      document.querySelector('.nav-btn').click();
+      quickAI('brand', `Create a complete brand kit for "${name}" (${tag}): brand story, 3 taglines, hex color palette, font pairing, and launch post idea.`);
+    }
+
+    function copyEl(id) {
+      const el = document.getElementById(id);
+      const text = el.value !== undefined ? el.value : el.innerText;
+      if (!text) return;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      alert('Copy ho gaya!');
+    }
 
     function render() {
       const list = document.getElementById('list');
@@ -157,10 +367,7 @@
         const amt = Number(item.amount) || 0;
         if (item.type === 'income') inc += amt;
         else exp += amt;
-
-        if (query && !String(item.title || '').toLowerCase().includes(query) && !String(item.type || '').toLowerCase().includes(query)) {
-          return;
-        }
+        if (query && !String(item.title || '').toLowerCase().includes(query)) return;
 
         list.innerHTML += `
           <div class="glass rounded-xl p-3 flex justify-between items-center">
@@ -169,9 +376,7 @@
               <p class="text-[11px] text-slate-400">${item.date || ''}</p>
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-sm font-bold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
-                ${item.type === 'income' ? '+' : '-'} Rs. ${amt}
-              </span>
+              <span class="text-sm font-bold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${item.type === 'income' ? '+' : '-'} Rs. ${amt}</span>
               <button onclick="removeEntry(${index})" class="text-xs text-slate-500 hover:text-rose-400">✕</button>
             </div>
           </div>`;
@@ -188,7 +393,7 @@
       taskList.innerHTML = '';
       tasks.forEach((t, i) => {
         taskList.innerHTML += `
-          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
             <button onclick="toggleTask(${i})" class="flex items-center gap-2.5 text-left flex-1">
               <span class="text-sm">${t.done ? '✅' : '⬜'}</span>
               <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
@@ -204,7 +409,6 @@
       const amount = parseFloat(document.getElementById('amount').value);
       const type = document.getElementById('type').value;
       if (!title || isNaN(amount) || amount <= 0) return alert('Sahi naam aur raqam likhein!');
-
       records.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
       document.getElementById('title').value = '';
       document.getElementById('amount').value = '';
@@ -213,37 +417,27 @@
 
     function addTask() {
       const input = document.getElementById('taskInput');
-      const text = input.value.trim();
-      if (!text) return;
-      tasks.unshift({ text, done: false });
+      if (!input.value.trim()) return;
+      tasks.unshift({ text: input.value.trim(), done: false });
       input.value = '';
       renderTasks();
     }
 
-    function toggleTask(i) {
-      tasks[i].done = !tasks[i].done;
-      renderTasks();
-    }
-
-    function deleteTask(i) {
-      tasks.splice(i, 1);
-      renderTasks();
-    }
+    function toggleTask(i) { tasks[i].done = !tasks[i].done; renderTasks(); }
+    function deleteTask(i) { tasks.splice(i, 1); renderTasks(); }
+    function removeEntry(i) { records.splice(i, 1); render(); }
 
     function generateSlip(alsoAddIncome) {
       const biz = document.getElementById('bizName').value.trim() || 'NEXUS OS RECEIPT';
       const client = document.getElementById('clientName').value.trim() || 'Valued Client';
       const desc = document.getElementById('slipDesc').value.trim() || 'Service / Fee';
       const amt = parseFloat(document.getElementById('slipAmt').value);
-
       if (isNaN(amt) || amt <= 0) return alert('Receipt ki sahi raqam likhein!');
-
       document.getElementById('rBiz').innerText = biz;
       document.getElementById('rClient').innerText = client;
       document.getElementById('rDesc').innerText = desc;
       document.getElementById('rAmt').innerText = `Rs. ${amt}`;
       document.getElementById('rDate').innerText = new Date().toLocaleDateString();
-
       if (alsoAddIncome) {
         records.unshift({ title: `Slip: ${client} (${desc})`, amount: amt, type: 'income', date: new Date().toLocaleDateString() });
         render();
@@ -251,23 +445,12 @@
     }
 
     function exportBackup() {
-      const box = document.getElementById('backupBox');
-      const area = document.getElementById('backupText');
-      area.value = JSON.stringify({ records, tasks }, null, 2);
-      box.classList.remove('hidden');
-    }
-
-    function copyBackup() {
-      const area = document.getElementById('backupText');
-      area.select();
-      navigator.clipboard?.writeText(area.value).catch(() => {});
-      alert('Backup text copy ho gaya!');
+      document.getElementById('backupText').value = JSON.stringify({ records, tasks }, null, 2);
     }
 
     function restoreBackup() {
-      const area = document.getElementById('backupText');
       try {
-        const parsed = JSON.parse(area.value);
+        const parsed = JSON.parse(document.getElementById('backupText').value);
         if (Array.isArray(parsed.records)) records = parsed.records;
         if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
         render();
@@ -276,11 +459,6 @@
       } catch {
         alert('Sahi JSON backup text paste karein!');
       }
-    }
-
-    function removeEntry(index) {
-      records.splice(index, 1);
-      render();
     }
 
     render();
