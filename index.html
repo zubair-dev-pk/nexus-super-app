@@ -37,9 +37,14 @@
           <p class="text-[10px] text-slate-400 -mt-0.5">All-in-One Gemini AI Studio</p>
         </div>
       </div>
-      <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-        ● v2.0 Live AI
-      </span>
+      <div class="flex items-center gap-2">
+        <button onclick="setApiKeyManual()" class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">
+          API Key
+        </button>
+        <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          ● v2.1 Live
+        </span>
+      </div>
     </div>
   </header>
 
@@ -61,7 +66,7 @@
           </select>
         </div>
 
-        <textarea id="aiPrompt" rows="3" placeholder="Kuch bhi poochein... (e.g. 'Create a launch plan for my clothing brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+        <textarea id="aiPrompt" rows="3" placeholder="Kuch bhi poochein... (e.g. 'Create a launch plan for my brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
 
         <div class="flex flex-wrap gap-2 mt-3">
           <button onclick="askGemini()" id="aiBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-cyan-500/15">
@@ -72,7 +77,7 @@
           </button>
         </div>
 
-        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI soch raha hai...</div>
+        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI jawab bana raha hai...</div>
         <div id="aiOutputBox" class="hidden mt-4 bg-slate-950/90 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">AI Response</p>
           <div id="aiOutput" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
@@ -81,7 +86,7 @@
 
       <!-- Quick Action Chips -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button onclick="quickAI('business', 'Write a high-converting Instagram ad caption and 3 marketing ideas for a new tech startup.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+        <button onclick="quickAI('business', 'Write a high-converting ad caption and 3 marketing ideas for a new brand.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
           <p class="text-xs font-bold text-cyan-300">Ad Copy</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Instant marketing</p>
         </button>
@@ -104,7 +109,7 @@
     <section id="tab-brand" class="tab-panel space-y-4">
       <div class="glass rounded-2xl p-5 shadow-xl">
         <h2 class="text-lg font-bold text-white">Brand & SVG Logo Lab</h2>
-        <p class="text-xs text-slate-400 mb-4">Apni company ka naam, industry, aur color style likhein — instant SVG logo preview aur AI brand strategy paayein.</p>
+        <p class="text-xs text-slate-400 mb-4">Apni company ka naam, tagline, aur color style likhein — instant SVG logo preview aur AI brand strategy paayein.</p>
 
         <div class="grid sm:grid-cols-2 gap-3 mb-3">
           <input id="bName" type="text" placeholder="Company Name (e.g. Nexus)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
@@ -122,7 +127,6 @@
           </button>
         </div>
 
-        <!-- Live Logo Preview -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center gap-3">
           <div id="logoPreview" class="flex items-center gap-3">
             <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -274,10 +278,32 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function setApiKeyManual() {
+      const current = localStorage.getItem('nexus_gemini_key') || '';
+      const next = window.prompt('Apni Google Gemini API Key yahan paste karein:', current);
+      if (next !== null) {
+        if (next.trim()) {
+          localStorage.setItem('nexus_gemini_key', next.trim());
+          alert('API Key save ho gayi!');
+        } else {
+          localStorage.removeItem('nexus_gemini_key');
+          alert('API Key remove ho gayi.');
+        }
+      }
+    }
+
     async function askGemini() {
       const prompt = document.getElementById('aiPrompt').value.trim();
       const mode = document.getElementById('aiMode').value;
       if (!prompt) return alert('Pehle apna sawal ya task likhein!');
+
+      let apiKey = localStorage.getItem('nexus_gemini_key');
+      if (!apiKey) {
+        apiKey = window.prompt('Apni Google Gemini API Key yahan paste karein (sirf is phone mein save hogi):');
+        if (!apiKey || !apiKey.trim()) return;
+        apiKey = apiKey.trim();
+        localStorage.setItem('nexus_gemini_key', apiKey);
+      }
 
       const status = document.getElementById('aiStatus');
       const box = document.getElementById('aiOutputBox');
@@ -288,14 +314,31 @@
       box.classList.add('hidden');
       btn.disabled = true;
 
+      const systemPrompts = {
+        assistant: 'You are NEXUS AI OS, an elite all-in-one global AI assistant. Give clear, sharp, practical answers.',
+        brand: 'You are a world-class Brand Identity & Logo Strategist. Help companies create logo concepts, names, colors, and taglines.',
+        tutor: 'You are an expert Study & Exam Tutor. Explain concepts simply step-by-step.',
+        business: 'You are a Senior Business Strategist & Copywriter. Deliver concise, actionable plans.'
+      };
+
       try {
-        const res = await fetch('/api/gemini', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, mode })
-        });
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemPrompts[mode] || systemPrompts.assistant}\n\nUser Request:\n${prompt}` }] }]
+            })
+          }
+        );
         const data = await res.json();
-        out.innerText = data.reply || ('Error: ' + (data.error || 'Unknown error'));
+        if (!res.ok) {
+          if (res.status === 400 || res.status === 403) localStorage.removeItem('nexus_gemini_key');
+          out.innerText = 'Error: ' + (data?.error?.message || 'API key ya model check karein.');
+        } else {
+          out.innerText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Koi jawab nahi aaya.';
+        }
         box.classList.remove('hidden');
       } catch (e) {
         out.innerText = 'Network error: ' + e.message;
