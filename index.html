@@ -3,313 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="2tVcNR-Grtji-_ypm2EZBOSLkz5RZYzejPry1sdA--E" />
-  <title>NEXUS — Intelligent AI Workspace, Brand Studio & Smart Ledger</title>
-  <meta name="description" content="NEXUS is a clean, high-craft AI workspace powered by Gemini for instant research, brand identity, SVG logo marks, finance tracking, receipts, and daily tasks." />
-  <meta name="keywords" content="NEXUS AI workspace, Gemini AI app, brand identity studio, SVG logo maker, finance tracker, instant receipt generator, task queue" />
-  <meta property="og:title" content="NEXUS — Intelligent AI Workspace" />
-  <meta property="og:description" content="Focused AI workspace for research, brand marks, smart ledger entries, printable slips, and daily tasks." />
-  <meta property="og:type" content="website" />
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#05070c" />
+  <title>WonderPad — Kids Stories & Sketch Studio</title>
+  <meta name="description" content="Kid-friendly story creator, read-aloud tales, and interactive sketch and coloring canvas for children and parents." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #05070c;
-      --surface: #0c101b;
-      --surface-2: #121827;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f6fc;
-      --muted: #8b95a9;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-    }
-    * { box-sizing: border-box; }
     body {
       background:
-        radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 0%, rgba(34, 211, 238, 0.11), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      letter-spacing: -0.01em;
+        radial-gradient(circle at 12% 0%, rgba(251, 191, 36, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+        #090d16;
+      color: #f8fafc;
+      font-family: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, system-ui, -apple-system, sans-serif;
     }
-    .panel {
-      background: linear-gradient(180deg, rgba(16, 22, 37, 0.86) 0%, rgba(10, 14, 24, 0.92) 100%);
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    .card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
     }
-    .field {
-      background: rgba(5, 8, 15, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: var(--text);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    .input-box {
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
     }
-    .field:focus {
+    .input-box:focus {
       outline: none;
-      border-color: rgba(99, 102, 241, 0.7);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #06b6d4 140%);
-      box-shadow: 0 10px 25px -8px rgba(79, 70, 229, 0.65);
-      transition: transform 0.12s ease, filter 0.15s ease;
+    .mode-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+      color: #090d16;
+      font-weight: 700;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-primary:active { transform: scale(0.985); }
-    .tab-btn.is-active {
-      background: rgba(255, 255, 255, 0.09);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-    .view { display: none; animation: fadeIn 0.2s ease; }
-    .view.is-active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      #receiptCard { background: #fff !important; color: #000 !important; border: 1px solid #d1d5db !important; box-shadow: none !important; }
-    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    canvas { touch-action: none; }
   </style>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen pb-16">
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-30 border-b border-white/[0.06] bg-[#05070c]/80 backdrop-blur-xl no-print">
+  <header class="sticky top-0 z-20 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-md">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-xs font-black text-white">N</span>
-        <span class="font-semibold text-sm tracking-tight text-white">NEXUS</span>
-        <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.05] text-slate-400 border border-white/[0.06]">OS 3.0</span>
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center text-sm font-black text-slate-950">W</span>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white">WonderPad</span>
+          <span class="ml-1.5 text-[11px] text-amber-300/90">Stories & Sketch</span>
+        </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="setApiKeyManual()" class="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.07] transition">
-          API Key
-        </button>
-      </div>
+      <button onclick="manageKey()" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+        API Key
+      </button>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Mode Switcher (Top Pill Bar) -->
-    <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.07] overflow-x-auto no-print">
-      <button onclick="openView('ask', this)" class="tab-btn is-active flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-300 border border-transparent transition">
-        Ask AI
+    <!-- Top Switcher -->
+    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10">
+      <button onclick="switchPanel('story', this)" class="mode-pill active py-2.5 px-3 rounded-xl text-xs text-slate-200 transition">
+        Story Maker
       </button>
-      <button onclick="openView('brand', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
-        Brand Studio
+      <button onclick="switchPanel('sketch', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
+        Sketch Pad
       </button>
-      <button onclick="openView('ledger', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
-        Ledger & Slips
-      </button>
-      <button onclick="openView('tasks', this)" class="tab-btn flex-1 min-w-[90px] py-2 px-3 rounded-xl text-xs font-medium text-slate-400 border border-transparent hover:text-white transition">
-        Tasks & Sync
+      <button onclick="switchPanel('saved', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
+        Saved Library
       </button>
     </div>
 
-    <!-- VIEW 1: ASK AI -->
-    <section id="view-ask" class="view is-active space-y-4">
-      <div class="panel rounded-3xl p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <h1 class="text-xl font-semibold text-white">What are we building today?</h1>
-            <p class="text-xs text-slate-400 mt-0.5">Direct Gemini intelligence in English for strategy, writing, learning, and execution.</p>
-          </div>
-          <select id="aiLens" class="field rounded-xl px-3 py-2 text-xs text-slate-200">
-            <option value="general">General Co-Pilot</option>
-            <option value="founder">Startup & Growth</option>
-            <option value="study">Concept & Study</option>
-            <option value="copy">Crisp Copywriting</option>
+    <!-- PANEL 1: STORY MAKER -->
+    <section id="panel-story" class="panel active space-y-4">
+      <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h1 class="text-xl font-bold text-white">Create a Magical Story</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Pick an age group, hero, and mood — ready to read or listen aloud.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input id="heroName" type="text" placeholder="Hero name (e.g., Milo)" class="input-box rounded-xl px-3.5 py-2.5 text-sm" />
+          <select id="ageGroup" class="input-box rounded-xl px-3.5 py-2.5 text-sm">
+            <option value="3-5 years old (very simple, playful, short)">Ages 3–5 (Playful & Simple)</option>
+            <option value="6-9 years old (imaginative adventure with clear lesson)" selected>Ages 6–9 (Adventure)</option>
+            <option value="10-12 years old (clever mystery & curiosity)">Ages 10–12 (Curious & Clever)</option>
+          </select>
+          <select id="storyMood" class="input-box rounded-xl px-3.5 py-2.5 text-sm">
+            <option value="calm bedtime story">Calm Bedtime</option>
+            <option value="friendly animal adventure">Animal Friends</option>
+            <option value="space & stars exploration">Stars & Space</option>
+            <option value="kindness & sharing lesson">Kindness Lesson</option>
           </select>
         </div>
 
-        <textarea
-          id="aiInput"
-          rows="4"
-          placeholder="Ask a sharp question, paste rough notes, or ask for a plan in English..."
-          class="field w-full rounded-2xl p-4 text-sm leading-relaxed placeholder:text-slate-500"
-        ></textarea>
-
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="presetPrompt('founder', 'Give me a crisp 5-step go-to-market plan for a modern digital product in English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
-              GTM Plan
-            </button>
-            <button onclick="presetPrompt('copy', 'Write 3 short, high-clarity landing page hero headlines and subheadlines for a sleek AI workspace in English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
-              Hero Copy
-            </button>
-            <button onclick="presetPrompt('study', 'Break down how HTTPS and TLS keep web traffic secure in clear, everyday English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
-              Explain Simply
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button onclick="resetAI()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition">
-              Clear
-            </button>
-            <button onclick="runAI()" id="runBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold text-white">
-              Generate
-            </button>
-          </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setQuickTwist('finds a glowing lantern in the backyard')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">Glowing Lantern</button>
+          <button onclick="setQuickTwist('sails a paper boat across a rainbow stream')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">Rainbow Boat</button>
+          <button onclick="setQuickTwist('meets a tiny dragon who loves baking cookies')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">Cookie Dragon</button>
+          <button onclick="setQuickTwist('discovers a secret treehouse library in the clouds')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">Cloud Treehouse</button>
         </div>
 
-        <div id="aiLoader" class="hidden mt-4 text-xs text-indigo-300">Thinking...</div>
+        <textarea id="storyPrompt" rows="2" placeholder="Optional twist (e.g., finds a glowing lantern in the garden)..." class="input-box w-full rounded-2xl p-3.5 text-sm"></textarea>
 
-        <div id="aiResultWrap" class="hidden mt-5 pt-5 border-t border-white/[0.07]">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400">Output</span>
-            <button onclick="copyText('aiResult')" class="text-xs text-cyan-300 hover:underline">Copy</button>
-          </div>
-          <div id="aiResult" class="text-sm text-slate-200 whitespace-pre-wrap leading-7"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="generateStory()" id="storyBtn" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 shadow-lg shadow-amber-500/20">
+            Generate Story
+          </button>
+          <button onclick="readStoryAloud()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25">
+            Read Aloud
+          </button>
+          <button onclick="stopSpeech()" class="px-3.5 py-2.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">
+            Stop Audio
+          </button>
+          <button onclick="saveCurrentStory()" class="px-3.5 py-2.5 rounded-xl text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/25">
+            Save Story
+          </button>
+        </div>
+
+        <div id="storyStatus" class="hidden text-xs text-amber-300">Writing a kid-friendly story...</div>
+
+        <div id="storyOutputWrap" class="hidden pt-4 border-t border-white/10 space-y-2">
+          <h2 id="storyTitle" class="text-lg font-bold text-amber-300"></h2>
+          <div id="storyBody" class="text-sm text-slate-200 whitespace-pre-wrap leading-7"></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: BRAND STUDIO -->
-    <section id="view-brand" class="view space-y-4">
-      <div class="panel rounded-3xl p-6">
-        <h2 class="text-lg font-semibold text-white">Brand Identity & Mark</h2>
-        <p class="text-xs text-slate-400 mt-0.5 mb-5">Shape a clean geometric mark, export SVG, or generate brand direction in English.</p>
-
-        <div class="grid sm:grid-cols-3 gap-3 mb-5">
-          <input id="brandTitle" type="text" placeholder="Brand name (e.g., Veloce)" class="field rounded-xl px-3.5 py-2.5 text-sm" />
-          <input id="brandLine" type="text" placeholder="Positioning line" class="field rounded-xl px-3.5 py-2.5 text-sm" />
-          <select id="brandPalette" class="field rounded-xl px-3.5 py-2.5 text-sm">
-            <option value="#6366f1,#22d3ee">Indigo → Cyan</option>
-            <option value="#ec4899,#8b5cf6">Rose → Violet</option>
-            <option value="#10b981,#06b6d4">Emerald → Teal</option>
-            <option value="#f97316,#facc15">Amber → Gold</option>
-          </select>
-        </div>
-
-        <div class="flex flex-wrap gap-2 mb-6">
-          <button onclick="renderMark()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold text-white">Update Mark</button>
-          <button onclick="exportMark()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.08]">Export SVG</button>
-          <button onclick="brandDirection()" class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/25">AI Brand Direction</button>
-        </div>
-
-        <div id="markCanvas" class="rounded-2xl bg-[#060911] border border-white/[0.07] p-10 flex items-center justify-center">
-          <div id="markInner" class="flex items-center gap-4">
-            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="mg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/>
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="18" fill="url(#mg)"/>
-              <circle cx="32" cy="32" r="11" stroke="#ffffff" stroke-width="4.5"/>
-            </svg>
-            <div>
-              <div class="text-2xl font-bold tracking-tight text-white">NEXUS</div>
-              <div class="text-xs text-slate-400">Precision digital workspace</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: LEDGER & SLIPS -->
-    <section id="view-ledger" class="view space-y-4">
-      <div class="grid grid-cols-3 gap-3 no-print">
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[11px] text-slate-400">Net Balance</div>
-          <div id="netVal" class="text-lg font-bold text-white mt-1">Rs. 0</div>
-        </div>
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[11px] text-slate-400">Income</div>
-          <div id="incVal" class="text-lg font-semibold text-emerald-400 mt-1">Rs. 0</div>
-        </div>
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[11px] text-slate-400">Expenses</div>
-          <div id="expVal" class="text-lg font-semibold text-rose-400 mt-1">Rs. 0</div>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-4">
-        <!-- Entry -->
-        <div class="panel rounded-3xl p-5 space-y-3 no-print">
-          <h3 class="text-sm font-semibold text-white">New Ledger Entry</h3>
-          <input id="entryLabel" type="text" placeholder="Description" class="field w-full rounded-xl px-3.5 py-2.5 text-sm" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="entryAmt" type="number" placeholder="Amount" class="field rounded-xl px-3.5 py-2.5 text-sm" />
-            <select id="entryKind" class="field rounded-xl px-3.5 py-2.5 text-sm">
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
-            </select>
-          </div>
-          <button onclick="addLedger()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold text-white">Add Entry</button>
-        </div>
-
-        <!-- Receipt -->
-        <div class="panel rounded-3xl p-5 space-y-3">
-          <div class="no-print space-y-2.5">
-            <h3 class="text-sm font-semibold text-white">Quick Receipt</h3>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="slipOrg" type="text" placeholder="Sender / Org" class="field rounded-xl px-3 py-2 text-xs" />
-              <input id="slipTo" type="text" placeholder="Client / Recipient" class="field rounded-xl px-3 py-2 text-xs" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="slipNote" type="text" placeholder="For" class="field rounded-xl px-3 py-2 text-xs" />
-              <input id="slipSum" type="number" placeholder="Amount" class="field rounded-xl px-3 py-2 text-xs" />
-            </div>
-            <div class="flex gap-2">
-              <button onclick="makeSlip(false)" class="flex-1 py-2 rounded-xl text-xs bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.08]">Preview</button>
-              <button onclick="makeSlip(true)" class="flex-1 py-2 rounded-xl text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/25">Preview + Log</button>
-            </div>
-          </div>
-
-          <div id="receiptCard" class="rounded-2xl bg-[#060911] border border-white/[0.07] p-4 text-xs space-y-1.5">
-            <div class="flex justify-between font-semibold text-white pb-1.5 border-b border-white/[0.07]">
-              <span id="outOrg">NEXUS</span>
-              <span id="outDate" class="text-slate-400 font-normal"></span>
-            </div>
-            <div class="text-slate-400">To: <span id="outTo" class="text-slate-200">—</span></div>
-            <div class="text-slate-400">Item: <span id="outNote" class="text-slate-200">—</span></div>
-            <div class="pt-1.5 border-t border-white/[0.07] flex justify-between items-center">
-              <span class="text-slate-400">Total</span>
-              <span id="outSum" class="text-sm font-bold text-emerald-400">Rs. 0</span>
-            </div>
-            <button onclick="window.print()" class="no-print mt-2 w-full py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.07]">Print / PDF</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel rounded-3xl p-5 no-print">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-sm font-semibold text-white">History</h3>
-          <input id="filterBox" oninput="drawLedger()" type="text" placeholder="Filter..." class="field rounded-lg px-3 py-1.5 text-xs w-40" />
-        </div>
-        <div id="ledgerRows" class="space-y-2"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: TASKS & SYNC -->
-    <section id="view-tasks" class="view space-y-4 no-print">
-      <div class="panel rounded-3xl p-6 space-y-3">
-        <h2 class="text-lg font-semibold text-white">Today's Queue</h2>
-        <div class="flex gap-2">
-          <input id="queueInput" type="text" placeholder="Add a focused task..." class="field flex-1 rounded-xl px-3.5 py-2.5 text-sm" />
-          <button onclick="addQueueItem()" class="btn-primary px-5 rounded-xl text-xs font-semibold text-white">Add</button>
-        </div>
-        <div id="queueRows" class="space-y-2 pt-1"></div>
-      </div>
-
-      <div class="panel rounded-3xl p-6 space-y-3">
+    <!-- PANEL 2: SKETCH PAD -->
+    <section id="panel-sketch" class="panel space-y-4">
+      <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold text-white">State Backup (JSON)</h3>
-          <div class="flex gap-1.5">
-            <button onclick="dumpState()" class="px-3 py-1.5 rounded-lg text-xs bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.07]">Export</button>
-            <button onclick="copyText('stateBox')" class="px-3 py-1.5 rounded-lg text-xs bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/25">Copy</button>
-            <button onclick="loadState()" class="px-3 py-1.5 rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/25">Import</button>
+          <div>
+            <h2 class="text-lg font-bold text-white">Sketch & Color Canvas</h2>
+            <p class="text-xs text-slate-400">Draw freely or trace a template, undo strokes, and save PNG.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="outlinePreset" onchange="drawOutlineTemplate()" class="input-box rounded-xl px-3 py-1.5 text-xs">
+              <option value="blank">Blank Canvas</option>
+              <option value="star">Star & Moon Outline</option>
+              <option value="house">Cozy House Outline</option>
+              <option value="cat">Happy Cat Outline</option>
+              <option value="rocket">Space Rocket Outline</option>
+              <option value="butterfly">Garden Butterfly Outline</option>
+              <option value="dino">Friendly Dino Outline</option>
+              <option value="treehouse">Treehouse Outline</option>
+            </select>
+            <input id="brushColor" type="color" value="#38bdf8" class="w-9 h-9 rounded-lg bg-transparent border border-white/15 cursor-pointer" />
+            <input id="brushSize" type="range" min="2" max="26" value="6" class="w-20 accent-amber-400" />
           </div>
         </div>
-        <textarea id="stateBox" rows="4" placeholder="Export JSON or paste a saved JSON snapshot to import..." class="field w-full rounded-xl p-3 text-xs font-mono"></textarea>
+
+        <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#fffdf7]">
+          <canvas id="sketchCanvas" width="760" height="440" class="w-full h-auto block"></canvas>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="undoStroke()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-amber-200 border border-white/10">
+            Undo
+          </button>
+          <button onclick="useEraser()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
+            Eraser
+          </button>
+          <button onclick="clearCanvas()" class="px-4 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">
+            Clear Canvas
+          </button>
+          <button onclick="downloadSketch()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950">
+            Download PNG
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SAVED LIBRARY -->
+    <section id="panel-saved" class="panel space-y-4">
+      <div class="card rounded-3xl p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white">Saved Stories</h2>
+        <div id="savedStoriesList" class="space-y-3"></div>
       </div>
     </section>
 
@@ -317,40 +185,39 @@
 
   <script>
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    let ledger = JSON.parse(localStorage.getItem('nexus_data') || '[]');
-    let queue = JSON.parse(localStorage.getItem('nexus_tasks') || '[]');
-    document.getElementById('outDate').textContent = new Date().toLocaleDateString();
+    let savedStories = JSON.parse(localStorage.getItem('wonderpad_stories') || '[]');
+    let latestStory = { title: '', body: '' };
 
-    function openView(name, btn) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('is-active'));
-      document.getElementById('view-' + name).classList.add('is-active');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
-      if (btn) btn.classList.add('is-active');
+    function switchPanel(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (name === 'saved') renderSavedStories();
     }
 
-    function setApiKeyManual() {
+    function manageKey() {
       const cur = localStorage.getItem('nexus_gemini_key') || '';
-      const val = window.prompt('Google Gemini API Key:', cur);
-      if (val === null) return;
-      if (val.trim()) {
-        localStorage.setItem('nexus_gemini_key', val.trim());
-        alert('Saved.');
+      const next = window.prompt('Enter Google Gemini API Key:', cur);
+      if (next === null) return;
+      if (next.trim()) {
+        localStorage.setItem('nexus_gemini_key', next.trim());
+        alert('API key saved.');
       } else {
         localStorage.removeItem('nexus_gemini_key');
-        alert('Cleared.');
+        alert('API key removed.');
       }
     }
 
-    function resetAI() {
-      document.getElementById('aiInput').value = '';
-      document.getElementById('aiResult').textContent = '';
-      document.getElementById('aiResultWrap').classList.add('hidden');
+    function setQuickTwist(text) {
+      document.getElementById('storyPrompt').value = text;
     }
 
-    async function runAI() {
-      const prompt = document.getElementById('aiInput').value.trim();
-      const lens = document.getElementById('aiLens').value;
-      if (!prompt) return;
+    async function generateStory() {
+      const hero = document.getElementById('heroName').value.trim() || 'Pip';
+      const age = document.getElementById('ageGroup').value;
+      const mood = document.getElementById('storyMood').value;
+      const twist = document.getElementById('storyPrompt').value.trim();
 
       let key = (localStorage.getItem('nexus_gemini_key') || '').trim();
       if (!key) {
@@ -360,32 +227,32 @@
         localStorage.setItem('nexus_gemini_key', key);
       }
 
-      const loader = document.getElementById('aiLoader');
-      const wrap = document.getElementById('aiResultWrap');
-      const out = document.getElementById('aiResult');
-      const btn = document.getElementById('runBtn');
+      const status = document.getElementById('storyStatus');
+      const wrap = document.getElementById('storyOutputWrap');
+      const titleEl = document.getElementById('storyTitle');
+      const bodyEl = document.getElementById('storyBody');
+      const btn = document.getElementById('storyBtn');
 
-      loader.classList.remove('hidden');
+      status.classList.remove('hidden');
       wrap.classList.add('hidden');
       btn.disabled = true;
 
-      const langInstruction = 'Always reply in clear, natural English unless explicitly instructed otherwise.';
-      const lensMap = {
-        general: `Be concise, sharp, and practical. ${langInstruction}`,
-        founder: `Act as a sharp product & startup strategist. ${langInstruction}`,
-        study: `Explain clearly with structure and concrete examples. ${langInstruction}`,
-        copy: `Write clean, modern, high-craft copy. ${langInstruction}`
-      };
+      const prompt = `Write a warm, safe, engaging children's story in clear English.
+Hero: ${hero}
+Target audience: ${age}
+Theme/Mood: ${mood}
+Extra idea: ${twist || 'None'}
+
+Format the first line as: TITLE: <short story title>
+Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`;
-      const payload = JSON.stringify({
-        contents: [{ parts: [{ text: `${lensMap[lens] || lensMap.general}\n\n${prompt}` }] }]
-      });
+      const payload = JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] });
 
       try {
         let res, raw = '';
         for (let i = 0; i < 3; i++) {
-          loader.textContent = i === 0 ? 'Thinking...' : `High load, retrying (${i + 1}/3)...`;
+          status.textContent = i === 0 ? 'Writing a kid-friendly story...' : `High demand, retrying (${i + 1}/3)...`;
           res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
           raw = await res.text();
           if (res.status !== 503 && res.status !== 429) break;
@@ -394,178 +261,228 @@
         let parsed = null;
         try { parsed = JSON.parse(raw); } catch {}
         if (!res.ok) {
-          out.textContent = parsed?.error?.message || `HTTP ${res.status}: ${raw}`;
+          titleEl.textContent = 'Could not generate story';
+          bodyEl.textContent = parsed?.error?.message || `HTTP ${res.status}`;
         } else {
-          out.textContent = (parsed?.candidates?.[0]?.content?.parts?.[0]?.text || raw).trim();
+          const text = (parsed?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+          const lines = text.split('\n');
+          let title = `${hero}'s ${mood.split(' ')[0]} Story`;
+          let body = text;
+          if (lines[0]?.toUpperCase().startsWith('TITLE:')) {
+            title = lines[0].replace(/^TITLE:\s*/i, '').trim() || title;
+            body = lines.slice(1).join('\n').trim();
+          }
+          latestStory = { title, body };
+          titleEl.textContent = title;
+          bodyEl.textContent = body;
         }
         wrap.classList.remove('hidden');
-      } catch (err) {
-        out.textContent = err.message || String(err);
+      } catch (e) {
+        titleEl.textContent = 'Network issue';
+        bodyEl.textContent = e.message || String(e);
         wrap.classList.remove('hidden');
       } finally {
-        loader.classList.add('hidden');
+        status.classList.add('hidden');
         btn.disabled = false;
       }
     }
 
-    function presetPrompt(lens, text) {
-      document.getElementById('aiLens').value = lens;
-      document.getElementById('aiInput').value = text;
-      runAI();
+    function readStoryAloud() {
+      if (!('speechSynthesis' in window) || !latestStory.body) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(`${latestStory.title}. ${latestStory.body}`);
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
-    function renderMark() {
-      const title = (document.getElementById('brandTitle').value.trim() || 'NEXUS').toUpperCase();
-      const line = document.getElementById('brandLine').value.trim() || 'Precision digital workspace';
-      const [c1, c2] = document.getElementById('brandPalette').value.split(',');
-      document.getElementById('markInner').innerHTML = `
-        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="18" fill="url(#mg)"/>
-          <circle cx="32" cy="32" r="11" stroke="#ffffff" stroke-width="4.5"/>
-        </svg>
-        <div>
-          <div class="text-2xl font-bold tracking-tight text-white">${title}</div>
-          <div class="text-xs text-slate-400">${line}</div>
-        </div>`;
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
-    function exportMark() {
-      const svg = document.querySelector('#markInner svg');
-      if (!svg) return;
-      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+    function saveCurrentStory() {
+      if (!latestStory.body) return;
+      savedStories.unshift({ ...latestStory, date: new Date().toLocaleDateString() });
+      localStorage.setItem('wonderpad_stories', JSON.stringify(savedStories));
+      alert('Story saved to library.');
+    }
+
+    function renderSavedStories() {
+      const box = document.getElementById('savedStoriesList');
+      if (!savedStories.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400">No saved stories yet. Generate a story and tap Save Story.</p>';
+        return;
+      }
+      box.innerHTML = savedStories.map((s, idx) => `
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-amber-300">${s.title}</h3>
+            <button onclick="deleteSavedStory(${idx})" class="text-xs text-slate-400 hover:text-rose-400">Remove</button>
+          </div>
+          <p class="text-[11px] text-slate-500">${s.date || ''}</p>
+          <p class="text-xs text-slate-200 whitespace-pre-wrap leading-6 pt-1">${s.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function deleteSavedStory(i) {
+      savedStories.splice(i, 1);
+      localStorage.setItem('wonderpad_stories', JSON.stringify(savedStories));
+      renderSavedStories();
+    }
+
+    // Sketch Canvas Logic with Undo & Eraser
+    const canvas = document.getElementById('sketchCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let historyStack = [];
+
+    function pushSnapshot() {
+      if (historyStack.length >= 25) historyStack.shift();
+      historyStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    }
+
+    function undoStroke() {
+      if (historyStack.length <= 1) return;
+      historyStack.pop();
+      ctx.putImageData(historyStack[historyStack.length - 1], 0, 0);
+    }
+
+    function useEraser() {
+      document.getElementById('brushColor').value = '#fffdf7';
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const src = e.touches ? e.touches[0] : e;
+      return {
+        x: ((src.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((src.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.strokeStyle = document.getElementById('brushColor').value;
+      ctx.lineWidth = Number(document.getElementById('brushSize').value) || 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      pushSnapshot();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function clearCanvas() {
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      historyStack = [];
+      pushSnapshot();
+    }
+
+    function drawOutlineTemplate() {
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const preset = document.getElementById('outlinePreset').value;
+      ctx.save();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 6]);
+
+      if (preset === 'house') {
+        ctx.strokeRect(260, 210, 240, 150);
+        ctx.beginPath();
+        ctx.moveTo(240, 210); ctx.lineTo(380, 110); ctx.lineTo(520, 210); ctx.closePath();
+        ctx.stroke();
+        ctx.strokeRect(350, 275, 60, 85);
+      } else if (preset === 'star') {
+        ctx.beginPath();
+        const cx = 380, cy = 220, spikes = 5, outer = 110, inner = 50;
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? outer : inner;
+          const angle = (i * Math.PI) / spikes - Math.PI / 2;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      } else if (preset === 'cat') {
+        ctx.beginPath();
+        ctx.arc(380, 230, 95, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(305, 165); ctx.lineTo(290, 100); ctx.lineTo(345, 140);
+        ctx.moveTo(455, 165); ctx.lineTo(470, 100); ctx.lineTo(415, 140);
+        ctx.stroke();
+      } else if (preset === 'rocket') {
+        ctx.beginPath();
+        ctx.ellipse(380, 220, 48, 110, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(332, 260); ctx.lineTo(285, 315); ctx.lineTo(336, 305);
+        ctx.moveTo(428, 260); ctx.lineTo(475, 315); ctx.lineTo(424, 305);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(380, 195, 18, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (preset === 'butterfly') {
+        ctx.beginPath();
+        ctx.ellipse(325, 185, 58, 42, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(435, 185, 58, 42, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(332, 255, 44, 32, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(428, 255, 44, 32, -0.25, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(380, 145); ctx.lineTo(380, 295);
+        ctx.stroke();
+      } else if (preset === 'dino') {
+        ctx.beginPath();
+        ctx.ellipse(370, 255, 95, 55, 0, 0, Math.PI * 2);
+        ctx.ellipse(455, 185, 42, 32, 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeRect(305, 295, 24, 48);
+        ctx.strokeRect(410, 295, 24, 48);
+      } else if (preset === 'treehouse') {
+        ctx.beginPath();
+        ctx.arc(380, 155, 95, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeRect(355, 235, 50, 125);
+        ctx.strokeRect(320, 165, 120, 70);
+      }
+      ctx.restore();
+      historyStack = [];
+      pushSnapshot();
+    }
+
+    function downloadSketch() {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'mark.svg';
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'wonderpad-sketch.png';
       a.click();
     }
 
-    function brandDirection() {
-      const title = document.getElementById('brandTitle').value.trim() || 'NEXUS';
-      const line = document.getElementById('brandLine').value.trim() || 'Modern workspace';
-      openView('ask', document.querySelector('.tab-btn'));
-      presetPrompt('founder', `Give concise brand positioning, 3 taglines, typography pairing, and launch angle in English for "${title}" (${line}).`);
-    }
-
-    function copyText(id) {
-      const el = document.getElementById(id);
-      const val = el.value !== undefined ? el.value : el.textContent;
-      if (val) navigator.clipboard?.writeText(val).catch(() => {});
-    }
-
-    function drawLedger() {
-      const q = (document.getElementById('filterBox')?.value || '').toLowerCase().trim();
-      const rows = document.getElementById('ledgerRows');
-      rows.innerHTML = '';
-      let inc = 0, exp = 0;
-
-      ledger.forEach((item, i) => {
-        const amt = Number(item.amount) || 0;
-        if (item.type === 'income') inc += amt; else exp += amt;
-        if (q && !String(item.title).toLowerCase().includes(q)) return;
-        rows.innerHTML += `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs">
-            <div>
-              <div class="font-medium text-slate-200">${item.title}</div>
-              <div class="text-[11px] text-slate-500">${item.date || ''}</div>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="font-semibold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
-                ${item.type === 'income' ? '+' : '-'} Rs. ${amt}
-              </span>
-              <button onclick="delLedger(${i})" class="text-slate-500 hover:text-rose-400">×</button>
-            </div>
-          </div>`;
-      });
-
-      document.getElementById('incVal').textContent = `Rs. ${inc}`;
-      document.getElementById('expVal').textContent = `Rs. ${exp}`;
-      document.getElementById('netVal').textContent = `Rs. ${inc - exp}`;
-      localStorage.setItem('nexus_data', JSON.stringify(ledger));
-    }
-
-    function addLedger() {
-      const title = document.getElementById('entryLabel').value.trim();
-      const amount = parseFloat(document.getElementById('entryAmt').value);
-      const type = document.getElementById('entryKind').value;
-      if (!title || isNaN(amount) || amount <= 0) return;
-      ledger.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
-      document.getElementById('entryLabel').value = '';
-      document.getElementById('entryAmt').value = '';
-      drawLedger();
-    }
-
-    function delLedger(i) { ledger.splice(i, 1); drawLedger(); }
-
-    function makeSlip(logIncome) {
-      const org = document.getElementById('slipOrg').value.trim() || 'NEXUS';
-      const to = document.getElementById('slipTo').value.trim() || 'Recipient';
-      const note = document.getElementById('slipNote').value.trim() || 'Item';
-      const sum = parseFloat(document.getElementById('slipSum').value);
-      if (isNaN(sum) || sum <= 0) return;
-      document.getElementById('outOrg').textContent = org;
-      document.getElementById('outTo').textContent = to;
-      document.getElementById('outNote').textContent = note;
-      document.getElementById('outSum').textContent = `Rs. ${sum}`;
-      document.getElementById('outDate').textContent = new Date().toLocaleDateString();
-      if (logIncome) {
-        ledger.unshift({ title: `${to} — ${note}`, amount: sum, type: 'income', date: new Date().toLocaleDateString() });
-        drawLedger();
-      }
-    }
-
-    function drawQueue() {
-      const rows = document.getElementById('queueRows');
-      rows.innerHTML = '';
-      queue.forEach((t, i) => {
-        rows.innerHTML += `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs">
-            <button onclick="flipQueue(${i})" class="flex items-center gap-2.5 text-left flex-1">
-              <span>${t.done ? '●' : '○'}</span>
-              <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
-            </button>
-            <button onclick="delQueue(${i})" class="text-slate-500 hover:text-rose-400">×</button>
-          </div>`;
-      });
-      localStorage.setItem('nexus_tasks', JSON.stringify(queue));
-    }
-
-    function addQueueItem() {
-      const el = document.getElementById('queueInput');
-      if (!el.value.trim()) return;
-      queue.unshift({ text: el.value.trim(), done: false });
-      el.value = '';
-      drawQueue();
-    }
-
-    function flipQueue(i) { queue[i].done = !queue[i].done; drawQueue(); }
-    function delQueue(i) { queue.splice(i, 1); drawQueue(); }
-
-    function dumpState() {
-      document.getElementById('stateBox').value = JSON.stringify({ ledger, queue }, null, 2);
-    }
-
-    function loadState() {
-      try {
-        const d = JSON.parse(document.getElementById('stateBox').value);
-        if (Array.isArray(d.ledger)) ledger = d.ledger;
-        if (Array.isArray(d.queue)) queue = d.queue;
-        drawLedger(); drawQueue();
-      } catch {}
-    }
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    drawLedger();
-    drawQueue();
+    clearCanvas();
   </script>
 </body>
 </html>
