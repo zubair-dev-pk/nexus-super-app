@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-LIVE-DOMAIN/sitemap.xml
+Sitemap: (https://nexus-super-app.vercel.app)
