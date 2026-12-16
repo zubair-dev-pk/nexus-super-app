@@ -42,7 +42,7 @@
           API Key
         </button>
         <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          ● v2.3 Diag
+          ● v2.6 EN
         </span>
       </div>
     </div>
@@ -56,7 +56,7 @@
         <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
           <div>
             <h2 class="text-lg font-bold text-white">AI Command Center</h2>
-            <p class="text-xs text-slate-400">Research, write, solve problems, or strategize instantly with Gemini AI.</p>
+            <p class="text-xs text-slate-400">Research, write, solve problems, or strategize instantly in English with Gemini AI.</p>
           </div>
           <select id="aiMode" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400">
             <option value="assistant">⚡ Universal AI</option>
@@ -66,21 +66,21 @@
           </select>
         </div>
 
-        <textarea id="aiPrompt" rows="3" placeholder="Kuch bhi poochein... (e.g. 'Create a launch plan for my brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+        <textarea id="aiPrompt" rows="3" placeholder="Ask anything... (e.g., 'Create a launch plan for a new brand' or 'Explain Ohm's Law simply')" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
 
         <div class="flex flex-wrap gap-2 mt-3">
           <button onclick="askGemini()" id="aiBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-cyan-500/15">
             Run Gemini AI
           </button>
-          <button onclick="testConnection()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
-            Test API
+          <button onclick="clearAI()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
+            Clear
           </button>
-          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
+          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
             Copy
           </button>
         </div>
 
-        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI se rabta ho raha hai...</div>
+        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Generating response with Gemini AI...</div>
         <div id="aiOutputBox" class="hidden mt-4 bg-slate-950/90 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">AI Response</p>
           <div id="aiOutput" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
@@ -89,19 +89,19 @@
 
       <!-- Quick Action Chips -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button onclick="quickAI('business', 'Write a high-converting ad caption and 3 marketing ideas for a new brand.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+        <button onclick="quickAI('business', 'Write a high-converting ad caption and 3 marketing ideas for a new brand in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
           <p class="text-xs font-bold text-cyan-300">Ad Copy</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Instant marketing</p>
         </button>
-        <button onclick="quickAI('brand', 'Suggest 5 modern global brand names, a tagline, and a color palette for an AI productivity company.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+        <button onclick="quickAI('brand', 'Suggest 5 modern global brand names, a tagline, and a color palette for an AI productivity company in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
           <p class="text-xs font-bold text-purple-300">Brand Kit</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Names & colors</p>
         </button>
-        <button onclick="quickAI('tutor', 'Create a 5-point quick revision summary with one real-life example for Newtons Laws of Motion.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+        <button onclick="quickAI('tutor', 'Create a 5-point quick revision summary with one real-life example for Newtons Laws of Motion in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
           <p class="text-xs font-bold text-amber-300">Study Notes</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Fast revision</p>
         </button>
-        <button onclick="quickAI('assistant', 'Write a short, polite, professional client follow-up email for a pending invoice.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
+        <button onclick="quickAI('assistant', 'Write a short, polite, professional client follow-up email for a pending invoice in English.')" class="glass rounded-xl p-3 text-left hover:border-cyan-500/40 transition">
           <p class="text-xs font-bold text-emerald-300">Pro Email</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Ready to send</p>
         </button>
@@ -112,11 +112,11 @@
     <section id="tab-brand" class="tab-panel space-y-4">
       <div class="glass rounded-2xl p-5 shadow-xl">
         <h2 class="text-lg font-bold text-white">Brand & SVG Logo Lab</h2>
-        <p class="text-xs text-slate-400 mb-4">Apni company ka naam, tagline, aur color style likhein — instant SVG logo preview aur AI brand strategy paayein.</p>
+        <p class="text-xs text-slate-400 mb-4">Enter your company name, tagline, and color style for an instant SVG logo preview and AI brand kit.</p>
 
         <div class="grid sm:grid-cols-2 gap-3 mb-3">
-          <input id="bName" type="text" placeholder="Company Name (e.g. Nexus)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
-          <input id="bTag" type="text" placeholder="Tagline (e.g. Built for the Future)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+          <input id="bName" type="text" placeholder="Company Name (e.g., Nexus)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+          <input id="bTag" type="text" placeholder="Tagline (e.g., Built for the Future)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
         </div>
         <div class="grid grid-cols-2 gap-3 mb-4">
           <select id="bTheme" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
@@ -174,7 +174,7 @@
       <div class="glass rounded-2xl p-4 no-print">
         <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
         <div class="space-y-3">
-          <input id="title" type="text" placeholder="Item name (e.g. Tuition Fee, Fuel, Order)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+          <input id="title" type="text" placeholder="Item name (e.g., Tuition Fee, Fuel, Order)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
           <div class="grid grid-cols-2 gap-2">
             <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
             <select id="type" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
@@ -231,7 +231,7 @@
       <div class="glass rounded-2xl p-4">
         <h3 class="text-sm font-semibold mb-3 text-amber-300">Daily Priority Tasks</h3>
         <div class="flex gap-2 mb-3">
-          <input id="taskInput" type="text" placeholder="Aaj ka zaroori kaam likhein..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          <input id="taskInput" type="text" placeholder="Add a priority task for today..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
           <button onclick="addTask()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
         </div>
         <div id="taskList" class="space-y-2"></div>
@@ -246,7 +246,7 @@
             <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Restore</button>
           </div>
         </div>
-        <textarea id="backupText" rows="5" placeholder="Generate daba kar backup lein, ya purana JSON yahan paste karke Restore dabayein..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300"></textarea>
+        <textarea id="backupText" rows="5" placeholder="Click Generate to export JSON backup, or paste saved JSON here and click Restore..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300"></textarea>
       </div>
     </section>
 
@@ -283,22 +283,30 @@
 
     function setApiKeyManual() {
       const current = localStorage.getItem('nexus_gemini_key') || '';
-      const next = window.prompt('Apni Google Gemini API Key yahan paste karein:', current);
+      const next = window.prompt('Paste your Google Gemini API Key (saved locally in this browser):', current);
       if (next !== null) {
         if (next.trim()) {
           localStorage.setItem('nexus_gemini_key', next.trim());
-          alert('API Key save ho gayi!');
+          alert('API Key saved!');
         } else {
           localStorage.removeItem('nexus_gemini_key');
-          alert('API Key remove ho gayi.');
+          alert('API Key removed.');
         }
       }
     }
 
+    function clearAI() {
+      document.getElementById('aiPrompt').value = '';
+      document.getElementById('aiOutput').innerText = '';
+      document.getElementById('aiOutputBox').classList.add('hidden');
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
     async function runGeminiCall(promptText, mode = 'assistant') {
       let apiKey = (localStorage.getItem('nexus_gemini_key') || '').trim();
       if (!apiKey) {
-        const entered = window.prompt('Apni Google Gemini API Key yahan paste karein:');
+        const entered = window.prompt('Paste your Google Gemini API Key (saved locally in this browser):');
         if (!entered || !entered.trim()) return;
         apiKey = entered.trim();
         localStorage.setItem('nexus_gemini_key', apiKey);
@@ -310,42 +318,53 @@
       const btn = document.getElementById('aiBtn');
 
       status.classList.remove('hidden');
-      box.classList.remove('hidden');
-      out.innerText = 'Request bheji ja rahi hai...';
+      box.classList.add('hidden');
       btn.disabled = true;
 
+      const langRule = 'Always respond in clear, natural English unless the user explicitly asks for another language.';
       const systemPrompts = {
-        assistant: 'You are NEXUS AI OS, an elite all-in-one global AI assistant. Give clear, sharp, practical answers.',
-        brand: 'You are a world-class Brand Identity & Logo Strategist. Help companies create logo concepts, names, colors, and taglines.',
-        tutor: 'You are an expert Study & Exam Tutor. Explain concepts simply step-by-step.',
-        business: 'You are a Senior Business Strategist & Copywriter. Deliver concise, actionable plans.'
+        assistant: `You are NEXUS AI OS, an elite all-in-one global AI assistant. Give clear, sharp, practical, well-structured answers. ${langRule}`,
+        brand: `You are a world-class Brand Identity & Logo Strategist. Help companies create logo concepts, brand names, color palettes, taglines, and marketing strategies. ${langRule}`,
+        tutor: `You are an expert Study & Exam Tutor. Explain concepts simply with clear points and real-life examples. ${langRule}`,
+        business: `You are a Senior Business Strategist & Copywriter. Deliver concise, actionable plans and copy. ${langRule}`
       };
 
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = JSON.stringify({
+        contents: [{ parts: [{ text: `${systemPrompts[mode] || systemPrompts.assistant}\n\nUser Request:\n${promptText}` }] }]
+      });
+
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
+        let res = null;
+        let rawText = '';
+        for (let attempt = 0; attempt < 3; attempt++) {
+          if (attempt > 0) status.innerText = `Model busy, retrying (${attempt + 1}/3)...`;
+          else status.innerText = 'Generating response with Gemini AI...';
+
+          res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemPrompts[mode] || systemPrompts.assistant}\n\nUser Request:\n${promptText}` }] }]
-            })
-          }
-        );
+            body
+          });
+          rawText = await res.text();
+          if (res.status !== 503 && res.status !== 429) break;
+          await sleep(1500 * (attempt + 1));
+        }
 
-        const rawText = await res.text();
         let data = null;
         try { data = JSON.parse(rawText); } catch { data = null; }
 
         if (!res.ok) {
           const msg = data?.error?.message || rawText || ('HTTP ' + res.status);
-          out.innerText = `HTTP ${res.status}: ${msg}`;
+          out.innerText = `Error (${res.status}): ${msg}`;
         } else {
           const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          out.innerText = reply ? reply : ('Empty candidates response: ' + rawText);
+          out.innerText = reply ? reply.trim() : ('Empty response: ' + rawText);
         }
+        box.classList.remove('hidden');
       } catch (e) {
-        out.innerText = 'Fetch exception: ' + (e && e.message ? e.message : String(e));
+        out.innerText = 'Network error: ' + (e && e.message ? e.message : String(e));
+        box.classList.remove('hidden');
       } finally {
         status.classList.add('hidden');
         btn.disabled = false;
@@ -355,12 +374,8 @@
     function askGemini() {
       const prompt = document.getElementById('aiPrompt').value.trim();
       const mode = document.getElementById('aiMode').value;
-      if (!prompt) return alert('Pehle apna sawal ya task likhein!');
+      if (!prompt) return alert('Please enter a prompt or question first.');
       runGeminiCall(prompt, mode);
-    }
-
-    function testConnection() {
-      runGeminiCall('Reply with just one word: READY', 'assistant');
     }
 
     function quickAI(mode, text) {
@@ -403,7 +418,7 @@
       const name = document.getElementById('bName').value.trim() || 'My Brand';
       const tag = document.getElementById('bTag').value.trim() || 'Modern global brand';
       document.querySelector('.nav-btn').click();
-      quickAI('brand', `Create a complete brand kit for "${name}" (${tag}): brand story, 3 taglines, hex color palette, font pairing, and launch post idea.`);
+      quickAI('brand', `Create a complete brand kit in English for "${name}" (${tag}): brand story, 3 taglines, hex color palette, font pairing, and launch post idea.`);
     }
 
     function copyEl(id) {
@@ -411,7 +426,7 @@
       const text = el.value !== undefined ? el.value : el.innerText;
       if (!text) return;
       navigator.clipboard?.writeText(text).catch(() => {});
-      alert('Copy ho gaya!');
+      alert('Copied to clipboard!');
     }
 
     function render() {
@@ -465,7 +480,7 @@
       const title = document.getElementById('title').value.trim();
       const amount = parseFloat(document.getElementById('amount').value);
       const type = document.getElementById('type').value;
-      if (!title || isNaN(amount) || amount <= 0) return alert('Sahi naam aur raqam likhein!');
+      if (!title || isNaN(amount) || amount <= 0) return alert('Please enter a valid item name and amount.');
       records.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
       document.getElementById('title').value = '';
       document.getElementById('amount').value = '';
@@ -489,7 +504,7 @@
       const client = document.getElementById('clientName').value.trim() || 'Valued Client';
       const desc = document.getElementById('slipDesc').value.trim() || 'Service / Fee';
       const amt = parseFloat(document.getElementById('slipAmt').value);
-      if (isNaN(amt) || amt <= 0) return alert('Receipt ki sahi raqam likhein!');
+      if (isNaN(amt) || amt <= 0) return alert('Please enter a valid receipt amount.');
       document.getElementById('rBiz').innerText = biz;
       document.getElementById('rClient').innerText = client;
       document.getElementById('rDesc').innerText = desc;
@@ -512,9 +527,9 @@
         if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
         render();
         renderTasks();
-        alert('Backup restore ho gaya!');
+        alert('Backup restored!');
       } catch {
-        alert('Sahi JSON backup text paste karein!');
+        alert('Please paste valid JSON backup data.');
       }
     }
 
