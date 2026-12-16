@@ -24,7 +24,7 @@
       <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NEXUS OS</h1>
       <p class="text-xs text-slate-400">Finance, Instant Slips & Daily Tasks</p>
     </div>
-    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.4 Pro</span>
+    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.5 Pro</span>
   </header>
 
   <div class="glass rounded-2xl p-5 mb-6 shadow-lg no-print">
@@ -119,11 +119,14 @@
       </div>
     </div>
     <div id="backupBox" class="hidden glass rounded-xl p-3 mb-3">
-      <div class="flex justify-between items-center mb-2">
-        <span class="text-xs font-semibold text-cyan-300">Backup Data (Copy & Save)</span>
-        <button onclick="copyBackup()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Copy</button>
+      <div class="flex justify-between items-center gap-2 mb-2">
+        <span class="text-xs font-semibold text-cyan-300">Backup / Restore Data</span>
+        <div class="flex gap-1.5">
+          <button onclick="copyBackup()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Copy</button>
+          <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Restore</button>
+        </div>
       </div>
-      <textarea id="backupText" rows="4" readonly class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-slate-300"></textarea>
+      <textarea id="backupText" rows="4" placeholder="Backup yahan aayega, ya purana JSON yahan paste karke Restore dabayein..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-slate-300"></textarea>
     </div>
     <div id="list" class="space-y-2"></div>
   </div>
@@ -247,6 +250,20 @@
       area.select();
       navigator.clipboard?.writeText(area.value).catch(() => {});
       alert('Backup text copy ho gaya!');
+    }
+
+    function restoreBackup() {
+      const area = document.getElementById('backupText');
+      try {
+        const parsed = JSON.parse(area.value);
+        if (Array.isArray(parsed.records)) records = parsed.records;
+        if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+        render();
+        renderTasks();
+        alert('Backup restore ho gaya!');
+      } catch {
+        alert('Sahi JSON backup text paste karein!');
+      }
     }
 
     function removeEntry(index) {
