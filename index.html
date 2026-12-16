@@ -42,7 +42,7 @@
           API Key
         </button>
         <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          ● v2.2 Live
+          ● v2.3 Diag
         </span>
       </div>
     </div>
@@ -72,12 +72,15 @@
           <button onclick="askGemini()" id="aiBtn" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-cyan-500/15">
             Run Gemini AI
           </button>
-          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-xl text-xs font-medium">
+          <button onclick="testConnection()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
+            Test API
+          </button>
+          <button onclick="copyEl('aiOutput')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium">
             Copy
           </button>
         </div>
 
-        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI jawab bana raha hai...</div>
+        <div id="aiStatus" class="hidden mt-3 text-xs text-cyan-300 animate-pulse">Gemini AI se rabta ho raha hai...</div>
         <div id="aiOutputBox" class="hidden mt-4 bg-slate-950/90 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">AI Response</p>
           <div id="aiOutput" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
@@ -206,4 +209,317 @@
           </div>
           <p class="text-xs text-slate-400">Received From: <span id="rClient" class="text-white font-medium">—</span></p>
           <p class="text-xs text-slate-400 mt-1">For: <span id="rDesc" class="text-white font-medium">—</span></p>
-          <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-
+          <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
+            <span class="text-xs text-slate-400">Total Paid</span>
+            <span id="rAmt" class="text-base font-extrabold text-emerald-400">Rs. 0</span>
+          </div>
+          <button onclick="window.print()" class="no-print mt-3 w-full bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 py-1.5 rounded-lg text-xs font-medium">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <div class="no-print">
+        <div class="flex justify-between items-center gap-2 mb-3">
+          <h3 class="text-sm font-semibold text-slate-300">Recent Activity</h3>
+          <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-36 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div id="list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS & BACKUP -->
+    <section id="tab-tasks" class="tab-panel space-y-4 no-print">
+      <div class="glass rounded-2xl p-4">
+        <h3 class="text-sm font-semibold mb-3 text-amber-300">Daily Priority Tasks</h3>
+        <div class="flex gap-2 mb-3">
+          <input id="taskInput" type="text" placeholder="Aaj ka zaroori kaam likhein..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          <button onclick="addTask()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
+        </div>
+        <div id="taskList" class="space-y-2"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4">
+        <div class="flex justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-semibold text-cyan-300">Backup / Restore Data</span>
+          <div class="flex gap-1.5">
+            <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs">Generate</button>
+            <button onclick="copyEl('backupText')" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Copy</button>
+            <button onclick="restoreBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">Restore</button>
+          </div>
+        </div>
+        <textarea id="backupText" rows="5" placeholder="Generate daba kar backup lein, ya purana JSON yahan paste karke Restore dabayein..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Multitasking Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 glass border-x-0 border-b-0 px-3 py-2 no-print">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5">
+      <button onclick="switchTab('ai', this)" class="nav-btn nav-active rounded-xl py-2 text-[11px] font-bold transition">✨ AI Studio</button>
+      <button onclick="switchTab('brand', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">🎨 Brand Lab</button>
+      <button onclick="switchTab('finance', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">💰 Finance</button>
+      <button onclick="switchTab('tasks', this)" class="nav-btn text-slate-400 rounded-xl py-2 text-[11px] font-bold transition">✅ Tasks</button>
+    </div>
+  </nav>
+
+  <script>
+    let records = [];
+    let tasks = [];
+    try { records = JSON.parse(localStorage.getItem('nexus_data')) || []; } catch { records = []; }
+    try { tasks = JSON.parse(localStorage.getItem('nexus_tasks')) || []; } catch { tasks = []; }
+    document.getElementById('rDate').innerText = new Date().toLocaleDateString();
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('nav-active');
+        b.classList.add('text-slate-400');
+      });
+      btn.classList.add('nav-active');
+      btn.classList.remove('text-slate-400');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setApiKeyManual() {
+      const current = localStorage.getItem('nexus_gemini_key') || '';
+      const next = window.prompt('Apni Google Gemini API Key yahan paste karein:', current);
+      if (next !== null) {
+        if (next.trim()) {
+          localStorage.setItem('nexus_gemini_key', next.trim());
+          alert('API Key save ho gayi!');
+        } else {
+          localStorage.removeItem('nexus_gemini_key');
+          alert('API Key remove ho gayi.');
+        }
+      }
+    }
+
+    async function runGeminiCall(promptText, mode = 'assistant') {
+      let apiKey = (localStorage.getItem('nexus_gemini_key') || '').trim();
+      if (!apiKey) {
+        const entered = window.prompt('Apni Google Gemini API Key yahan paste karein:');
+        if (!entered || !entered.trim()) return;
+        apiKey = entered.trim();
+        localStorage.setItem('nexus_gemini_key', apiKey);
+      }
+
+      const status = document.getElementById('aiStatus');
+      const box = document.getElementById('aiOutputBox');
+      const out = document.getElementById('aiOutput');
+      const btn = document.getElementById('aiBtn');
+
+      status.classList.remove('hidden');
+      box.classList.remove('hidden');
+      out.innerText = 'Request bheji ja rahi hai...';
+      btn.disabled = true;
+
+      const systemPrompts = {
+        assistant: 'You are NEXUS AI OS, an elite all-in-one global AI assistant. Give clear, sharp, practical answers.',
+        brand: 'You are a world-class Brand Identity & Logo Strategist. Help companies create logo concepts, names, colors, and taglines.',
+        tutor: 'You are an expert Study & Exam Tutor. Explain concepts simply step-by-step.',
+        business: 'You are a Senior Business Strategist & Copywriter. Deliver concise, actionable plans.'
+      };
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemPrompts[mode] || systemPrompts.assistant}\n\nUser Request:\n${promptText}` }] }]
+            })
+          }
+        );
+
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch { data = null; }
+
+        if (!res.ok) {
+          const msg = data?.error?.message || rawText || ('HTTP ' + res.status);
+          out.innerText = `HTTP ${res.status}: ${msg}`;
+        } else {
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          out.innerText = reply ? reply : ('Empty candidates response: ' + rawText);
+        }
+      } catch (e) {
+        out.innerText = 'Fetch exception: ' + (e && e.message ? e.message : String(e));
+      } finally {
+        status.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    function askGemini() {
+      const prompt = document.getElementById('aiPrompt').value.trim();
+      const mode = document.getElementById('aiMode').value;
+      if (!prompt) return alert('Pehle apna sawal ya task likhein!');
+      runGeminiCall(prompt, mode);
+    }
+
+    function testConnection() {
+      runGeminiCall('Reply with just one word: READY', 'assistant');
+    }
+
+    function quickAI(mode, text) {
+      document.getElementById('aiMode').value = mode;
+      document.getElementById('aiPrompt').value = text;
+      runGeminiCall(text, mode);
+    }
+
+    function generateLogo() {
+      const name = document.getElementById('bName').value.trim() || 'NEXUS';
+      const tag = document.getElementById('bTag').value.trim() || 'Built for the Future';
+      const [c1, c2] = document.getElementById('bTheme').value.split(',');
+      const letter = name[0].toUpperCase();
+
+      document.getElementById('logoPreview').innerHTML = `
+        <svg id="mySvgLogo" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+          <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui" font-size="30" font-weight="900">${letter}</text>
+        </svg>
+        <div>
+          <p class="text-2xl font-black tracking-tight text-white">${name.toUpperCase()}</p>
+          <p class="text-xs text-slate-400">${tag}</p>
+        </div>`;
+    }
+
+    function downloadLogoSVG() {
+      const svg = document.querySelector('#logoPreview svg');
+      if (!svg) return;
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nexus-logo.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function askBrandAI() {
+      const name = document.getElementById('bName').value.trim() || 'My Brand';
+      const tag = document.getElementById('bTag').value.trim() || 'Modern global brand';
+      document.querySelector('.nav-btn').click();
+      quickAI('brand', `Create a complete brand kit for "${name}" (${tag}): brand story, 3 taglines, hex color palette, font pairing, and launch post idea.`);
+    }
+
+    function copyEl(id) {
+      const el = document.getElementById(id);
+      const text = el.value !== undefined ? el.value : el.innerText;
+      if (!text) return;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      alert('Copy ho gaya!');
+    }
+
+    function render() {
+      const list = document.getElementById('list');
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      list.innerHTML = '';
+      let inc = 0, exp = 0;
+
+      records.forEach((item, index) => {
+        const amt = Number(item.amount) || 0;
+        if (item.type === 'income') inc += amt;
+        else exp += amt;
+        if (query && !String(item.title || '').toLowerCase().includes(query)) return;
+
+        list.innerHTML += `
+          <div class="glass rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="text-sm font-medium">${item.title}</p>
+              <p class="text-[11px] text-slate-400">${item.date || ''}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${item.type === 'income' ? '+' : '-'} Rs. ${amt}</span>
+              <button onclick="removeEntry(${index})" class="text-xs text-slate-500 hover:text-rose-400">✕</button>
+            </div>
+          </div>`;
+      });
+
+      document.getElementById('income').innerText = `+ Rs. ${inc}`;
+      document.getElementById('expense').innerText = `- Rs. ${exp}`;
+      document.getElementById('balance').innerText = `Rs. ${inc - exp}`;
+      localStorage.setItem('nexus_data', JSON.stringify(records));
+    }
+
+    function renderTasks() {
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+      tasks.forEach((t, i) => {
+        taskList.innerHTML += `
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
+            <button onclick="toggleTask(${i})" class="flex items-center gap-2.5 text-left flex-1">
+              <span class="text-sm">${t.done ? '✅' : '⬜'}</span>
+              <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span>
+            </button>
+            <button onclick="deleteTask(${i})" class="text-xs text-slate-500 hover:text-rose-400 px-2">✕</button>
+          </div>`;
+      });
+      localStorage.setItem('nexus_tasks', JSON.stringify(tasks));
+    }
+
+    function addEntry() {
+      const title = document.getElementById('title').value.trim();
+      const amount = parseFloat(document.getElementById('amount').value);
+      const type = document.getElementById('type').value;
+      if (!title || isNaN(amount) || amount <= 0) return alert('Sahi naam aur raqam likhein!');
+      records.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
+      document.getElementById('title').value = '';
+      document.getElementById('amount').value = '';
+      render();
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      tasks.unshift({ text: input.value.trim(), done: false });
+      input.value = '';
+      renderTasks();
+    }
+
+    function toggleTask(i) { tasks[i].done = !tasks[i].done; renderTasks(); }
+    function deleteTask(i) { tasks.splice(i, 1); renderTasks(); }
+    function removeEntry(i) { records.splice(i, 1); render(); }
+
+    function generateSlip(alsoAddIncome) {
+      const biz = document.getElementById('bizName').value.trim() || 'NEXUS OS RECEIPT';
+      const client = document.getElementById('clientName').value.trim() || 'Valued Client';
+      const desc = document.getElementById('slipDesc').value.trim() || 'Service / Fee';
+      const amt = parseFloat(document.getElementById('slipAmt').value);
+      if (isNaN(amt) || amt <= 0) return alert('Receipt ki sahi raqam likhein!');
+      document.getElementById('rBiz').innerText = biz;
+      document.getElementById('rClient').innerText = client;
+      document.getElementById('rDesc').innerText = desc;
+      document.getElementById('rAmt').innerText = `Rs. ${amt}`;
+      document.getElementById('rDate').innerText = new Date().toLocaleDateString();
+      if (alsoAddIncome) {
+        records.unshift({ title: `Slip: ${client} (${desc})`, amount: amt, type: 'income', date: new Date().toLocaleDateString() });
+        render();
+      }
+    }
+
+    function exportBackup() {
+      document.getElementById('backupText').value = JSON.stringify({ records, tasks }, null, 2);
+    }
+
+    function restoreBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById('backupText').value);
+        if (Array.isArray(parsed.records)) records = parsed.records;
+        if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+        render();
+        renderTasks();
+        alert('Backup restore ho gaya!');
+      } catch {
+        alert('Sahi JSON backup text paste karein!');
+      }
+    }
+
+    render();
+    renderTasks();
+  </script>
+</body>
+</html>
