@@ -1,0 +1,9 @@
+{
+  "name": "NEXUS OS — Smart Life & Business App",
+  "short_name": "NEXUS OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "All-in-one smart expense tracker, planner, and quick business utility."
+}
