@@ -24,7 +24,7 @@
       <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NEXUS OS</h1>
       <p class="text-xs text-slate-400">Finance, Instant Slips & Daily Tasks</p>
     </div>
-    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.3 Pro</span>
+    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.4 Pro</span>
   </header>
 
   <div class="glass rounded-2xl p-5 mb-6 shadow-lg no-print">
@@ -111,7 +111,19 @@
   <div class="no-print">
     <div class="flex justify-between items-center gap-2 mb-3">
       <h3 class="text-sm font-semibold text-slate-300">Recent Activity</h3>
-      <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-36 bg-slate-900/80 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
+      <div class="flex gap-1.5">
+        <button onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded-lg px-2 py-1 text-xs">
+          Backup
+        </button>
+        <input id="searchInput" oninput="render()" type="text" placeholder="Search..." class="w-28 bg-slate-900/80 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-cyan-400" />
+      </div>
+    </div>
+    <div id="backupBox" class="hidden glass rounded-xl p-3 mb-3">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-semibold text-cyan-300">Backup Data (Copy & Save)</span>
+        <button onclick="copyBackup()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1 rounded text-xs font-semibold">Copy</button>
+      </div>
+      <textarea id="backupText" rows="4" readonly class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-slate-300"></textarea>
     </div>
     <div id="list" class="space-y-2"></div>
   </div>
@@ -221,6 +233,20 @@
         records.unshift({ title: `Slip: ${client} (${desc})`, amount: amt, type: 'income', date: new Date().toLocaleDateString() });
         render();
       }
+    }
+
+    function exportBackup() {
+      const box = document.getElementById('backupBox');
+      const area = document.getElementById('backupText');
+      area.value = JSON.stringify({ records, tasks }, null, 2);
+      box.classList.toggle('hidden');
+    }
+
+    function copyBackup() {
+      const area = document.getElementById('backupText');
+      area.select();
+      navigator.clipboard?.writeText(area.value).catch(() => {});
+      alert('Backup text copy ho gaya!');
     }
 
     function removeEntry(index) {
