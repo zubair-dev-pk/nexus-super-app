@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#090d16" />
-NEXUS OS — Smart Life & Business App</title><link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#090d16" />
-
+  <title>NEXUS OS — Smart Life & Business App</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090d16" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: #090d16; color: #f8fafc; font-family: system-ui, sans-serif; }
     .glass { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      #receiptBox { background: #ffffff; color: #000000; border: 1px solid #cbd5e1; }
+    }
   </style>
 </head>
 <body class="min-h-screen p-4 pb-24">
 
-  <header class="flex justify-between items-center mb-6">
+  <!-- Header -->
+  <header class="flex justify-between items-center mb-6 no-print">
     <div>
       <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NEXUS OS</h1>
-      <p class="text-xs text-slate-400">Smart Expense & Task Engine</p>
+      <p class="text-xs text-slate-400">Smart Finance & Instant Slip Studio</p>
     </div>
-    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.0 Live</span>
+    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.1 Pro</span>
   </header>
 
-  <div class="glass rounded-2xl p-5 mb-6 shadow-lg">
+  <!-- Balance Card -->
+  <div class="glass rounded-2xl p-5 mb-6 shadow-lg no-print">
     <p class="text-xs text-slate-400 uppercase tracking-wider">Net Balance</p>
     <h2 id="balance" class="text-3xl font-extrabold text-white mt-1">Rs. 0</h2>
     <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-700/50">
@@ -39,10 +44,11 @@ NEXUS OS — Smart Life & Business App</title><link rel="manifest" href="./manif
     </div>
   </div>
 
-  <div class="glass rounded-2xl p-4 mb-6">
+  <!-- Quick Entry Form -->
+  <div class="glass rounded-2xl p-4 mb-6 no-print">
     <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
     <div class="space-y-3">
-      <input id="title" type="text" placeholder="Item name (e.g. Fuel, Freelance, Fee)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+      <input id="title" type="text" placeholder="Item name (e.g. Tuition Fee, Fuel, Order)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
       <div class="grid grid-cols-2 gap-2">
         <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
         <select id="type" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
@@ -56,13 +62,54 @@ NEXUS OS — Smart Life & Business App</title><link rel="manifest" href="./manif
     </div>
   </div>
 
-  <div>
+  <!-- Instant Receipt / Slip Maker -->
+  <div class="glass rounded-2xl p-4 mb-6">
+    <div class="no-print">
+      <h3 class="text-sm font-semibold mb-3 text-cyan-300">Instant Receipt / Fee Slip Maker</h3>
+      <div class="space-y-3 mb-4">
+        <input id="bizName" type="text" placeholder="Your Name / Academy / Shop Name" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+        <input id="clientName" type="text" placeholder="Client / Student Name" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="slipDesc" type="text" placeholder="Service / Item" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+          <input id="slipAmt" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="generateSlip(false)" class="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 rounded-xl text-xs border border-slate-600">
+            Generate Slip
+          </button>
+          <button onclick="generateSlip(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-xl text-xs">
+            Slip + Add Income
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="receiptBox" class="rounded-xl p-4 bg-slate-950/80 border border-slate-700/70">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+        <span id="rBiz" class="font-bold text-sm text-cyan-400">NEXUS OS RECEIPT</span>
+        <span id="rDate" class="text-[11px] text-slate-400"></span>
+      </div>
+      <p class="text-xs text-slate-400">Received From: <span id="rClient" class="text-white font-medium">—</span></p>
+      <p class="text-xs text-slate-400 mt-1">For: <span id="rDesc" class="text-white font-medium">—</span></p>
+      <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
+        <span class="text-xs text-slate-400">Total Paid</span>
+        <span id="rAmt" class="text-base font-extrabold text-emerald-400">Rs. 0</span>
+      </div>
+      <button onclick="window.print()" class="no-print mt-3 w-full bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 py-1.5 rounded-lg text-xs font-medium">
+        Print / Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent History -->
+  <div class="no-print">
     <h3 class="text-sm font-semibold mb-3 text-slate-300">Recent Activity</h3>
     <div id="list" class="space-y-2"></div>
   </div>
 
   <script>
     let records = JSON.parse(localStorage.getItem('nexus_data')) || [];
+    document.getElementById('rDate').innerText = new Date().toLocaleDateString();
 
     function render() {
       const list = document.getElementById('list');
@@ -104,6 +151,26 @@ NEXUS OS — Smart Life & Business App</title><link rel="manifest" href="./manif
       document.getElementById('title').value = '';
       document.getElementById('amount').value = '';
       render();
+    }
+
+    function generateSlip(alsoAddIncome) {
+      const biz = document.getElementById('bizName').value.trim() || 'NEXUS OS RECEIPT';
+      const client = document.getElementById('clientName').value.trim() || 'Valued Client';
+      const desc = document.getElementById('slipDesc').value.trim() || 'Service / Fee';
+      const amt = parseFloat(document.getElementById('slipAmt').value);
+
+      if (isNaN(amt) || amt <= 0) return alert('Receipt ki sahi raqam likhein!');
+
+      document.getElementById('rBiz').innerText = biz;
+      document.getElementById('rClient').innerText = client;
+      document.getElementById('rDesc').innerText = desc;
+      document.getElementById('rAmt').innerText = `Rs. ${amt}`;
+      document.getElementById('rDate').innerText = new Date().toLocaleDateString();
+
+      if (alsoAddIncome) {
+        records.unshift({ title: `Slip: ${client} (${desc})`, amount: amt, type: 'income', date: new Date().toLocaleDateString() });
+        render();
+      }
     }
 
     function removeEntry(index) {
