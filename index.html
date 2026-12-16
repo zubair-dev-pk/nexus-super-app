@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS — Intelligent Workspace</title>
-  <meta name="description" content="NEXUS is a clean, high-craft AI workspace for instant research, brand identity, finance tracking, receipts, and daily tasks." />
+  <meta name="google-site-verification" content="2tVcNR-Grtji-_ypm2EZBOSLkz5RZYzejPry1sdA--E" />
+  <title>NEXUS — Intelligent AI Workspace, Brand Studio & Smart Ledger</title>
+  <meta name="description" content="NEXUS is a clean, high-craft AI workspace powered by Gemini for instant research, brand identity, SVG logo marks, finance tracking, receipts, and daily tasks." />
+  <meta name="keywords" content="NEXUS AI workspace, Gemini AI app, brand identity studio, SVG logo maker, finance tracker, instant receipt generator, task queue" />
+  <meta property="og:title" content="NEXUS — Intelligent AI Workspace" />
+  <meta property="og:description" content="Focused AI workspace for research, brand marks, smart ledger entries, printable slips, and daily tasks." />
+  <meta property="og:type" content="website" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#05070c" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -114,7 +119,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h1 class="text-xl font-semibold text-white">What are we building today?</h1>
-            <p class="text-xs text-slate-400 mt-0.5">Direct Gemini intelligence for strategy, writing, learning, and execution.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Direct Gemini intelligence in English for strategy, writing, learning, and execution.</p>
           </div>
           <select id="aiLens" class="field rounded-xl px-3 py-2 text-xs text-slate-200">
             <option value="general">General Co-Pilot</option>
@@ -127,19 +132,19 @@
         <textarea
           id="aiInput"
           rows="4"
-          placeholder="Ask a sharp question, paste rough notes, or ask for a plan..."
+          placeholder="Ask a sharp question, paste rough notes, or ask for a plan in English..."
           class="field w-full rounded-2xl p-4 text-sm leading-relaxed placeholder:text-slate-500"
         ></textarea>
 
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-1.5">
-            <button onclick="presetPrompt('founder', 'Give me a crisp 5-step go-to-market plan for a modern digital product.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+            <button onclick="presetPrompt('founder', 'Give me a crisp 5-step go-to-market plan for a modern digital product in English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
               GTM Plan
             </button>
-            <button onclick="presetPrompt('copy', 'Write 3 short, high-clarity landing page hero headlines and subheadlines for a sleek AI workspace.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+            <button onclick="presetPrompt('copy', 'Write 3 short, high-clarity landing page hero headlines and subheadlines for a sleek AI workspace in English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
               Hero Copy
             </button>
-            <button onclick="presetPrompt('study', 'Break down how HTTPS and TLS keep web traffic secure in clear, everyday terms.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
+            <button onclick="presetPrompt('study', 'Break down how HTTPS and TLS keep web traffic secure in clear, everyday English.')" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/[0.06] transition">
               Explain Simply
             </button>
           </div>
@@ -170,10 +175,10 @@
     <section id="view-brand" class="view space-y-4">
       <div class="panel rounded-3xl p-6">
         <h2 class="text-lg font-semibold text-white">Brand Identity & Mark</h2>
-        <p class="text-xs text-slate-400 mt-0.5 mb-5">Shape a clean geometric mark, export SVG, or generate brand direction.</p>
+        <p class="text-xs text-slate-400 mt-0.5 mb-5">Shape a clean geometric mark, export SVG, or generate brand direction in English.</p>
 
         <div class="grid sm:grid-cols-3 gap-3 mb-5">
-          <input id="brandTitle" type="text" placeholder="Brand name (e.g. Veloce)" class="field rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="brandTitle" type="text" placeholder="Brand name (e.g., Veloce)" class="field rounded-xl px-3.5 py-2.5 text-sm" />
           <input id="brandLine" type="text" placeholder="Positioning line" class="field rounded-xl px-3.5 py-2.5 text-sm" />
           <select id="brandPalette" class="field rounded-xl px-3.5 py-2.5 text-sm">
             <option value="#6366f1,#22d3ee">Indigo → Cyan</option>
@@ -364,11 +369,12 @@
       wrap.classList.add('hidden');
       btn.disabled = true;
 
+      const langInstruction = 'Always reply in clear, natural English unless explicitly instructed otherwise.';
       const lensMap = {
-        general: 'Be concise, sharp, and practical in clear English.',
-        founder: 'Act as a sharp product & startup strategist in clear English.',
-        study: 'Explain clearly with structure and concrete examples in English.',
-        copy: 'Write clean, modern, high-craft copy in English.'
+        general: `Be concise, sharp, and practical. ${langInstruction}`,
+        founder: `Act as a sharp product & startup strategist. ${langInstruction}`,
+        study: `Explain clearly with structure and concrete examples. ${langInstruction}`,
+        copy: `Write clean, modern, high-craft copy. ${langInstruction}`
       };
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`;
@@ -442,7 +448,7 @@
       const title = document.getElementById('brandTitle').value.trim() || 'NEXUS';
       const line = document.getElementById('brandLine').value.trim() || 'Modern workspace';
       openView('ask', document.querySelector('.tab-btn'));
-      presetPrompt('founder', `Give concise brand positioning, 3 taglines, typography pairing, and launch angle for "${title}" (${line}).`);
+      presetPrompt('founder', `Give concise brand positioning, 3 taglines, typography pairing, and launch angle in English for "${title}" (${line}).`);
     }
 
     function copyText(id) {
@@ -550,6 +556,12 @@
         if (Array.isArray(d.queue)) queue = d.queue;
         drawLedger(); drawQueue();
       } catch {}
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     drawLedger();
