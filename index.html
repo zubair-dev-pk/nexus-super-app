@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS OS — Smart Life & Business App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #090d16; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .glass { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body class="min-h-screen p-4 pb-24">
+
+  <header class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">NEXUS OS</h1>
+      <p class="text-xs text-slate-400">Smart Expense & Task Engine</p>
+    </div>
+    <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">v1.0 Live</span>
+  </header>
+
+  <div class="glass rounded-2xl p-5 mb-6 shadow-lg">
+    <p class="text-xs text-slate-400 uppercase tracking-wider">Net Balance</p>
+    <h2 id="balance" class="text-3xl font-extrabold text-white mt-1">Rs. 0</h2>
+    <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-700/50">
+      <div>
+        <p class="text-xs text-slate-400">Total Income</p>
+        <p id="income" class="text-sm font-semibold text-emerald-400">+ Rs. 0</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400">Total Expense</p>
+        <p id="expense" class="text-sm font-semibold text-rose-400">- Rs. 0</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-4 mb-6">
+    <h3 class="text-sm font-semibold mb-3 text-slate-200">Add Transaction</h3>
+    <div class="space-y-3">
+      <input id="title" type="text" placeholder="Item name (e.g. Fuel, Freelance, Fee)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="amount" type="number" placeholder="Amount (Rs.)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400" />
+        <select id="type" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400">
+          <option value="income">Income (+)</option>
+          <option value="expense">Expense (-)</option>
+        </select>
+      </div>
+      <button onclick="addEntry()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+        Save Record
+      </button>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-sm font-semibold mb-3 text-slate-300">Recent Activity</h3>
+    <div id="list" class="space-y-2"></div>
+  </div>
+
+  <script>
+    let records = JSON.parse(localStorage.getItem('nexus_data')) || [];
+
+    function render() {
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      let inc = 0, exp = 0;
+
+      records.forEach((item, index) => {
+        if (item.type === 'income') inc += item.amount;
+        else exp += item.amount;
+
+        list.innerHTML += `
+          <div class="glass rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <p class="text-sm font-medium">${item.title}</p>
+              <p class="text-[11px] text-slate-400">${item.date}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+                ${item.type === 'income' ? '+' : '-'} Rs. ${item.amount}
+              </span>
+              <button onclick="removeEntry(${index})" class="text-xs text-slate-500 hover:text-rose-400">✕</button>
+            </div>
+          </div>`;
+      });
+
+      document.getElementById('income').innerText = `+ Rs. ${inc}`;
+      document.getElementById('expense').innerText = `- Rs. ${exp}`;
+      document.getElementById('balance').innerText = `Rs. ${inc - exp}`;
+      localStorage.setItem('nexus_data', JSON.stringify(records));
+    }
+
+    function addEntry() {
+      const title = document.getElementById('title').value.trim();
+      const amount = parseFloat(document.getElementById('amount').value);
+      const type = document.getElementById('type').value;
+      if (!title || isNaN(amount) || amount <= 0) return alert('Sahi naam aur raqam likhein!');
+
+      records.unshift({ title, amount, type, date: new Date().toLocaleDateString() });
+      document.getElementById('title').value = '';
+      document.getElementById('amount').value = '';
+      render();
+    }
+
+    function removeEntry(index) {
+      records.splice(index, 1);
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
