@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderPad — Kids Stories, Read-Aloud & 500 Sketch Templates</title>
-  <meta name="description" content="Kid-friendly AI story creator, read-aloud tales, saved story library, and interactive sketch, fill, and coloring studio with 500 animal, thing, and place templates." />
+  <title>WonderPad — Kids Stories, Qaida, Sounds & Pro Sketch Book</title>
+  <meta name="description" content="Complete kids learning and art app with AI stories, read-aloud, A-Z Qaida, animal/bird/car sounds book, and 500 detailed sketch templates." />
   <meta name="theme-color" content="#090d16" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -50,6 +50,12 @@
       color: #090d16;
       font-weight: 700;
     }
+    .sub-pill.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+    }
     .tool-btn.active {
       background: rgba(56, 189, 248, 0.2);
       color: #7dd3fc;
@@ -73,7 +79,7 @@
         <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center text-sm font-black text-slate-950">W</span>
         <div>
           <span class="font-bold text-sm tracking-tight text-white">WonderPad</span>
-          <span class="ml-1.5 text-[11px] text-amber-300/90">500 Sketch Templates</span>
+          <span class="ml-1.5 text-[11px] text-amber-300/90">Qaida • Sounds • Pro Sketch</span>
         </div>
       </div>
 
@@ -90,13 +96,16 @@
 
   <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Top Navigation Switcher -->
-    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10">
+    <!-- Main 4-Tab Switcher -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10">
       <button onclick="switchPanel('story', this)" class="mode-pill active py-2.5 px-3 rounded-xl text-xs text-slate-200 transition">
         Story Maker
       </button>
       <button onclick="switchPanel('sketch', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
-        Sketch Pad (500)
+        Pro Sketch (500)
+      </button>
+      <button onclick="switchPanel('book', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
+        Qaida & Sounds Book
       </button>
       <button onclick="switchPanel('saved', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
         Saved Library
@@ -167,14 +176,14 @@
       </div>
     </section>
 
-    <!-- PANEL 2: SKETCH PAD (500 TEMPLATES) -->
+    <!-- PANEL 2: PRO SKETCH PAD (500 TEMPLATES) -->
     <section id="panel-sketch" class="panel space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-bold text-white">Sketch & Color Canvas</h2>
+            <h2 class="text-lg font-bold text-white">Professional Sketch & Color Studio</h2>
             <p class="text-xs text-slate-400">
-              <span id="templateStats" class="text-amber-300 font-semibold">500 Templates</span> — filter by category or search any English name.
+              <span id="templateStats" class="text-amber-300 font-semibold">500 Templates</span> — detailed outlines for animals, birds, cars, things & places.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -183,15 +192,14 @@
           </div>
         </div>
 
-        <!-- Category + Search + 500 Template Selector -->
         <div class="grid sm:grid-cols-3 gap-2.5">
           <select id="templateCategory" onchange="filterTemplates()" class="input-box rounded-xl px-3 py-2 text-xs">
             <option value="All">All Categories (500)</option>
             <option value="Animals">Animals (170)</option>
-            <option value="Things">Things (170)</option>
-            <option value="Places">Places (160)</option>
+            <option value="Things">Things & Cars (170)</option>
+            <option value="Places">Places & Birds Scenery (160)</option>
           </select>
-          <input id="templateSearch" oninput="filterTemplates()" type="text" placeholder="Search English name (e.g., Panda, Rocket, Castle)..." class="input-box rounded-xl px-3 py-2 text-xs" />
+          <input id="templateSearch" oninput="filterTemplates()" type="text" placeholder="Search English name (e.g., Car, Eagle, Panda, Castle)..." class="input-box rounded-xl px-3 py-2 text-xs" />
           <select id="outlinePreset" onchange="drawOutlineTemplate()" class="input-box rounded-xl px-3 py-2 text-xs"></select>
         </div>
 
@@ -232,7 +240,57 @@
       </div>
     </section>
 
-    <!-- PANEL 3: SAVED LIBRARY -->
+    <!-- PANEL 3: QAIDA & SOUNDS BOOK -->
+    <section id="panel-book" class="panel space-y-4">
+      <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">Kids Qaida & Sounds Book</h2>
+            <p class="text-xs text-slate-400">Tap any card to hear sounds, read words aloud, or open a trace sheet on Sketch Pad.</p>
+          </div>
+          <button onclick="stopSpeech()" class="px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300">
+            Stop Sound
+          </button>
+        </div>
+
+        <!-- Book Sub-Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="switchBookTab('qaida', this)" class="sub-pill active py-2 px-3 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-200">
+            A–Z Qaida
+          </button>
+          <button onclick="switchBookTab('animals', this)" class="sub-pill py-2 px-3 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-300">
+            Animals Sounds
+          </button>
+          <button onclick="switchBookTab('birds', this)" class="sub-pill py-2 px-3 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-300">
+            Birds Sounds
+          </button>
+          <button onclick="switchBookTab('cars', this)" class="sub-pill py-2 px-3 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-300">
+            Cars & Vehicles
+          </button>
+        </div>
+
+        <!-- Active Reader Banner -->
+        <div id="bookStage" class="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div id="stageTitle" class="text-base font-bold text-amber-300">Tap any item below to learn & listen</div>
+            <div id="stageSub" class="text-xs text-slate-300 mt-0.5">A–Z Qaida letters, animal & bird calls, and car/vehicle sounds.</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="replayStageSound()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/30">
+              Speak Again
+            </button>
+            <button onclick="traceCurrentStage()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950">
+              Trace in Sketch Pad
+            </button>
+          </div>
+        </div>
+
+        <!-- Book Cards Grid -->
+        <div id="bookGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: SAVED LIBRARY -->
     <section id="panel-saved" class="panel space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-3">
         <div class="flex items-center justify-between">
@@ -250,6 +308,7 @@
     let savedStories = JSON.parse(localStorage.getItem('wonderpad_stories') || '[]');
     let latestStory = { title: '', body: '' };
     let bedtimeOn = false;
+    let activeStageItem = null;
 
     function updateNetBadge() {
       const el = document.getElementById('offlineBadge');
@@ -371,12 +430,17 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       }
     }
 
-    function readStoryAloud() {
-      if (!('speechSynthesis' in window) || !latestStory.body) return;
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(`${latestStory.title}. ${latestStory.body}`);
-      utter.rate = bedtimeOn ? 0.85 : 0.95;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = bedtimeOn ? 0.85 : 0.92;
       window.speechSynthesis.speak(utter);
+    }
+
+    function readStoryAloud() {
+      if (!latestStory.body) return;
+      speakText(`${latestStory.title}. ${latestStory.body}`);
     }
 
     function stopSpeech() {
@@ -434,7 +498,124 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       renderSavedStories();
     }
 
-    // 500 Named Sketch Templates (170 Animals + 170 Things + 160 Places)
+    // Qaida & Sounds Book Data
+    const QAIDA_ITEMS = [
+      { badge: "A a", name: "Apple", sound: "Ah! A is for Apple", traceText: "A", kind: "letter" },
+      { badge: "B b", name: "Ball", sound: "Buh! B is for Ball", traceText: "B", kind: "letter" },
+      { badge: "C c", name: "Cat", sound: "Kuh! C is for Cat", traceText: "C", kind: "letter" },
+      { badge: "D d", name: "Drum", sound: "Duh! D is for Drum", traceText: "D", kind: "letter" },
+      { badge: "E e", name: "Elephant", sound: "Eh! E is for Elephant", traceText: "E", kind: "letter" },
+      { badge: "F f", name: "Fish", sound: "Fff! F is for Fish", traceText: "F", kind: "letter" },
+      { badge: "G g", name: "Guitar", sound: "Guh! G is for Guitar", traceText: "G", kind: "letter" },
+      { badge: "H h", name: "House", sound: "Huh! H is for House", traceText: "H", kind: "letter" },
+      { badge: "I i", name: "Igloo", sound: "Ih! I is for Igloo", traceText: "I", kind: "letter" },
+      { badge: "J j", name: "Jet", sound: "Juh! J is for Jet", traceText: "J", kind: "letter" },
+      { badge: "K k", name: "Kite", sound: "Kuh! K is for Kite", traceText: "K", kind: "letter" },
+      { badge: "L l", name: "Lion", sound: "Lll! L is for Lion", traceText: "L", kind: "letter" },
+      { badge: "M m", name: "Moon", sound: "Mmm! M is for Moon", traceText: "M", kind: "letter" },
+      { badge: "N n", name: "Nest", sound: "Nnn! N is for Nest", traceText: "N", kind: "letter" },
+      { badge: "O o", name: "Owl", sound: "Aw! O is for Owl", traceText: "O", kind: "letter" },
+      { badge: "P p", name: "Panda", sound: "Puh! P is for Panda", traceText: "P", kind: "letter" },
+      { badge: "Q q", name: "Queen", sound: "Kwuh! Q is for Queen", traceText: "Q", kind: "letter" },
+      { badge: "R r", name: "Rocket", sound: "Rrr! R is for Rocket", traceText: "R", kind: "letter" },
+      { badge: "S s", name: "Sun", sound: "Sss! S is for Sun", traceText: "S", kind: "letter" },
+      { badge: "T t", name: "Train", sound: "Tuh! T is for Train", traceText: "T", kind: "letter" },
+      { badge: "U u", name: "Umbrella", sound: "Uh! U is for Umbrella", traceText: "U", kind: "letter" },
+      { badge: "V v", name: "Van", sound: "Vvv! V is for Van", traceText: "V", kind: "letter" },
+      { badge: "W w", name: "Whale", sound: "Wuh! W is for Whale", traceText: "W", kind: "letter" },
+      { badge: "X x", name: "Xylophone", sound: "Ks! X is for Xylophone", traceText: "X", kind: "letter" },
+      { badge: "Y y", name: "Yak", sound: "Yuh! Y is for Yak", traceText: "Y", kind: "letter" },
+      { badge: "Z z", name: "Zebra", sound: "Zzz! Z is for Zebra", traceText: "Z", kind: "letter" }
+    ];
+
+    const ANIMAL_SOUND_ITEMS = [
+      { badge: "🐶", name: "Dog", sound: "Woof woof! Bark bark!", traceText: "Dog", kind: "animal" },
+      { badge: "🐱", name: "Cat", sound: "Meow! Purr purr!", traceText: "Cat", kind: "animal" },
+      { badge: "🦁", name: "Lion", sound: "Roarrr!", traceText: "Lion", kind: "animal" },
+      { badge: "🐮", name: "Cow", sound: "Moooo!", traceText: "Cow", kind: "animal" },
+      { badge: "🐑", name: "Sheep", sound: "Baaa baaa!", traceText: "Sheep", kind: "animal" },
+      { badge: "🐷", name: "Pig", sound: "Oink oink!", traceText: "Pig", kind: "animal" },
+      { badge: "🐴", name: "Horse", sound: "Neigh! Clop clop!", traceText: "Horse", kind: "animal" },
+      { badge: "🐸", name: "Frog", sound: "Ribbit! Croak!", traceText: "Frog", kind: "animal" },
+      { badge: "🐘", name: "Elephant", sound: "Pawoo! Trumpet!", traceText: "Elephant", kind: "animal" },
+      { badge: "🐵", name: "Monkey", sound: "Ooh ooh, aah aah!", traceText: "Monkey", kind: "animal" },
+      { badge: "🐺", name: "Wolf", sound: "Awooooo!", traceText: "Wolf", kind: "animal" },
+      { badge: "🐝", name: "Bee", sound: "Bzzzzz!", traceText: "Bee", kind: "animal" }
+    ];
+
+    const BIRD_SOUND_ITEMS = [
+      { badge: "🐦", name: "Sparrow", sound: "Chirp chirp! Tweet tweet!", traceText: "Sparrow", kind: "bird" },
+      { badge: " roost", name: "Rooster", sound: "Cock-a-doodle-doo!", traceText: "Rooster", kind: "bird" },
+      { badge: "🦉", name: "Owl", sound: "Hoo hoo! Hoo hoo!", traceText: "Owl", kind: "bird" },
+      { badge: "🦆", name: "Duck", sound: "Quack quack!", traceText: "Duck", kind: "bird" },
+      { badge: "🦅", name: "Eagle", sound: "Screech! Soar high!", traceText: "Eagle", kind: "bird" },
+      { badge: "🐦‍⬛", name: "Crow", sound: "Caw caw!", traceText: "Crow", kind: "bird" },
+      { badge: "🕊️", name: "Dove", sound: "Coo coo!", traceText: "Dove", kind: "bird" },
+      { badge: "🦜", name: "Parrot", sound: "Squawk! Hello!", traceText: "Parrot", kind: "bird" }
+    ];
+
+    const CAR_SOUND_ITEMS = [
+      { badge: "🚗", name: "Sports Car", sound: "Vroom vroom! Zoom!", traceText: "Sports Car", kind: "car" },
+      { badge: "🚓", name: "Police Car", sound: "Nee-naw! Nee-naw! Siren!", traceText: "Police Car", kind: "car" },
+      { badge: "🚒", name: "Fire Truck", sound: "Wee-oo! Wee-oo! Honk!", traceText: "Fire Truck", kind: "car" },
+      { badge: "🚑", name: "Ambulance", sound: "Bee-boo! Bee-boo!", traceText: "Ambulance", kind: "car" },
+      { badge: "🚂", name: "Train", sound: "Chugga chugga, choo choo!", traceText: "Train", kind: "car" },
+      { badge: "🚁", name: "Helicopter", sound: "Whop whop whop!", traceText: "Helicopter", kind: "car" },
+      { badge: "🚀", name: "Space Rocket", sound: "Three, two, one... Whoosh!", traceText: "Space Rocket", kind: "car" },
+      { badge: "🚌", name: "School Bus", sound: "Beep beep! All aboard!", traceText: "School Bus", kind: "car" }
+    ];
+
+    const BOOK_TABS = {
+      qaida: QAIDA_ITEMS,
+      animals: ANIMAL_SOUND_ITEMS,
+      birds: BIRD_SOUND_ITEMS,
+      cars: CAR_SOUND_ITEMS
+    };
+
+    function switchBookTab(tabKey, btn) {
+      document.querySelectorAll('.sub-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBookGrid(tabKey);
+    }
+
+    function renderBookGrid(tabKey = 'qaida') {
+      const items = BOOK_TABS[tabKey] || QAIDA_ITEMS;
+      const grid = document.getElementById('bookGrid');
+      grid.innerHTML = items.map((item, i) => `
+        <button onclick='selectBookItem(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="text-left rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3.5 transition space-y-1">
+          <div class="text-xl font-black text-amber-300">${item.badge}</div>
+          <div class="text-sm font-bold text-white">${item.name}</div>
+          <div class="text-[11px] text-sky-300 line-clamp-1">${item.sound}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectBookItem(item) {
+      activeStageItem = item;
+      document.getElementById('stageTitle').textContent = `${item.badge}  ${item.name}`;
+      document.getElementById('stageSub').textContent = item.sound;
+      speakText(`${item.name}. ${item.sound}`);
+    }
+
+    function replayStageSound() {
+      if (!activeStageItem) return;
+      speakText(`${activeStageItem.name}. ${activeStageItem.sound}`);
+    }
+
+    function traceCurrentStage() {
+      if (!activeStageItem) return;
+      const sketchBtn = document.querySelectorAll('.mode-pill')[1];
+      switchPanel('sketch', sketchBtn);
+
+      if (activeStageItem.kind === 'letter') {
+        drawLetterTrace(activeStageItem.traceText);
+      } else {
+        document.getElementById('templateSearch').value = activeStageItem.traceText;
+        filterTemplates();
+      }
+    }
+
+    // 500 Named Sketch Templates (170 Animals + 170 Things & Cars + 160 Places & Scenery)
     const ANIMAL_NAMES = [
       "Golden Retriever","Persian Cat","Giant Panda","African Elephant","Bengal Tiger","Emperor Penguin","Bottlenose Dolphin","Red Fox","Bald Eagle","Koala Bear",
       "Arctic Wolf","Giraffe","Cheetah","Humpback Whale","Chameleon","Barn Owl","Honeybee","Monarch Butterfly","Sea Turtle","Octopus",
@@ -488,7 +669,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       "Space Launchpad","Lunar Base","Mars Outpost","Orbital Station","Solar Farm","Wind Farm","Hydro Dam","Train Station","Subway Platform","Airport Terminal",
       "Control Tower","Seaport Terminal","School Courtyard","Library Reading Room","Science Lab","Music Studio","Theater Stage","Cinema Hall","Sports Stadium","Soccer Field",
       "Basketball Court","Skate Park","Roller Rink","Swimming Pool","Water Park","Amusement Park","Ferris Wheel Park","Carousel Pavilion","Camping Grounds","Forest Campsite",
-      "Mountain Cabin"," Lakeside Cabin","Log House","Farmhouse Yard","Barn & Silo","Apple Orchard","Vineyard Terrace","Tea Plantation","Rice Terraces","Wheat Fields",
+      "Mountain Cabin","Lakeside Cabin","Log House","Farmhouse Yard","Barn & Silo","Apple Orchard","Vineyard Terrace","Tea Plantation","Rice Terraces","Wheat Fields",
       "Coral Bay","Dolphin Cove","Whale Watch Point","Surf Beach","Boardwalk Pier","Marina Bay","Sunset Overlook","Starry Ridge","Aurora Sky Hill","Cloud Peak",
       "Rainbow Valley","Waterfall Basin","Hot Springs Pool","Geyser Field","Fjord Inlet","Sea Stack Coast","Sandbar Island","Mangrove Creek","Delta Marsh","Highland Moor",
       "Steppe Horizon","Tundra Plain","Meadow Brook","Whispering Canyon","Sunlit Courtyard","Lantern Street","Festival Square","Harbor Promenade","Lighthouse Cove","Summit Ridge"
@@ -512,7 +693,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
         return catOk && nameOk;
       });
 
-      document.getElementById('templateStats').textContent = `${matches.length} / ${TEMPLATES.length} Templates`;
+      document.getElementById('templateStats').textContent = `${matches.length} / ${TEMPLATES.length} Pro Templates`;
 
       if (!matches.length) {
         select.innerHTML = `<option value="">No match found</option>`;
@@ -527,11 +708,11 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
         select.value = prevVal;
       } else {
         select.value = matches[0].id;
-        drawOutlineTemplate();
       }
+      drawOutlineTemplate();
     }
 
-    // Sketch Canvas Logic: Brush, Flood Fill, Eraser, Undo, Templates
+    // Sketch Canvas Logic: Brush, Flood Fill, Eraser, Undo, Detailed Art Templates
     const canvas = document.getElementById('sketchCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     let activeTool = 'brush';
@@ -668,6 +849,22 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       pushSnapshot();
     }
 
+    function drawLetterTrace(letter) {
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.font = 'bold 240px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([12, 8]);
+      ctx.strokeText(letter, canvas.width / 2, canvas.height / 2 + 12);
+      ctx.restore();
+      historyStack = [];
+      pushSnapshot();
+    }
+
     function drawOutlineTemplate() {
       ctx.fillStyle = '#fffdf7';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -681,108 +878,173 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       }
 
       const cx = 380;
-      const cy = 225;
+      const cy = 228;
       const s = tpl.seed;
+      const lower = tpl.name.toLowerCase();
 
       ctx.save();
-      ctx.strokeStyle = '#64748b';
+      ctx.strokeStyle = '#334155';
       ctx.lineWidth = 3;
 
-      // Label badge at top-left of canvas
       ctx.font = 'bold 14px system-ui, sans-serif';
       ctx.fillStyle = '#475569';
-      ctx.fillText(`${tpl.category.toUpperCase()} — ${tpl.name}`, 18, 28);
+      ctx.fillText(`PRO ART GUIDE — ${tpl.name} (${tpl.category})`, 18, 28);
 
-      if (tpl.category === 'Animals') {
-        // Head & body guide
-        ctx.beginPath();
-        ctx.arc(cx, cy - 25, 62, 0, Math.PI * 2);
-        ctx.stroke();
+      const isVehicle = /car|truck|bus|train|airplane|helicopter|rocket|spaceship|ship|boat|yacht|submarine|bicycle|tricycle|scooter|van|tractor|rover/.test(lower);
+      const isBird = /eagle|owl|penguin|flamingo|peacock|pigeon|sparrow|robin|jay|cardinal|crow|raven|seagull|pelican|albatross|heron|stork|crane|swallow|woodpecker|kingfisher|hummingbird|toucan|parrot|macaw|cockatoo|parakeet|swan|duck|goose|turkey|rooster|hen|chick|ostrich|emu/.test(lower);
 
+      if (isVehicle) {
+        // Detailed vehicle silhouette, cabin windows, wheels & motion lines
         ctx.beginPath();
-        ctx.ellipse(cx, cy + 75, 92, 54, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Ears / fins / wings variation from seed
-        const earOffset = (s % 4) * 10;
-        ctx.beginPath();
-        ctx.moveTo(cx - 42, cy - 72);
-        ctx.lineTo(cx - 58 - earOffset, cy - 125 - earOffset);
-        ctx.lineTo(cx - 12, cy - 82);
-        ctx.moveTo(cx + 42, cy - 72);
-        ctx.lineTo(cx + 58 + earOffset, cy - 125 - earOffset);
-        ctx.lineTo(cx + 12, cy - 82);
-        ctx.stroke();
-
-        // Eyes & smile
-        ctx.beginPath();
-        ctx.arc(cx - 22, cy - 32, 6, 0, Math.PI * 2);
-        ctx.arc(cx + 22, cy - 32, 6, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy - 10, 18, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-
-        // Legs
-        ctx.strokeRect(cx - 60, cy + 115, 22, 34);
-        ctx.strokeRect(cx + 38, cy + 115, 22, 34);
-      } else if (tpl.category === 'Things') {
-        const shapeMode = s % 3;
-        if (shapeMode === 0) {
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, 52, 108, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx, cy - 22, 20, 0, Math.PI * 2);
-          ctx.stroke();
-        } else if (shapeMode === 1) {
-          ctx.strokeRect(cx - 95, cy - 60, 190, 120);
-          ctx.beginPath();
-          ctx.arc(cx - 55, cy + 72, 24, 0, Math.PI * 2);
-          ctx.arc(cx + 55, cy + 72, 24, 0, Math.PI * 2);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - 105);
-          ctx.lineTo(cx + 95, cy + 55);
-          ctx.lineTo(cx - 95, cy + 55);
-          ctx.closePath();
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx, cy + 8, 26, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      } else {
-        // Places: horizon, landmark, and scenery
-        ctx.beginPath();
-        ctx.moveTo(60, cy + 85);
-        ctx.lineTo(700, cy + 85);
-        ctx.stroke();
-
-        // Sun / moon
-        ctx.beginPath();
-        ctx.arc(cx + 180, cy - 95, 34, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Peaks / structures
-        const peakH = 75 + (s % 5) * 14;
-        ctx.beginPath();
-        ctx.moveTo(140, cy + 85);
-        ctx.lineTo(270, cy + 85 - peakH);
-        ctx.lineTo(395, cy + 85);
-        ctx.lineTo(500, cy + 85 - (peakH - 20));
-        ctx.lineTo(620, cy + 85);
-        ctx.stroke();
-
-        // Foreground landmark frame
-        ctx.strokeRect(cx - 55, cy + 10, 110, 75);
-        ctx.beginPath();
-        ctx.moveTo(cx - 68, cy + 10);
-        ctx.lineTo(cx, cy - 42);
-        ctx.lineTo(cx + 68, cy + 10);
+        ctx.moveTo(190, cy + 55);
+        ctx.lineTo(190, cy + 12);
+        ctx.lineTo(265, cy + 5);
+        ctx.lineTo(320, cy - 55);
+        ctx.lineTo(465, cy - 55);
+        ctx.lineTo(525, cy + 5);
+        ctx.lineTo(585, cy + 15);
+        ctx.lineTo(585, cy + 55);
         ctx.closePath();
         ctx.stroke();
+
+        // Windows
+        ctx.strokeRect(330, cy - 42, 62, 36);
+        ctx.strokeRect(402, cy - 42, 60, 36);
+
+        // Wheels & hubcaps
+        [270, 505].forEach(wx => {
+          ctx.beginPath();
+          ctx.arc(wx, cy + 58, 34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(wx, cy + 58, 15, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Headlight & door line
+        ctx.beginPath();
+        ctx.arc(568, cy + 26, 9, 0, Math.PI * 2);
+        ctx.moveTo(396, cy - 45);
+        ctx.lineTo(396, cy + 52);
+        ctx.stroke();
+      } else if (isBird) {
+        // Detailed bird body, wing feather arc, beak, crest & perch
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 15, 78, 48, -0.15, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx + 68, cy - 36, 36, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Beak
+        ctx.beginPath();
+        ctx.moveTo(cx + 102, cy - 42);
+        ctx.lineTo(cx + 134, cy - 32);
+        ctx.lineTo(cx + 102, cy - 22);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Wing detail
+        ctx.beginPath();
+        ctx.ellipse(cx - 8, cy + 10, 44, 24, -0.25, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Tail feathers
+        ctx.beginPath();
+        ctx.moveTo(cx - 74, cy + 5);
+        ctx.lineTo(cx - 135, cy - 22);
+        ctx.lineTo(cx - 125, cy + 28);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Eye & legs
+        ctx.beginPath();
+        ctx.arc(cx + 78, cy - 42, 5, 0, Math.PI * 2);
+        ctx.moveTo(cx - 12, cy + 60); ctx.lineTo(cx - 12, cy + 105);
+        ctx.moveTo(cx + 22, cy + 60); ctx.lineTo(cx + 22, cy + 105);
+        ctx.stroke();
+      } else if (tpl.category === 'Animals') {
+        // Detailed animal head, ears, snout, body, tail & 4 legs
+        ctx.beginPath();
+        ctx.arc(cx + 55, cy - 35, 48, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(cx - 20, cy + 35, 96, 54, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Ears
+        const eH = 26 + (s % 4) * 8;
+        ctx.beginPath();
+        ctx.moveTo(cx + 25, cy - 72); ctx.lineTo(cx + 15, cy - 72 - eH); ctx.lineTo(cx + 48, cy - 78);
+        ctx.moveTo(cx + 68, cy - 78); ctx.lineTo(cx + 86, cy - 72 - eH); ctx.lineTo(cx + 88, cy - 70);
+        ctx.stroke();
+
+        // Face details
+        ctx.beginPath();
+        ctx.arc(cx + 68, cy - 44, 5, 0, Math.PI * 2);
+        ctx.arc(cx + 96, cy - 32, 6, 0, Math.PI * 2);
+        ctx.moveTo(cx + 82, cy - 18); ctx.lineTo(cx + 98, cy - 14);
+        ctx.stroke();
+
+        // Tail & legs
+        ctx.beginPath();
+        ctx.moveTo(cx - 114, cy + 20);
+        ctx.quadraticCurveTo(cx - 152, cy - 15, cx - 138, cy - 48);
+        ctx.stroke();
+
+        [cx - 82, cx - 44, cx + 22, cx + 52].forEach(lx => {
+          ctx.strokeRect(lx, cy + 76, 20, 44);
+        });
+      } else if (tpl.category === 'Things') {
+        // Multi-part everyday/science/music/food object frame
+        ctx.beginPath();
+        ctx.roundRect(cx - 110, cy - 85, 220, 175, 24);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy - 8, 48, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cx - 75, cy + 62);
+        ctx.lineTo(cx + 75, cy + 62);
+        ctx.stroke();
+      } else {
+        // Detailed architectural & landscape scene
+        ctx.beginPath();
+        ctx.moveTo(50, cy + 95);
+        ctx.lineTo(710, cy + 95);
+        ctx.stroke();
+
+        // Sun & clouds
+        ctx.beginPath();
+        ctx.arc(590, cy - 105, 32, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Mountain range
+        ctx.beginPath();
+        ctx.moveTo(80, cy + 95);
+        ctx.lineTo(210, cy - 35);
+        ctx.lineTo(310, cy + 45);
+        ctx.lineTo(430, cy - 55);
+        ctx.lineTo(570, cy + 95);
+        ctx.stroke();
+
+        // Landmark / tower / building in center
+        ctx.strokeRect(cx - 58, cy - 20, 116, 115);
+        ctx.beginPath();
+        ctx.moveTo(cx - 74, cy - 20);
+        ctx.lineTo(cx, cy - 95);
+        ctx.lineTo(cx + 74, cy - 20);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Door & windows
+        ctx.strokeRect(cx - 16, cy + 45, 32, 50);
+        ctx.strokeRect(cx - 42, cy + 5, 22, 22);
+        ctx.strokeRect(cx + 20, cy + 5, 22, 22);
       }
 
       ctx.restore();
@@ -804,7 +1066,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
     }
 
     filterTemplates();
-    drawOutlineTemplate();
+    renderBookGrid('qaida');
   </script>
 </body>
 </html>
