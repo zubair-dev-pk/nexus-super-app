@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderPad — Kids Stories, Qaida, Sounds & Pro Sketch Book</title>
-  <meta name="description" content="Complete kids learning and art app with AI stories, read-aloud, A-Z Qaida, animal/bird/car sounds book, and 500 detailed sketch templates." />
+  <title>WonderPad — Kids Stories, Qaida, Real Voice Guide & 600 Pro Sketches</title>
+  <meta name="description" content="Complete kids learning and art studio with AI stories, spoken human voice guidance, ambient background sound, A-Z Qaida, sounds book, and 600 detailed sketch templates." />
   <meta name="theme-color" content="#090d16" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --bg-main: #090d16;
-      --bg-card: rgba(17, 24, 39, 0.88);
+      --bg-card: rgba(17, 24, 39, 0.9);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-soft: rgba(255, 255, 255, 0.09);
     }
     body.bedtime-mode {
       --bg-main: #05070e;
-      --bg-card: rgba(13, 18, 32, 0.94);
+      --bg-card: rgba(13, 18, 32, 0.95);
       --text-main: #e2e8f0;
       --text-muted: #64748b;
     }
@@ -50,16 +50,11 @@
       color: #090d16;
       font-weight: 700;
     }
-    .sub-pill.active {
+    .sub-pill.active, .tool-btn.active {
       background: rgba(56, 189, 248, 0.22);
       color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.48);
       font-weight: 700;
-    }
-    .tool-btn.active {
-      background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
     }
     .panel { display: none; animation: fadeUp 0.18s ease; }
     .panel.active { display: block; }
@@ -79,15 +74,18 @@
         <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center text-sm font-black text-slate-950">W</span>
         <div>
           <span class="font-bold text-sm tracking-tight text-white">WonderPad</span>
-          <span class="ml-1.5 text-[11px] text-amber-300/90">Qaida • Sounds • Pro Sketch</span>
+          <span class="ml-1.5 text-[11px] text-amber-300/90">600 Pro Art • Voice • Book</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleBedtime()" id="bedtimeBtn" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleBgSound()" id="bgSoundBtn" class="text-xs px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300">
+          BG Music: Off
+        </button>
+        <button onclick="toggleBedtime()" id="bedtimeBtn" class="text-xs px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
           Bedtime: Off
         </button>
-        <button onclick="manageKey()" class="text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+        <button onclick="manageKey()" class="text-xs px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
           API Key
         </button>
       </div>
@@ -96,16 +94,35 @@
 
   <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
 
+    <!-- Voice & Audio Bar -->
+    <div class="card rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-amber-300">Voice Guide:</span>
+        <span id="guideCaption" class="text-xs text-slate-300">Ready to help with stories, Qaida, and 600 sketches.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="voiceSelect" class="input-box rounded-xl px-2.5 py-1.5 text-xs max-w-[180px]">
+          <option value="">Default Human Voice</option>
+        </select>
+        <button onclick="speakTabGuide()" class="text-xs px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-semibold">
+          Speak Instructions
+        </button>
+        <button onclick="stopSpeech()" class="text-xs px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">
+          Mute Voice
+        </button>
+      </div>
+    </div>
+
     <!-- Main 4-Tab Switcher -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10">
       <button onclick="switchPanel('story', this)" class="mode-pill active py-2.5 px-3 rounded-xl text-xs text-slate-200 transition">
         Story Maker
       </button>
       <button onclick="switchPanel('sketch', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
-        Pro Sketch (500)
+        Pro Sketch (600)
       </button>
       <button onclick="switchPanel('book', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
-        Qaida & Sounds Book
+        Qaida & Sounds
       </button>
       <button onclick="switchPanel('saved', this)" class="mode-pill py-2.5 px-3 rounded-xl text-xs text-slate-300 transition">
         Saved Library
@@ -176,14 +193,14 @@
       </div>
     </section>
 
-    <!-- PANEL 2: PRO SKETCH PAD (500 TEMPLATES) -->
+    <!-- PANEL 2: PRO SKETCH PAD (600 TEMPLATES) -->
     <section id="panel-sketch" class="panel space-y-4">
       <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-white">Professional Sketch & Color Studio</h2>
             <p class="text-xs text-slate-400">
-              <span id="templateStats" class="text-amber-300 font-semibold">500 Templates</span> — detailed outlines for animals, birds, cars, things & places.
+              <span id="templateStats" class="text-amber-300 font-semibold">600 Templates</span> — detailed outlines for animals, birds, cars, things & places.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -194,12 +211,12 @@
 
         <div class="grid sm:grid-cols-3 gap-2.5">
           <select id="templateCategory" onchange="filterTemplates()" class="input-box rounded-xl px-3 py-2 text-xs">
-            <option value="All">All Categories (500)</option>
-            <option value="Animals">Animals (170)</option>
-            <option value="Things">Things & Cars (170)</option>
-            <option value="Places">Places & Birds Scenery (160)</option>
+            <option value="All">All Categories (600)</option>
+            <option value="Animals">Animals & Birds (200)</option>
+            <option value="Things">Things & Vehicles (200)</option>
+            <option value="Places">Places & Scenery (200)</option>
           </select>
-          <input id="templateSearch" oninput="filterTemplates()" type="text" placeholder="Search English name (e.g., Car, Eagle, Panda, Castle)..." class="input-box rounded-xl px-3 py-2 text-xs" />
+          <input id="templateSearch" oninput="filterTemplates()" type="text" placeholder="Search English name (e.g., Tiger, Train, Castle, Rose)..." class="input-box rounded-xl px-3 py-2 text-xs" />
           <select id="outlinePreset" onchange="drawOutlineTemplate()" class="input-box rounded-xl px-3 py-2 text-xs"></select>
         </div>
 
@@ -246,14 +263,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-white">Kids Qaida & Sounds Book</h2>
-            <p class="text-xs text-slate-400">Tap any card to hear sounds, read words aloud, or open a trace sheet on Sketch Pad.</p>
+            <p class="text-xs text-slate-400">Tap any card to hear real spoken phonics, animal/bird/car sounds, or trace on Sketch Pad.</p>
           </div>
           <button onclick="stopSpeech()" class="px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300">
-            Stop Sound
+            Stop Voice
           </button>
         </div>
 
-        <!-- Book Sub-Tabs -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button onclick="switchBookTab('qaida', this)" class="sub-pill active py-2 px-3 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-200">
             A–Z Qaida
@@ -269,7 +285,6 @@
           </button>
         </div>
 
-        <!-- Active Reader Banner -->
         <div id="bookStage" class="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div id="stageTitle" class="text-base font-bold text-amber-300">Tap any item below to learn & listen</div>
@@ -285,7 +300,6 @@
           </div>
         </div>
 
-        <!-- Book Cards Grid -->
         <div id="bookGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
       </div>
     </section>
@@ -309,6 +323,100 @@
     let latestStory = { title: '', body: '' };
     let bedtimeOn = false;
     let activeStageItem = null;
+    let currentPanelName = 'story';
+
+    // Real Human Voice (SpeechSynthesis) + Voice Picker
+    let availableVoices = [];
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const sel = document.getElementById('voiceSelect');
+      if (!sel || !availableVoices.length) return;
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">Default Human Voice</option>` + availableVoices
+        .map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`)
+        .join('');
+      if (cur) sel.value = cur;
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text, customRate) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const idx = document.getElementById('voiceSelect')?.value;
+      if (idx !== '' && idx !== undefined && availableVoices[Number(idx)]) {
+        utter.voice = availableVoices[Number(idx)];
+      }
+      utter.rate = customRate || (bedtimeOn ? 0.84 : 0.94);
+      utter.pitch = bedtimeOn ? 0.95 : 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    const TAB_GUIDES = {
+      story: "Welcome to Story Maker! Choose a hero name, age group, and story mood, then tap Generate Story and listen with Read Aloud.",
+      sketch: "Welcome to Pro Sketch Studio! Pick from 600 detailed templates, choose Brush or Fill Bucket to color inside shapes, and tap Download PNG to save.",
+      book: "Welcome to Qaida and Sounds Book! Tap any letter, animal, bird, or vehicle card to hear real spoken sounds and trace it on the sketch pad.",
+      saved: "Here is your Saved Library! Tap any saved story to read or listen again anytime."
+    };
+
+    function speakTabGuide() {
+      const msg = TAB_GUIDES[currentPanelName] || TAB_GUIDES.story;
+      document.getElementById('guideCaption').textContent = msg;
+      speakText(msg, 0.95);
+    }
+
+    // Gentle Ambient Background Music (Web Audio API)
+    let audioCtx = null;
+    let bgTimer = null;
+    let bgPlaying = false;
+
+    function playSoftChime(freq, duration = 1.4, gainPeak = 0.035) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function toggleBgSound() {
+      const btn = document.getElementById('bgSoundBtn');
+      if (!bgPlaying) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        bgPlaying = true;
+        btn.textContent = 'BG Music: On';
+        const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+        let step = 0;
+        playSoftChime(notes[0], 1.8, bedtimeOn ? 0.022 : 0.035);
+        bgTimer = setInterval(() => {
+          if (!bgPlaying) return;
+          step = (step + 1) % notes.length;
+          playSoftChime(notes[step], 1.8, bedtimeOn ? 0.022 : 0.035);
+        }, 1900);
+      } else {
+        bgPlaying = false;
+        clearInterval(bgTimer);
+        btn.textContent = 'BG Music: Off';
+      }
+    }
 
     function updateNetBadge() {
       const el = document.getElementById('offlineBadge');
@@ -329,13 +437,16 @@
       bedtimeOn = !bedtimeOn;
       document.body.classList.toggle('bedtime-mode', bedtimeOn);
       document.getElementById('bedtimeBtn').textContent = bedtimeOn ? 'Bedtime: On' : 'Bedtime: Off';
+      if (bedtimeOn && !bgPlaying) toggleBgSound();
     }
 
     function switchPanel(name, btn) {
+      currentPanelName = name;
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + name).classList.add('active');
       document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      document.getElementById('guideCaption').textContent = TAB_GUIDES[name] || '';
       if (name === 'saved') renderSavedStories();
     }
 
@@ -430,21 +541,9 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       }
     }
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = bedtimeOn ? 0.85 : 0.92;
-      window.speechSynthesis.speak(utter);
-    }
-
     function readStoryAloud() {
       if (!latestStory.body) return;
       speakText(`${latestStory.title}. ${latestStory.body}`);
-    }
-
-    function stopSpeech() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     function saveCurrentStory() {
@@ -474,15 +573,24 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
         return;
       }
       box.innerHTML = savedStories.map((s, idx) => `
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-amber-300">${s.title}</h3>
-            <button onclick="deleteSavedStory(${idx})" class="text-xs text-slate-400 hover:text-rose-400">Remove</button>
+            <div class="flex items-center gap-2">
+              <button onclick="listenSavedStory(${idx})" class="text-xs text-sky-300 hover:underline">Listen</button>
+              <button onclick="deleteSavedStory(${idx})" class="text-xs text-slate-400 hover:text-rose-400">Remove</button>
+            </div>
           </div>
           <p class="text-[11px] text-slate-500">${s.date || ''}</p>
           <p class="text-xs text-slate-200 whitespace-pre-wrap leading-6 pt-1">${s.body}</p>
         </div>
       `).join('');
+    }
+
+    function listenSavedStory(i) {
+      const s = savedStories[i];
+      if (!s) return;
+      speakText(`${s.title}. ${s.body}`);
     }
 
     function deleteSavedStory(i) {
@@ -529,40 +637,40 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
     ];
 
     const ANIMAL_SOUND_ITEMS = [
-      { badge: "🐶", name: "Dog", sound: "Woof woof! Bark bark!", traceText: "Dog", kind: "animal" },
-      { badge: "🐱", name: "Cat", sound: "Meow! Purr purr!", traceText: "Cat", kind: "animal" },
-      { badge: "🦁", name: "Lion", sound: "Roarrr!", traceText: "Lion", kind: "animal" },
-      { badge: "🐮", name: "Cow", sound: "Moooo!", traceText: "Cow", kind: "animal" },
-      { badge: "🐑", name: "Sheep", sound: "Baaa baaa!", traceText: "Sheep", kind: "animal" },
-      { badge: "🐷", name: "Pig", sound: "Oink oink!", traceText: "Pig", kind: "animal" },
-      { badge: "🐴", name: "Horse", sound: "Neigh! Clop clop!", traceText: "Horse", kind: "animal" },
-      { badge: "🐸", name: "Frog", sound: "Ribbit! Croak!", traceText: "Frog", kind: "animal" },
-      { badge: "🐘", name: "Elephant", sound: "Pawoo! Trumpet!", traceText: "Elephant", kind: "animal" },
-      { badge: "🐵", name: "Monkey", sound: "Ooh ooh, aah aah!", traceText: "Monkey", kind: "animal" },
-      { badge: "🐺", name: "Wolf", sound: "Awooooo!", traceText: "Wolf", kind: "animal" },
-      { badge: "🐝", name: "Bee", sound: "Bzzzzz!", traceText: "Bee", kind: "animal" }
+      { badge: "Dog", name: "Dog", sound: "Woof woof! Bark bark!", traceText: "Dog", kind: "animal" },
+      { badge: "Cat", name: "Cat", sound: "Meow! Purr purr!", traceText: "Cat", kind: "animal" },
+      { badge: "Lion", name: "Lion", sound: "Roarrr!", traceText: "Lion", kind: "animal" },
+      { badge: "Cow", name: "Cow", sound: "Moooo!", traceText: "Cow", kind: "animal" },
+      { badge: "Sheep", name: "Sheep", sound: "Baaa baaa!", traceText: "Sheep", kind: "animal" },
+      { badge: "Pig", name: "Pig", sound: "Oink oink!", traceText: "Pig", kind: "animal" },
+      { badge: "Horse", name: "Horse", sound: "Neigh! Clop clop!", traceText: "Horse", kind: "animal" },
+      { badge: "Frog", name: "Frog", sound: "Ribbit! Croak!", traceText: "Frog", kind: "animal" },
+      { badge: "Elephant", name: "Elephant", sound: "Pawoo! Trumpet!", traceText: "Elephant", kind: "animal" },
+      { badge: "Monkey", name: "Monkey", sound: "Ooh ooh, aah aah!", traceText: "Monkey", kind: "animal" },
+      { badge: "Wolf", name: "Wolf", sound: "Awooooo!", traceText: "Wolf", kind: "animal" },
+      { badge: "Bee", name: "Bee", sound: "Bzzzzz!", traceText: "Bee", kind: "animal" }
     ];
 
     const BIRD_SOUND_ITEMS = [
-      { badge: "🐦", name: "Sparrow", sound: "Chirp chirp! Tweet tweet!", traceText: "Sparrow", kind: "bird" },
-      { badge: " roost", name: "Rooster", sound: "Cock-a-doodle-doo!", traceText: "Rooster", kind: "bird" },
-      { badge: "🦉", name: "Owl", sound: "Hoo hoo! Hoo hoo!", traceText: "Owl", kind: "bird" },
-      { badge: "🦆", name: "Duck", sound: "Quack quack!", traceText: "Duck", kind: "bird" },
-      { badge: "🦅", name: "Eagle", sound: "Screech! Soar high!", traceText: "Eagle", kind: "bird" },
-      { badge: "🐦‍⬛", name: "Crow", sound: "Caw caw!", traceText: "Crow", kind: "bird" },
-      { badge: "🕊️", name: "Dove", sound: "Coo coo!", traceText: "Dove", kind: "bird" },
-      { badge: "🦜", name: "Parrot", sound: "Squawk! Hello!", traceText: "Parrot", kind: "bird" }
+      { badge: "Sparrow", name: "Sparrow", sound: "Chirp chirp! Tweet tweet!", traceText: "Sparrow", kind: "bird" },
+      { badge: "Rooster", name: "Rooster", sound: "Cock-a-doodle-doo!", traceText: "Rooster", kind: "bird" },
+      { badge: "Owl", name: "Owl", sound: "Hoo hoo! Hoo hoo!", traceText: "Owl", kind: "bird" },
+      { badge: "Duck", name: "Duck", sound: "Quack quack!", traceText: "Duck", kind: "bird" },
+      { badge: "Eagle", name: "Eagle", sound: "Screech! Soar high!", traceText: "Eagle", kind: "bird" },
+      { badge: "Crow", name: "Crow", sound: "Caw caw!", traceText: "Crow", kind: "bird" },
+      { badge: "Dove", name: "Dove", sound: "Coo coo!", traceText: "Dove", kind: "bird" },
+      { badge: "Parrot", name: "Parrot", sound: "Squawk! Hello!", traceText: "Parrot", kind: "bird" }
     ];
 
     const CAR_SOUND_ITEMS = [
-      { badge: "🚗", name: "Sports Car", sound: "Vroom vroom! Zoom!", traceText: "Sports Car", kind: "car" },
-      { badge: "🚓", name: "Police Car", sound: "Nee-naw! Nee-naw! Siren!", traceText: "Police Car", kind: "car" },
-      { badge: "🚒", name: "Fire Truck", sound: "Wee-oo! Wee-oo! Honk!", traceText: "Fire Truck", kind: "car" },
-      { badge: "🚑", name: "Ambulance", sound: "Bee-boo! Bee-boo!", traceText: "Ambulance", kind: "car" },
-      { badge: "🚂", name: "Train", sound: "Chugga chugga, choo choo!", traceText: "Train", kind: "car" },
-      { badge: "🚁", name: "Helicopter", sound: "Whop whop whop!", traceText: "Helicopter", kind: "car" },
-      { badge: "🚀", name: "Space Rocket", sound: "Three, two, one... Whoosh!", traceText: "Space Rocket", kind: "car" },
-      { badge: "🚌", name: "School Bus", sound: "Beep beep! All aboard!", traceText: "School Bus", kind: "car" }
+      { badge: "Sports Car", name: "Sports Car", sound: "Vroom vroom! Zoom!", traceText: "Sports Car", kind: "car" },
+      { badge: "Police Car", name: "Police Car", sound: "Nee-naw! Nee-naw! Siren!", traceText: "Police Car", kind: "car" },
+      { badge: "Fire Truck", name: "Fire Truck", sound: "Wee-oo! Wee-oo! Honk!", traceText: "Fire Truck", kind: "car" },
+      { badge: "Ambulance", name: "Ambulance", sound: "Bee-boo! Bee-boo!", traceText: "Ambulance", kind: "car" },
+      { badge: "Train", name: "Train", sound: "Chugga chugga, choo choo!", traceText: "Train", kind: "car" },
+      { badge: "Helicopter", name: "Helicopter", sound: "Whop whop whop!", traceText: "Helicopter", kind: "car" },
+      { badge: "Space Rocket", name: "Space Rocket", sound: "Three, two, one... Whoosh!", traceText: "Space Rocket", kind: "car" },
+      { badge: "School Bus", name: "School Bus", sound: "Beep beep! All aboard!", traceText: "School Bus", kind: "car" }
     ];
 
     const BOOK_TABS = {
@@ -581,9 +689,9 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
     function renderBookGrid(tabKey = 'qaida') {
       const items = BOOK_TABS[tabKey] || QAIDA_ITEMS;
       const grid = document.getElementById('bookGrid');
-      grid.innerHTML = items.map((item, i) => `
+      grid.innerHTML = items.map((item) => `
         <button onclick='selectBookItem(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="text-left rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3.5 transition space-y-1">
-          <div class="text-xl font-black text-amber-300">${item.badge}</div>
+          <div class="text-base font-black text-amber-300">${item.badge}</div>
           <div class="text-sm font-bold text-white">${item.name}</div>
           <div class="text-[11px] text-sky-300 line-clamp-1">${item.sound}</div>
         </button>
@@ -592,7 +700,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
 
     function selectBookItem(item) {
       activeStageItem = item;
-      document.getElementById('stageTitle').textContent = `${item.badge}  ${item.name}`;
+      document.getElementById('stageTitle').textContent = `${item.badge} — ${item.name}`;
       document.getElementById('stageSub').textContent = item.sound;
       speakText(`${item.name}. ${item.sound}`);
     }
@@ -615,8 +723,8 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       }
     }
 
-    // 500 Named Sketch Templates (170 Animals + 170 Things & Cars + 160 Places & Scenery)
-    const ANIMAL_NAMES = [
+    // 600 Named Sketch Templates (200 Animals & Birds + 200 Things & Vehicles + 200 Places & Scenery)
+    const BASE_ANIMALS = [
       "Golden Retriever","Persian Cat","Giant Panda","African Elephant","Bengal Tiger","Emperor Penguin","Bottlenose Dolphin","Red Fox","Bald Eagle","Koala Bear",
       "Arctic Wolf","Giraffe","Cheetah","Humpback Whale","Chameleon","Barn Owl","Honeybee","Monarch Butterfly","Sea Turtle","Octopus",
       "Polar Bear","Kangaroo","Flamingo","Peacock","Hedgehog","Raccoon","Sloth","Meerkat","Snow Leopard","Grizzly Bear",
@@ -635,8 +743,15 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       "Stork","Crane","Swallow","Woodpecker","Kingfisher","Hummingbird","Toucan","Parrot","Macaw","Cockatoo",
       "Parakeet","Swan","Duck","Mallard Duck","Goose","Turkey","Rooster","Hen","Baby Chick","Ostrich","Emu"
     ]; // 170
+    const EXTRA_ANIMALS = [
+      "Baby Panda","Sleeping Kitten","Running Puppy","Flying Falcon","Baby Duckling","Little Pony","Happy Llama","Gentle Alpaca","Mountain Goat","Bighorn Ram",
+      "Wild Boar","Warthog","Hippopotamus","White Rhino","Black Rhino","Bison","Buffalo","Reindeer","Moose","Elk",
+      "Antelope","Gazelle","Ibex","Tapir","Anteater","Armadillo","Badger","Wolverine","Weasel","Stoat",
+      "Mink","Skunk","Platypus","Echidna","Flying Squirrel","Prairie Dog","Gopher","Marmot","Lemur","Baboon"
+    ]; // +30 = 200
+    const ANIMAL_NAMES = [...BASE_ANIMALS, ...EXTRA_ANIMALS];
 
-    const THING_NAMES = [
+    const BASE_THINGS = [
       "Space Rocket","Spaceship","Astronaut Helmet","Moon Rover","Satellite","Telescope","Microscope","Magnifying Glass","Compass","Globe",
       "Pocket Watch","Wall Clock","Hourglass","Alarm Clock","Backpack","School Bus","Bicycle","Tricycle","Scooter","Skateboard",
       "Roller Skates","Sports Car","Convertible","Fire Truck","Police Car","Ambulance","Dump Truck","Excavator","Bulldozer","Crane Truck",
@@ -655,8 +770,14 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       "Padlock","Bell","Wind Chime","Kite","Yo-Yo","Teddy Bear","Toy Train","Building Blocks","Chessboard","Dice",
       "Soccer Ball","Basketball","Baseball Bat","Tennis Racket","Golf Club","Surfboard","Snowboard","Ski Pair","Sled","Campfire"
     ]; // 170
+    const EXTRA_THINGS = [
+      "Toy Robot","Paper Airplane","Magic Lamp","Sailor Hat","Wizard Hat","Party Balloon","Gift Ribbon","Music Box","Vinyl Record","Spyglass",
+      "Sandcastle Bucket","Beach Spade","Picnic Basket","Thermos Flask","Lantern Torch","Solar Panel","Wind Turbine","Steam Whistle","Brass Bell","Wooden Boat",
+      "Speedboat","Ferry Boat","Cargo Train","Monorail","Cable Car","Trolleybus","Pickup Truck","Tow Truck","Cement Mixer","Harvester"
+    ]; // +30 = 200
+    const THING_NAMES = [...BASE_THINGS, ...EXTRA_THINGS];
 
-    const PLACE_NAMES = [
+    const BASE_PLACES = [
       "Eiffel Tower","Statue of Liberty","Great Pyramid","Colosseum","Taj Mahal","Stonehenge","Big Ben","Sydney Opera House","Golden Gate Bridge","Brooklyn Bridge",
       "Mount Fuji","Mount Everest","Grand Canyon","Niagara Falls","Victoria Falls","Amazon Rainforest","Sahara Desert","Coral Reef","Arctic Glacier","Antarctic Ice Shelf",
       "Volcano Crater","Lava Island","Tropical Beach","Sandy Cove","Lighthouse Point","Windmill Valley","Dutch Canal","Alpine Village","Swiss Chalet","Cozy Cottage",
@@ -674,11 +795,17 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       "Rainbow Valley","Waterfall Basin","Hot Springs Pool","Geyser Field","Fjord Inlet","Sea Stack Coast","Sandbar Island","Mangrove Creek","Delta Marsh","Highland Moor",
       "Steppe Horizon","Tundra Plain","Meadow Brook","Whispering Canyon","Sunlit Courtyard","Lantern Street","Festival Square","Harbor Promenade","Lighthouse Cove","Summit Ridge"
     ]; // 160
+    const EXTRA_PLACES = [
+      "Fairy Garden","Secret Meadow","Starlight Observatory","Moonlit Pier","Cedar Cabin","Pine Ridge","Bluebell Woods","Sunny Courtyard","Quiet Harbor","Stone Tower",
+      "Amber Valley","Crystal Lake","Driftwood Beach","Hidden Waterfall","Clockwork Plaza","Sky Bridge","Cloud Castle","Garden Gazebo","Riverbend Mill","Sunset Bay",
+      "Emerald Meadow","Snowy Ridge","Canyon Bridge","Lantern Pier","Acorn Woods","Harbor Lighthouse","Maple Grove","Pebble Cove","Starry Valley","Summit Cabin"
+    ]; // +40 = 200
+    const PLACE_NAMES = [...BASE_PLACES, ...EXTRA_PLACES];
 
     const TEMPLATES = [
       ...ANIMAL_NAMES.map((name, idx) => ({ id: `animal-${idx}`, name, category: "Animals", seed: idx + 1 })),
-      ...THING_NAMES.map((name, idx) => ({ id: `thing-${idx}`, name, category: "Things", seed: idx + 201 })),
-      ...PLACE_NAMES.map((name, idx) => ({ id: `place-${idx}`, name, category: "Places", seed: idx + 401 }))
+      ...THING_NAMES.map((name, idx) => ({ id: `thing-${idx}`, name, category: "Things", seed: idx + 301 })),
+      ...PLACE_NAMES.map((name, idx) => ({ id: `place-${idx}`, name, category: "Places", seed: idx + 601 }))
     ];
 
     function filterTemplates() {
@@ -712,7 +839,7 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       drawOutlineTemplate();
     }
 
-    // Sketch Canvas Logic: Brush, Flood Fill, Eraser, Undo, Detailed Art Templates
+    // Sketch Canvas Logic: Brush, Flood Fill, Eraser, Undo, Rich Pro Art Outlines
     const canvas = document.getElementById('sketchCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     let activeTool = 'brush';
@@ -883,168 +1010,214 @@ Then write the story in short, easy-to-read paragraphs with a gentle ending.`;
       const lower = tpl.name.toLowerCase();
 
       ctx.save();
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 3.2;
 
       ctx.font = 'bold 14px system-ui, sans-serif';
       ctx.fillStyle = '#475569';
       ctx.fillText(`PRO ART GUIDE — ${tpl.name} (${tpl.category})`, 18, 28);
 
-      const isVehicle = /car|truck|bus|train|airplane|helicopter|rocket|spaceship|ship|boat|yacht|submarine|bicycle|tricycle|scooter|van|tractor|rover/.test(lower);
-      const isBird = /eagle|owl|penguin|flamingo|peacock|pigeon|sparrow|robin|jay|cardinal|crow|raven|seagull|pelican|albatross|heron|stork|crane|swallow|woodpecker|kingfisher|hummingbird|toucan|parrot|macaw|cockatoo|parakeet|swan|duck|goose|turkey|rooster|hen|chick|ostrich|emu/.test(lower);
-
-      if (isVehicle) {
-        // Detailed vehicle silhouette, cabin windows, wheels & motion lines
+      if (/rocket|spaceship|satellite|ufo/.test(lower)) {
+        // Detailed space rocket with nose cone, porthole, fins & flame
         ctx.beginPath();
-        ctx.moveTo(190, cy + 55);
-        ctx.lineTo(190, cy + 12);
-        ctx.lineTo(265, cy + 5);
-        ctx.lineTo(320, cy - 55);
-        ctx.lineTo(465, cy - 55);
-        ctx.lineTo(525, cy + 5);
-        ctx.lineTo(585, cy + 15);
-        ctx.lineTo(585, cy + 55);
+        ctx.moveTo(cx, cy - 135);
+        ctx.quadraticCurveTo(cx + 58, cy - 55, cx + 48, cy + 55);
+        ctx.lineTo(cx - 48, cy + 55);
+        ctx.quadraticCurveTo(cx - 58, cy - 55, cx, cy - 135);
+        ctx.stroke();
+
+        // Nose line & window
+        ctx.beginPath();
+        ctx.moveTo(cx - 32, cy - 68); ctx.lineTo(cx + 32, cy - 68);
+        ctx.moveTo(0, 0);
+        ctx.arc(cx, cy - 22, 22, 0, Math.PI * 2);
+        ctx.moveTo(0, 0);
+        ctx.arc(cx, cy - 22, 13, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Left & right fins
+        ctx.beginPath();
+        ctx.moveTo(cx - 48, cy + 12); ctx.lineTo(cx - 95, cy + 72); ctx.lineTo(cx - 48, cy + 55);
+        ctx.moveTo(cx + 48, cy + 12); ctx.lineTo(cx + 95, cy + 72); ctx.lineTo(cx + 48, cy + 55);
+        ctx.stroke();
+
+        // Exhaust flame
+        ctx.beginPath();
+        ctx.moveTo(cx - 28, cy + 55);
+        ctx.quadraticCurveTo(cx - 18, cy + 108, cx, cy + 122);
+        ctx.quadraticCurveTo(cx + 18, cy + 108, cx + 28, cy + 55);
+        ctx.stroke();
+      } else if (/train|locomotive|subway|monorail/.test(lower)) {
+        // Detailed locomotive engine, cab, smokestack, cowcatcher & wheels
+        ctx.strokeRect(185, cy - 45, 235, 92);
+        ctx.strokeRect(420, cy - 92, 115, 139);
+        ctx.strokeRect(442, cy - 72, 68, 48);
+        ctx.strokeRect(245, cy - 95, 28, 50);
+
+        // Cowcatcher & track
+        ctx.beginPath();
+        ctx.moveTo(185, cy + 47); ctx.lineTo(145, cy + 47); ctx.lineTo(185, cy + 12);
+        ctx.moveTo(90, cy + 84); ctx.lineTo(670, cy + 84);
+        ctx.stroke();
+
+        // Wheels
+        [235, 345, 475].forEach(wx => {
+          ctx.beginPath();
+          ctx.arc(wx, cy + 62, 22, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(wx, cy + 62, 8, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+      } else if (/car|truck|bus|van|tractor|rover|ambulance|police|fire/.test(lower)) {
+        // Detailed vehicle body, roof cabin, windows, grille & spoked wheels
+        ctx.beginPath();
+        ctx.moveTo(175, cy + 52);
+        ctx.lineTo(175, cy + 10);
+        ctx.lineTo(255, cy + 2);
+        ctx.lineTo(315, cy - 62);
+        ctx.lineTo(475, cy - 62);
+        ctx.lineTo(535, cy + 2);
+        ctx.lineTo(595, cy + 12);
+        ctx.lineTo(595, cy + 52);
         ctx.closePath();
         ctx.stroke();
 
-        // Windows
-        ctx.strokeRect(330, cy - 42, 62, 36);
-        ctx.strokeRect(402, cy - 42, 60, 36);
+        ctx.strokeRect(325, cy - 48, 66, 38);
+        ctx.strokeRect(402, cy - 48, 64, 38);
+        ctx.strokeRect(275, cy + 16, 210, 12);
 
-        // Wheels & hubcaps
-        [270, 505].forEach(wx => {
+        [265, 515].forEach(wx => {
           ctx.beginPath();
-          ctx.arc(wx, cy + 58, 34, 0, Math.PI * 2);
+          ctx.arc(wx, cy + 56, 34, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(wx, cy + 58, 15, 0, Math.PI * 2);
+          ctx.arc(wx, cy + 56, 15, 0, Math.PI * 2);
           ctx.stroke();
         });
-
-        // Headlight & door line
+      } else if (/eagle|owl|penguin|flamingo|peacock|pigeon|sparrow|robin|jay|cardinal|crow|raven|seagull|pelican|albatross|heron|stork|crane|swallow|woodpecker|kingfisher|hummingbird|toucan|parrot|macaw|cockatoo|parakeet|swan|duck|goose|turkey|rooster|hen|chick|ostrich|emu|falcon/.test(lower)) {
+        // Detailed bird with layered wing, tail feathers, crest, beak & perch
         ctx.beginPath();
-        ctx.arc(568, cy + 26, 9, 0, Math.PI * 2);
-        ctx.moveTo(396, cy - 45);
-        ctx.lineTo(396, cy + 52);
-        ctx.stroke();
-      } else if (isBird) {
-        // Detailed bird body, wing feather arc, beak, crest & perch
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + 15, 78, 48, -0.15, 0, Math.PI * 2);
+        ctx.ellipse(cx - 10, cy + 12, 82, 50, -0.15, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(cx + 68, cy - 36, 36, 0, Math.PI * 2);
+        ctx.arc(cx + 68, cy - 38, 36, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crest / feathers on head
+        ctx.beginPath();
+        ctx.moveTo(cx + 58, cy - 72); ctx.lineTo(cx + 52, cy - 102); ctx.lineTo(cx + 76, cy - 72);
         ctx.stroke();
 
         // Beak
         ctx.beginPath();
-        ctx.moveTo(cx + 102, cy - 42);
-        ctx.lineTo(cx + 134, cy - 32);
-        ctx.lineTo(cx + 102, cy - 22);
+        ctx.moveTo(cx + 102, cy - 44); ctx.lineTo(cx + 136, cy - 33); ctx.lineTo(cx + 102, cy - 22);
         ctx.closePath();
         ctx.stroke();
 
-        // Wing detail
+        // Wing & tail
         ctx.beginPath();
-        ctx.ellipse(cx - 8, cy + 10, 44, 24, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(cx - 14, cy + 6, 46, 25, -0.25, 0, Math.PI * 2);
+        ctx.moveTo(cx - 88, cy + 4); ctx.lineTo(cx - 146, cy - 26); ctx.lineTo(cx - 134, cy + 28); ctx.closePath();
         ctx.stroke();
 
-        // Tail feathers
+        // Eye & branch perch
         ctx.beginPath();
-        ctx.moveTo(cx - 74, cy + 5);
-        ctx.lineTo(cx - 135, cy - 22);
-        ctx.lineTo(cx - 125, cy + 28);
-        ctx.closePath();
+        ctx.arc(cx + 78, cy - 44, 5, 0, Math.PI * 2);
+        ctx.moveTo(cx - 20, cy + 58); ctx.lineTo(cx - 20, cy + 96);
+        ctx.moveTo(cx + 16, cy + 58); ctx.lineTo(cx + 16, cy + 96);
+        ctx.moveTo(150, cy + 98); ctx.lineTo(610, cy + 98);
+        ctx.stroke();
+      } else if (/butterfly|bee|dragonfly|ladybug|beetle|moth/.test(lower)) {
+        // Detailed insect/butterfly with upper & lower wings, body & antennae
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 5, 16, 68, 0, 0, Math.PI * 2);
+        ctx.arc(cx, cy - 72, 18, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Eye & legs
+        // Wings
         ctx.beginPath();
-        ctx.arc(cx + 78, cy - 42, 5, 0, Math.PI * 2);
-        ctx.moveTo(cx - 12, cy + 60); ctx.lineTo(cx - 12, cy + 105);
-        ctx.moveTo(cx + 22, cy + 60); ctx.lineTo(cx + 22, cy + 105);
+        ctx.ellipse(cx - 68, cy - 32, 62, 44, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(cx + 68, cy - 32, 62, 44, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(cx - 56, cy + 38, 46, 34, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(cx + 56, cy + 38, 46, 34, -0.25, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Wing spots & antennae
+        ctx.beginPath();
+        ctx.arc(cx - 68, cy - 32, 15, 0, Math.PI * 2);
+        ctx.arc(cx + 68, cy - 32, 15, 0, Math.PI * 2);
+        ctx.moveTo(cx - 8, cy - 88); ctx.quadraticCurveTo(cx - 42, cy - 132, cx - 64, cy - 122);
+        ctx.moveTo(cx + 8, cy - 88); ctx.quadraticCurveTo(cx + 42, cy - 132, cx + 64, cy - 122);
         ctx.stroke();
       } else if (tpl.category === 'Animals') {
-        // Detailed animal head, ears, snout, body, tail & 4 legs
+        // Detailed 4-legged animal / marine / forest creature
         ctx.beginPath();
-        ctx.arc(cx + 55, cy - 35, 48, 0, Math.PI * 2);
+        ctx.arc(cx + 64, cy - 36, 48, 0, Math.PI * 2);
+        ctx.ellipse(cx - 24, cy + 34, 98, 54, 0, 0, Math.PI * 2);
         ctx.stroke();
 
+        const earLift = 26 + (s % 4) * 8;
         ctx.beginPath();
-        ctx.ellipse(cx - 20, cy + 35, 96, 54, 0, 0, Math.PI * 2);
+        ctx.moveTo(cx + 32, cy - 74); ctx.lineTo(cx + 22, cy - 74 - earLift); ctx.lineTo(cx + 54, cy - 80);
+        ctx.moveTo(cx + 76, cy - 80); ctx.lineTo(cx + 96, cy - 74 - earLift); ctx.lineTo(cx + 98, cy - 72);
         ctx.stroke();
 
-        // Ears
-        const eH = 26 + (s % 4) * 8;
+        // Eye, nose, smile
         ctx.beginPath();
-        ctx.moveTo(cx + 25, cy - 72); ctx.lineTo(cx + 15, cy - 72 - eH); ctx.lineTo(cx + 48, cy - 78);
-        ctx.moveTo(cx + 68, cy - 78); ctx.lineTo(cx + 86, cy - 72 - eH); ctx.lineTo(cx + 88, cy - 70);
-        ctx.stroke();
-
-        // Face details
-        ctx.beginPath();
-        ctx.arc(cx + 68, cy - 44, 5, 0, Math.PI * 2);
-        ctx.arc(cx + 96, cy - 32, 6, 0, Math.PI * 2);
-        ctx.moveTo(cx + 82, cy - 18); ctx.lineTo(cx + 98, cy - 14);
+        ctx.arc(cx + 76, cy - 46, 5, 0, Math.PI * 2);
+        ctx.arc(cx + 106, cy - 34, 6, 0, Math.PI * 2);
+        ctx.moveTo(cx + 92, cy - 18); ctx.quadraticCurveTo(cx + 102, cy - 8, cx + 112, cy - 16);
         ctx.stroke();
 
         // Tail & legs
         ctx.beginPath();
-        ctx.moveTo(cx - 114, cy + 20);
-        ctx.quadraticCurveTo(cx - 152, cy - 15, cx - 138, cy - 48);
+        ctx.moveTo(cx - 120, cy + 20);
+        ctx.quadraticCurveTo(cx - 162, cy - 18, cx - 144, cy - 56);
         ctx.stroke();
 
-        [cx - 82, cx - 44, cx + 22, cx + 52].forEach(lx => {
-          ctx.strokeRect(lx, cy + 76, 20, 44);
+        [cx - 88, cx - 48, cx + 18, cx + 52].forEach(lx => {
+          ctx.strokeRect(lx, cy + 78, 20, 44);
         });
       } else if (tpl.category === 'Things') {
-        // Multi-part everyday/science/music/food object frame
+        // Multi-part detailed object frame
         ctx.beginPath();
-        ctx.roundRect(cx - 110, cy - 85, 220, 175, 24);
+        ctx.roundRect(cx - 118, cy - 92, 236, 184, 26);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(cx, cy - 8, 48, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(cx - 75, cy + 62);
-        ctx.lineTo(cx + 75, cy + 62);
+        ctx.arc(cx, cy - 12, 52, 0, Math.PI * 2);
+        ctx.arc(cx, cy - 12, 22, 0, Math.PI * 2);
+        ctx.moveTo(cx - 82, cy + 64); ctx.lineTo(cx + 82, cy + 64);
+        ctx.moveTo(cx - 82, cy + 76); ctx.lineTo(cx + 42, cy + 76);
         ctx.stroke();
       } else {
-        // Detailed architectural & landscape scene
+        // Detailed architectural & scenery composition
         ctx.beginPath();
-        ctx.moveTo(50, cy + 95);
-        ctx.lineTo(710, cy + 95);
+        ctx.moveTo(45, cy + 98); ctx.lineTo(715, cy + 98);
+        ctx.arc(595, cy - 108, 32, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Sun & clouds
+        // Mountains
         ctx.beginPath();
-        ctx.arc(590, cy - 105, 32, 0, Math.PI * 2);
+        ctx.moveTo(70, cy + 98);
+        ctx.lineTo(205, cy - 38);
+        ctx.lineTo(310, cy + 48);
+        ctx.lineTo(435, cy - 58);
+        ctx.lineTo(580, cy + 98);
         ctx.stroke();
 
-        // Mountain range
+        // Central landmark structure
+        ctx.strokeRect(cx - 62, cy - 22, 124, 120);
         ctx.beginPath();
-        ctx.moveTo(80, cy + 95);
-        ctx.lineTo(210, cy - 35);
-        ctx.lineTo(310, cy + 45);
-        ctx.lineTo(430, cy - 55);
-        ctx.lineTo(570, cy + 95);
-        ctx.stroke();
-
-        // Landmark / tower / building in center
-        ctx.strokeRect(cx - 58, cy - 20, 116, 115);
-        ctx.beginPath();
-        ctx.moveTo(cx - 74, cy - 20);
-        ctx.lineTo(cx, cy - 95);
-        ctx.lineTo(cx + 74, cy - 20);
-        ctx.closePath();
+        ctx.moveTo(cx - 78, cy - 22); ctx.lineTo(cx, cy - 98); ctx.lineTo(cx + 78, cy - 22); ctx.closePath();
         ctx.stroke();
 
         // Door & windows
-        ctx.strokeRect(cx - 16, cy + 45, 32, 50);
-        ctx.strokeRect(cx - 42, cy + 5, 22, 22);
-        ctx.strokeRect(cx + 20, cy + 5, 22, 22);
+        ctx.strokeRect(cx - 16, cy + 46, 32, 52);
+        ctx.strokeRect(cx - 46, cy + 4, 24, 24);
+        ctx.strokeRect(cx + 22, cy + 4, 24, 24);
       }
 
       ctx.restore();
